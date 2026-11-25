@@ -1,52 +1,107 @@
 # Shockr TA Tools
 
-**NL:** Camp tracker, kill info, speler-status en alliance-verkenning voor C&C Tiberium Alliances.
+**NL:** Eén userscript voor C&C Tiberium Alliances: kaart-overlays, gevechtsinfo, economie-overzichten, chat-verbeteringen en alliance-samenwerking (targets, aanvallen, buit, layouts).
 
-**DE:** Camp-Tracker, Kill-Info, Spieler-Status und Allianz-Aufklärung für C&C Tiberium Alliances.
+**DE:** Ein Userscript für C&C Tiberium Alliances: Karten-Overlays, Kampfinfos, Wirtschaftsübersichten, Chat-Verbesserungen und Allianz-Zusammenarbeit (Ziele, Angriffe, Beute, Layouts).
 
 ---
 
 ## What is this?
 
-A Tampermonkey userscript for [C&C Tiberium Alliances](https://www.tiberiumalliances.com/) that adds:
+A Tampermonkey userscript for [C&C Tiberium Alliances](https://www.tiberiumalliances.com/) with 39 plugins, plus a website for your alliance.
 
-- **Shockr button** — one shield icon top left (drag it anywhere, the position is remembered). Click it for a grid with every Shockr panel: Upgrade Calculator, Help, Target Watch, and a **Config** button for export/import of your settings. Escape or a click outside closes it
+One script replaces the old scriptpack, MaelstromTools/HuffyTools and the infernal wrapper. You no longer need a pile of separate scripts that each break in their own way: every plugin can be switched on or off with `/st plugin enable|disable <name>`. TABS V2 works without the infernal wrapper since 5.51/5.52.
 
-- **CampTracker** — numbered markers on the world map for nearby camps, outposts and bases, with chat alerts and clickable coordinates
-- **GhoztWatch** — follow up to 20 enemy players: `/st ghoztwatch add|remove <name>`, `list`, `clear`. Every 5 min (while the game is open) their public player info is checked; chat alerts on activity (points rising = active, 60 min without = inactive; the game shows no online status outside your alliance), base count, bases destroyed, alliance and name changes. Eye icon / `/st ghoztwatch` opens the panel with history. Stored in localStorage per world. Off by default — `/st plugin enable ghoztwatch`
-- **KillInfo** — plunder panel for the selected Forgotten base (tiberium + crystal per unit and total), toggled with `/st plunder`
-- **PlayerStatus** — alliance base colors by online status, own bases cyan; scheme via `/st config set colors shockr|maelstrom` (default shockr)
-- **LayoutScanner** — scan nearby FG base layouts and upload to a shared alliance server
-- **RepairGuard** — blocks "Repair All" so you don't fully repair by accident (saves crystal on Forgotten Attack worlds); per-unit repair keeps working. Off by default — `/st plugin enable repair-guard`
-- **AutoRepair** — repairs the attacking base's damaged offense units right after every own attack (as soon as the base is unlocked), with a check every few minutes as a safety net (`/st config set autorepair.interval <min>`, default 5, minimum 1); never while the attack screen is open or a base is in lockdown. Buildings too with `/st config set autorepair.buildings true` (off by default): repaired after an attack on your base, once the attack and the lockdown are over. Cannot run together with RepairGuard (turning one on turns the other off; both on at startup → RepairGuard wins). Off by default — `/st plugin enable auto-repair`
-- **AutoCollect** — collects the resource packages of all your bases automatically, every few minutes (`/st config set autocollect.interval <min>`, default 5, minimum 1); the chat reports a round that collected something ("Collected packages on X bases"). Off by default — `/st plugin enable auto-collect`
-- **BaseStatus** — the crosshair icon in the Shockr button (or `/st basestatus`) opens a panel with every own base: move cooldown, protection, alerted (name in red), support weapon (name + level), where it is calibrated, Recall per base and Recall all; click a name to open the base, the focus button centres the world map on it. On by default
-- **ChatManager** — keeps up to 512 messages per chat channel instead of the game's 64 (`chatmanager.historyLength`, 64-512, default 512), highlights your player name in chat (`chatmanager.mentionColor`, default #ffff00; `none` = off), makes plain http(s) links clickable in a new tab (`chatmanager.linkify`, default true), has a compact mode (`chatmanager.compact`, default false), lets you set the width of the docked chat by dragging its right edge (`chatmanager.width`, 200 px to half the screen; `null` = game default), shows unread counts on chat tabs and on the chat button (`chatmanager.unreadBadge`, default true), has a ⬇ auto-scroll toggle with a "↓ X new messages" bar (`chatmanager.autoScroll`, default true) and can close the chat when the game loads (`chatmanager.closeOnStart`, default false). Off by default (`/st plugin enable chat-manager`)
-- **ProductionOverview** — the factory icon in the Shockr button (or `/st production`) opens a panel with the production of every own base per hour: Continuous, Bonus, POI and Total for Tiberium, Crystal, Power and Credits, plus a total row; click a base name to open that base. On by default
-- **ResourceOverview** — the silo icon in the Shockr button (or `/st resources`) opens a panel with the storage of every own base for Tiberium, Crystal and Power: stock, max storage, fill % and when it is full (red = full, yellow = over 75 %), plus a total row with the overall percentage; click a base name to open that base. On by default
-- **ArmyOverview** — the tank icon in the Shockr button (or `/st army`) opens the MaelstromTools-style overview: Base / Defense / Army level, buildings or units (current / max) and health per base, and below it the repair charges of every base with an army — repair time per unit type (longest highlighted), charges, attacks (current / max, `*` = army still needs a repair), time until the next attack and until max+1 attacks; click a base name to open the base (repair section: its offense view). On by default
-- **McvTimer** — small movable panel with the progress to the next MCV: credits current / needed, %, estimated time, and research points current / needed, % (green = enough, red = not yet); ▾/▸ switches to a compact view (`mcvtimer.compact`), position and view are remembered, `/st mcv` shows or hides it. Off by default — `/st plugin enable mcv-timer`
-- **MissionHider** — hides the mission tracker on the left; the bars below it move up. Off by default (`/st plugin enable mission-hider`; `disable` shows it again)
-- **SupportCalibrate** — "Calibrate all support" in the world-map menu of an own or alliance base calibrates every own support weapon in range on it (already calibrated ones are left alone); `/st support recall [base]` from the chat. On by default
-- **UpgradeCalc** — upgrade panel for your current base: next-level Tiberium + Power cost per building and how long it takes to save up at your current production (fastest first), opened with the calculator icon in the Shockr button on your own base. Off by default — `/st plugin enable upgradecalc`
-- **UpgradePriority** — the arrow icon in the Shockr button (or `/st upgrades [tib|cry|power|credits]`) ranks the production buildings of all bases per resource by factor: type (coord), level, gain/h, factor, Tiberium/Power cost, cost per gain, ETA and an Upgrade button; filters only top / only affordable / per base, Upgrade all; tab and filters are remembered. On by default
-- **AttackTracker** — logs your own WON attacks on Forgotten camps/outposts/bases (target, level, coordinates, tib/crystal/credits loot) to the alliance server, read from your combat reports. Lost attacks and PvP are never sent. The website page **🗡 Attacks** shows per tunnel (targets within 10 fields) who attacked what, with filters per player / day / target type. Uses the scanner's `api.url` + `/st register`. On by default — `/st plugin disable attack-tracker`
-- **TargetWatcher** — tells your alliance server which enemy/Forgotten base you are viewing and warns in chat when an alliance mate is looking at the same target (`[ST] ⚠️ NeoJackson1 kijkt ook naar Camp L47 (sinds 3 min)`), so two players don't hit the same target unknowingly. Uses the scanner's `api.url` / `api.key`. On by default for new installs (installs from before 5.12.0 keep their setting) — `/st plugin disable target-watcher`
-- **TargetBoard** — the website's Target Watch overview in-game: radar icon in the Shockr button or `/st targets`. Every target your alliance is looking at right now, with level, who watches it and since when; 2+ watchers = orange row. Click a row to centre the world map on it. Refreshes every 20 s while open, no requests while closed. Needs the alliance server (`/st register`). On by default — `/st plugin disable target-board`
+**Shockr button** — one shield icon top left (drag it anywhere, the position is remembered). Click it for a grid with every Shockr panel and a **Config** button for export/import of your settings. Escape or a click outside closes it.
 
-All features work offline — no external API dependency. The optional scanner uploads to your own self-hosted server.
+Solo plugins work offline; alliance plugins (marked 🌐 below) need the alliance server.
 
 This is a rebuild based on the original [Shockr Tools](https://github.com/blacha/st) by Blayne Chard (MIT; used in-game as v4.5.3.6, NetquiK fork), which stopped working after the shockr.dev API went offline. Parts of its code were ported and are still under its MIT license — see [NOTICE](NOTICE).
 
+## Plugins
+
+One line per plugin. The full description of every plugin, with all its settings, is on the [info page](https://packetlab.nl/shockr/info) of the alliance website, and in-game under `/st help`. Turn a plugin on or off with `/st plugin enable <name>` / `/st plugin disable <name>`, using the name in brackets.
+
+### Map
+
+- **CampTracker** (`camp-tracker`) — numbered markers on the nearest Forgotten camps, outposts and bases, chat alert with clickable coordinates on a new spawn
+- **BaseInfo** (`base-info`) — base number and offense/defense level at every player base on the world map
+- **AttackRange** (`attack-range`) — dashed attack range circle around each of your bases
+- **PlayerStatus** (`player-status`) — alliance bases coloured by online status, own bases cyan — `/st config set colors shockr|maelstrom`
+- **PoiAnalyser** (`poi-analyser`) — alliance POI bonuses on the map and in the info panel
+- **SectorHud** (`sector-hud`) — sector HUD with view coordinates and POIs per sector
+- **TunnelInfo** (`tunnel-info`) — tunnel level, required offense and influence range
+- **TunnelPoiAnalyzer** (`tunnel-poi-analyzer`) — who activates each tunnel exit, spawn-risk bases, worthless POIs — `/st tunnels`
+- **MarkerNav** (`marker-nav`) — list of your map markers, click to jump to one — `/st markers`
+- **Wavy** (`wavy`) — Forgotten attack waves per base
+- 🌐 **MapLabels** (`map-labels`) — who views, claimed or attacked a Forgotten target, on the world map
+
+### Combat
+
+- **KillInfo** (`kill-info`) — plunder panel for the selected Forgotten base — `/st plunder`
+- **LootSummary** (`loot-summary`) — lootable resources of a Forgotten target in the info panel, with a Tib/Crystal ratio bar
+- **FormationSaver** (`formation-saver`) — save attack formations by name and load them back — `/st formation save|load|list|delete [name]`
+- **ArmyOverview** (`army-overview`) — level, health and repair charges of every base in one panel — `/st army`
+- **AutoRepair** (`auto-repair`) — repairs the attacking base's units right after every attack; cannot run together with RepairGuard. Off by default
+- **RepairGuard** (`repair-guard`) — blocks the Repair All buttons so you don't fully repair by accident. Off by default
+- **PvpAlert** (`pvp-alert`) — alarm when your base is attacked while the game is in the background
+- **SupportCalibrate** (`support-calibrate`) — calibrate all support weapons on a base in one click from the world-map menu — `/st support recall [base]`
+- **GhoztWatch** (`ghozt-watch`) — follow up to 20 enemy players over time, with chat alerts — `/st ghoztwatch [add|remove <name>|list|clear]`. Off by default
+- 🌐 **AttackTracker** (`attack-tracker`) — logs your won and lost attacks on Forgotten targets (loot, CP, RT and RP) from your combat reports; PvP never leaves the browser
+
+### Economy
+
+- **ProductionOverview** (`production-overview`) — production per base per hour in one panel — `/st production`
+- **ResourceOverview** (`resource-overview`) — storage per base: how full, and when it is full — `/st resources`
+- **UpgradePriority** (`upgrade-priority`) — which production building to upgrade first, per resource, over all bases — `/st upgrades [tib|cry|power|credits]`
+- **UpgradeCalc** (`upgrade-calc`) — upgrade cost and saving time per building of the current base. Off by default
+- **AutoCollect** (`auto-collect`) — collects the resource packages of all your bases every few minutes. Off by default
+- **TransferAll** (`transfer-all`) — pull all tiberium or crystal into one base in one click
+- **McvTimer** (`mcv-timer`) — progress to the next MCV in a small movable panel — `/st mcv`. Off by default
+
+### QoL
+
+- **BaseStatus** (`base-status`) — cooldown, protection, alert and support weapon of every base, with Recall — `/st basestatus`
+- **ChatHelper** (`chat-helper`) — clickable coordinates, BB-code shortcuts and contacts in chat — `/chelp`
+- **ChatManager** (`chat-manager`) — longer chat history, your name highlighted, clickable links, unread counts, resizable chat. Off by default
+- **MovableMenu** (`movable-menu`) — drag game windows and menus to another spot
+- **MissionHider** (`mission-hider`) — hides the mission tracker on the left. Off by default
+- **SpamBlock** (`spam-block`) — hide in-game mail from players you block — `/st blocklist`
+
+### Alliance
+
+- 🌐 **LayoutScanner** (`layout-scanner`) — scans nearby Forgotten base layouts for the alliance — `/st scan`
+- 🌐 **AllianceScanner** (`alliance-scanner`) — scans the base layouts of your alliance members — `/st scanalliance`
+- 🌐 **TargetWatcher** (`target-watcher`) — tells the alliance which target you are looking at, warns when a mate looks at the same one
+- 🌐 **TargetBoard** (`target-board`) — in-game overview of alliance targets: who is watching and who is attacking — `/st targets`
+- 🌐 **WatchList** (`watch-list`) — claim Forgotten targets you intend to attack — `/st watch [force]`, `/st unwatch [all]`
+
 ## Installation
 
-See [INSTALL.md](INSTALL.md) for step-by-step instructions (NL + DE).
+Step-by-step instructions: **<https://packetlab.nl/shockr/install>**. See also [INSTALL.md](INSTALL.md) (NL + DE).
 
 Quick version:
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/)
 2. Open `dist/shockr-ta-tools.user.js` → click "Install"
 3. Reload the game
+
+### Connect to the alliance server
+
+The alliance plugins need the server and a personal key. Get the **enrollment code** from your alliance chat (it is never in the script or this repo) and type, in one go:
+
+```
+/st config set api.url https://packetlab.nl/shockr?code=YOUR_CODE
+```
+
+The code is split off the URL and used to register you right away; only the URL is stored. The popup then shows your personal key (you need it with your player name to log in to the website) and your backup code.
+
+Alternative, in two steps:
+
+1. `/st config set api.url https://packetlab.nl/shockr`
+2. `/st register` — a popup asks for the enrollment code
+
+**Lost the key but still have it from an export?** `/st register` → "I still have my key" → paste it. The key simply becomes active again in this browser. Registering again (e.g. new browser) gives you a new key and invalidates the old one. `/st status` shows whether you are registered.
 
 ### Updating without losing your settings
 
@@ -63,25 +118,46 @@ With those three methods Tampermonkey wipes your settings **and** your API key (
 
 **Backup:** after registering, run `/st config export` once and keep the code (the register popup shows it right away). If things do go wrong, `/st config import` puts everything back — or choose "I still have my key" in `/st register` and paste just the key.
 
-> **One-time, when moving to 5.25.0:** older versions don't have the update link in their header yet, so install 5.25.0 by hand once: open `dist/shockr-ta-tools.user.js`, copy its contents and paste them over the old version in the Tampermonkey editor (dashboard → click the script name → replace all → Ctrl+S). Not via Import. From then on it updates itself.
-
-**Troubleshooting — `[ST] no server configured` or key gone after an update:** you updated via Tampermonkey → Import or by deleting and reinstalling, which wipes your settings and API key. This does not happen with a normal update (Tampermonkey menu or the install link). Fix: `/st register`; if you have an export code from `/st config export`, choose "I still have my key" and paste the key, otherwise create a new key. Prevent it: let Tampermonkey update by itself, and run `/st config export` once after registering.
+**Troubleshooting — `[ST] no server configured` or key gone after an update:** you updated via Tampermonkey → Import or by deleting and reinstalling. Fix: `/st register`; if you have an export code, choose "I still have my key" and paste the key, otherwise create a new key.
 
 ## Chat Commands
 
-All configuration via in-game chat:
+All configuration via in-game chat. `/st help` shows the same list in the game (popup; `/st config set help.popup false` puts it in the chat). Plugin commands only work while that plugin is enabled.
 
 | Command | Description |
 |---------|-------------|
-| `/st help` | Overview of all commands, plugins and useful settings — as a popup panel (close with ✕ / Escape / `/st help`); `/st config set help.popup false` shows it in the chat instead |
-| `/st status` | Show plugin status and whether you are registered with the alliance server |
-| `/st register` | Register with the alliance server — popup asking for the enrollment code |
-| `/st plunder` | Toggle the plunder panel for the selected Forgotten base |
-| `/st targets` | Open/close the in-game Target Watch panel |
+| `/st help` | Overview of all commands, plugins and useful settings |
+| `/st status` | Plugin status and whether you are registered with the alliance server |
+| `/st version` | Show the script version |
+| `/st register` | Register with the alliance server (personal key) |
+| `/st plugin list` | Show all plugins (on/off) |
 | `/st plugin enable <name>` | Enable a plugin |
 | `/st plugin disable <name>` | Disable a plugin |
-| `/st config list` | Show all config values |
-| `/st config set <key> <value>` | Set a config value |
+| `/st menu add\|remove <plugin>` | Show/hide a plugin in the Plugins menu |
+| `/st config set <key> <value>` | Change a setting |
+| `/st config get <key>` | Show a setting |
+| `/st config list` | Show all settings |
+| `/st config export` | Copy all settings (incl. your key) as text — for another world/browser |
+| `/st config import [text]` | Put settings from `/st config export` back |
+| `/st plunder` | Toggle the plunder panel (KillInfo) |
+| `/st scan` | Scan nearby FG bases now (LayoutScanner) |
+| `/st scanalliance` | Scan alliance bases now (AllianceScanner) |
+| `/st watch [force]` | Claim the selected FG target (`force`: claim anyway) |
+| `/st unwatch [all]` | Remove your claim on the selected target (`all`: every claim) |
+| `/st formation save\|load\|list\|delete [name]` | Save/load attack formations |
+| `/st targets` | Open/close the Target Watch panel |
+| `/st markers` | Open/close the Marker Navigator (your map markers) |
+| `/st production` | Open/close the production overview |
+| `/st resources` | Open/close the resource (storage) overview |
+| `/st army` | Open/close the army overview |
+| `/st mcv` | Show/hide the MCV timer panel |
+| `/st basestatus` | Open/close the base status panel |
+| `/st upgrades [tib\|cry\|power\|credits]` | Open/close the upgrade priority panel (optional tab) |
+| `/st support recall [base]` | Recall all support, or the support of one base |
+| `/st tunnels` | Open/close the Tunnel & POI Analyzer |
+| `/st blocklist` | Open/close the block list (SpamBlock) |
+| `/st blocklist remove <name>` | Unblock a player: their mail shows again |
+| `/st ghoztwatch [add\|remove <name>\|list\|clear]` | GhoztWatch: watch an enemy player, stop watching, list, clear; without arguments the panel |
 
 ### Language
 
@@ -91,43 +167,23 @@ All chat messages, panels and `/st` output are available in English, German and 
 /st config set language nl    # en | de | nl
 ```
 
-### Scanner Setup (optional)
+## Website
 
-```
-/st plugin enable LayoutScanner
-/st config set api.url https://your-server.com/shockr
-/st register
-/st scan
-```
+The alliance server at <https://packetlab.nl/shockr> has a website for your alliance. Log in with your player name and your personal key.
 
-### Registration (personal API key)
+| Page | What it shows |
+|------|---------------|
+| **⚔ Bases** | Scanned Forgotten and player bases with layout, defense/offense and scan history; sort and filter by freshness |
+| **🗡 Attacks** | Who attacked what, per tunnel, with filters per player, day and target type |
+| **💰 Loot** | Loot per target over a period (today, 3 or 7 days), per target type |
+| **📌 WatchList** | Forgotten targets your alliance has claimed, and by whom |
+| **🛡 War** | Won and lost attacks per target and sector, for the alliance leadership only |
+| **🧩 Layouts** | Base layouts with resource spots, to compare and pick targets |
+| **ℹ Info** | Announcements, current version, roadmap, installation, troubleshooting, all commands and plugins |
 
-Every player gets their own API key — no key to copy or paste:
+### Self-hosting
 
-1. Get the **enrollment code** from your alliance chat (it is never in the script or this repo, and the alliance leader can change it at any time).
-2. Type `/st register` in the game chat. A popup asks for the enrollment code.
-3. The script sends the code together with your player id, name, alliance id and world id (read from the game) to `POST /api/enroll`.
-4. The server checks the code and whether your alliance is allowed, and returns a personal key. The script stores it in `api.playerKey` — you'll see `✅ Registered! Your personal key is active.` and `[ST] ✅ Registered successfully` in the chat.
-5. The popup then shows the key itself with a **Copy** button and stays open until you click **Close**. You need it (with your player name) to log in to the Shockr Alliance website.
-6. Below the key the popup shows your **backup code** (the same text as `/st config export`, including the key) with its own **Copy** button. Keep it somewhere safe: `/st config import` restores all settings and the key after a reinstall.
-
-**Lost the key but still have it from an export?** `/st register` → "I still have my key" → paste it. The server checks it against the stored hash (`POST /api/enroll/restore`, 5 attempts per hour per IP) and the key simply becomes active again in this browser — nothing new is issued, so other browsers or game servers that still hold it keep working. A wrong key gives "Key not valid" and stores nothing.
-
-From then on every scan and target-watch request uses your personal key (`X-Player-Key`). `/st config get api.playerKey` shows the key again (only in your own chat, nothing is sent); `/st config list` still shows it as *set* / *not set*, and `/st status` shows whether you are registered. Registering again (e.g. new browser) gives you a new key and invalidates the old one.
-
-**Transition:** the shared alliance key (`/st config set api.key ...`) keeps working until the server admin switches it off. Players without either key get `[ST] ⚠️ Not registered — type /st register`.
-
-## Alliance Scanner Server
-
-The `server/` directory contains a self-hosted FastAPI backend that receives and stores base scans. See [docs/DEPLOY.md](docs/DEPLOY.md) for deployment and [docs/SECURITY.md](docs/SECURITY.md) for the security design.
-
-Features:
-- JSONL storage per world, per alliance
-- Per-player API keys via self-enrollment (`/st register`, bcrypt hashed); shared alliance key accepted during a transition period
-- Web viewer login with player name + personal API key (session cookie); admin endpoints on Basic Auth
-- Base list with sorting, filtering, color-coded freshness
-- Base detail: 9×16 resource grid, defense/offense units, scan history
-- Rate limiting, payload validation, container hardening
+The `server/` directory contains the FastAPI backend behind the website. See [docs/DEPLOY.md](docs/DEPLOY.md) for deployment and [docs/SECURITY.md](docs/SECURITY.md) for the security design.
 
 ## Build from Source
 
@@ -141,7 +197,7 @@ node build.js
 
 - **Shockr** (Blayne Chard) — original author, [blacha/st](https://github.com/blacha/st)
 - **NetquiK [SoO]** — maintained fork
-- **Ghozt [SoO]** — rebuild (v5.0.0+), alliance scanner
+- **Ghoϟt** — rebuild (v5.0.0+), alliance scanner and website
 
 ## License
 
