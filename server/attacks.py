@@ -2,9 +2,9 @@
 Alliance Attack Tracker — attacks on Forgotten targets, per player and per tunnel.
 
 The userscript (plugins/attack-tracker.js) reads the player's own combat
-reports and POSTs every attack on a Forgotten camp/outpost/base to
-POST /api/attack. PvP is filtered out in the userscript; the server only
-accepts the three FG target types.
+reports and POSTs every attack on a Forgotten camp/outpost/base/infected camp
+to POST /api/attack. PvP is filtered out in the userscript; the server only
+accepts the FG target types in TARGET_TYPES (infected since 5.53.2).
 
 Won and lost (5.33.0, War Tracker): `won` (report h.s) and `destroyed`
 (ad.cr = 1, the target is gone) come with each attack, plus the target's
@@ -58,7 +58,7 @@ from server.player_keys import PLAYER_ROLES
 
 log = logging.getLogger("shockr-alliance")
 
-TARGET_TYPES = ("camp", "outpost", "base")
+TARGET_TYPES = ("camp", "outpost", "base", "infected")
 RETENTION_DAYS = 30
 DEDUP_WINDOW_MS = 60 * 1000
 TUNNEL_RADIUS = 10
@@ -118,7 +118,7 @@ class AttackPayload(BaseModel):
     def validate_target_type(cls, v: str) -> str:
         v = v.strip().lower()
         if v not in TARGET_TYPES:
-            raise ValueError("targetType must be camp, outpost or base")
+            raise ValueError("targetType must be camp, outpost, base or infected")
         return v
 
     @field_validator("playerRole")

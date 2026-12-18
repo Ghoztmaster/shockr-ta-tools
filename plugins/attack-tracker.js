@@ -22,8 +22,9 @@
  *       picked up hours/days later (backfill), when the base's RT says nothing about this attack.
  * Never MarkReportsAsRead / DeleteReports / set_IsRead: the inbox is not touched.
  *
- * Logged when tp = NPCRaid (no PvP) and the target is a camp / outpost / base
- * (dbn 1-2 camp, 3 outpost, 4 base; fortress/event are skipped) - won AND,
+ * Logged when tp = NPCRaid (no PvP) and the target is a camp / outpost / base / infected camp
+ * (dbn 1-2 camp, 3 outpost, 4 base, 7 infected camp since 5.53.2;
+ * fortress/event are skipped; lib/camp-types.js) - won AND,
  * since 5.33.0 (War Tracker), lost. Per attack also: destroyed (cr = 1), the
  * target's city id (matches the LayoutScanner scans: "open" targets on the
  * War page), the CP cost (own base's CalculateAttackCommandPointCostToCoord,
@@ -48,6 +49,7 @@ import { t } from '../lib/i18n.js';
 import { chatMessage } from '../lib/main.js';
 import { readOwnRole } from '../lib/api-client.js';
 import { worldGeometry } from '../lib/poi-util.js';
+import { CAMP_TYPES } from '../lib/camp-types.js';
 
 const POLL_INTERVAL_MS = 2 * 60 * 1000;
 const FIRST_POLL_DELAY_MS = 15 * 1000;
@@ -71,8 +73,6 @@ const DONE_KEY_PREFIX = 'st-attacks-done-';     // + worldId → {cutoff, done: 
 const REPORT_TYPE_NPC_RAID = 2;
 /** Report header ad.cr: 1 = the target was destroyed (4/5 = won, target still standing). */
 const REPORT_OUTCOME_DESTROYED = 1;
-/** ENPCCampType (h.ad.dbn, as text) → target type; anything else is not logged. */
-const CAMP_TYPES = { 1: 'camp', 2: 'camp', 3: 'outpost', 4: 'base' };
 
 export class AttackTracker {
     /** Short description for `/st help`. */
@@ -300,7 +300,8 @@ export class AttackTracker {
 
 // ─── Pure helpers (exported for the tests) ───────────────────────────
 
-/** Attack (won or lost) on a Forgotten camp/outpost/base (tp NPCRaid) with coordinates. */
+/** Attack (won or lost) on a Forgotten camp/outpost/base/infected camp (tp NPCRaid) with coordinates;
+ *  h.ad.dbn (ENPCCampType, as text) must be in CAMP_TYPES (lib/camp-types.js). */
 export function isLoggable(h) {
     if (!h || h.i === undefined || h.tp !== REPORT_TYPE_NPC_RAID) return false;
     const ad = h.ad || {};

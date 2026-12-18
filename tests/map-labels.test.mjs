@@ -236,10 +236,13 @@ test('sameTarget / currentTarget: respawned target (other type or level) is a ne
         '3:3': { Type: 2, $Level: 25 },                 // base 25
         '4:4': { Type: 3, $CampType: 0, $Level: 18 },   // destroyed
         '5:5': { Type: 3, $CampType: 3 },               // level not readable
+        '6:6': { Type: 3, $CampType: 7, $Level: 30 },   // infected camp 30
     };
     const world = { GetObjectFromPosition: (x, y) => objects[`${x}:${y}`] || null };
     assert.deepEqual(mod.currentTarget(world, 1, 1), { type: 'outpost', level: 18 });
     assert.deepEqual(mod.currentTarget(world, 3, 3), { type: 'base', level: 25 });
+    assert.deepEqual(mod.currentTarget(world, 6, 6), { type: 'infected', level: 30 });
+    assert.equal(mod.sameTarget({ targetType: 'infected', targetLevel: 30 }, mod.currentTarget(world, 6, 6)), true);
     assert.equal(mod.currentTarget(world, 4, 4), null);
     assert.equal(mod.currentTarget(world, 9, 9), null);
     const outpost18 = { targetType: 'outpost', targetLevel: 18.4 };

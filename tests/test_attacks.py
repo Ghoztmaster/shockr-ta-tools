@@ -41,7 +41,7 @@ def store_with(clock=None, path=None):
 # ─── Store: validation, dedup, retention ────────────────────────────
 
 def test_payload_only_fg_target_types():
-    for t in ("camp", "outpost", "base", " Camp "):
+    for t in ("camp", "outpost", "base", "infected", " Camp "):
         AttackPayload(**attack(targetType=t))
     for t in ("player", "fortress", ""):
         with pytest.raises(ValueError):

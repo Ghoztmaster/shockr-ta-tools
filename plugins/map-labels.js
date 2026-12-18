@@ -58,6 +58,7 @@ import {
     attachMapEvents, detachMapEvents,
 } from '../lib/map-overlay.js';
 import { isLoggable } from './attack-tracker.js';
+import { CAMP_TYPES } from '../lib/camp-types.js';
 
 const WATCH_POLL_MS = 10 * 1000;
 const CLAIM_POLL_MS = 60 * 1000;
@@ -68,8 +69,6 @@ const ATTACK_MAX_AGE_MS = 7 * 24 * 3600 * 1000;
 const NAME_MAX = 10;
 /** Label top in cell heights from the cell top: under the game's own label. */
 const LABEL_TOP = 1.25;
-/** ENPCCampType (report h.ad.dbn / world object $CampType) → target type, as AttackTracker. */
-const CAMP_TYPES = { 1: 'camp', 2: 'camp', 3: 'outpost', 4: 'base' };
 
 export const STATUS = {
     attacked: { rank: 3, icon: '⚔', color: '#f44336' },

@@ -38,6 +38,7 @@
 import { chatMessage } from '../lib/main.js';
 import { t, escapeHtml } from '../lib/i18n.js';
 import { scanLockHolder } from '../lib/scanner-util.js';
+import { CAMP_TYPES } from '../lib/camp-types.js';
 
 const POLL_INTERVAL_MS = 2500;
 const LIST_REFRESH_MS = 60 * 1000;
@@ -48,8 +49,6 @@ const PLAYER_FACTIONS = [1, 2];
 /** Vis modes in which a single base is shown (world map = Region → the selection counts). */
 const BASE_VIEW_MODES = ['City', 'CombatSetup', 'Battleground'];
 
-/** World object $CampType (ENPCCampType) → target type, as AttackTracker maps the report's dbn. 0 = destroyed. */
-const CAMP_TYPES = { 1: 'camp', 2: 'camp', 3: 'outpost', 4: 'base' };
 
 export class WatchList {
     /** Short description for `/st help`. */

@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.53.1
+// @version         5.53.2
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -929,6 +929,7 @@ var ShockrTools = (() => {
       campSpawned: "{time}: New L{level} {type} spawned at {coord}",
       campTypeCamp: "Camp",
       campTypeOutpost: "Outpost",
+      campTypeInfected: "Infected Camp",
       markerTitle: "Object #{id}",
       // ── KillInfo ──
       plunderSelectFirst: "Select a Forgotten base first",
@@ -1618,6 +1619,7 @@ var ShockrTools = (() => {
       campSpawned: "{time}: Neues L{level} {type} erschienen bei {coord}",
       campTypeCamp: "Camp",
       campTypeOutpost: "Outpost",
+      campTypeInfected: "Infiziertes Camp",
       markerTitle: "Objekt #{id}",
       plunderSelectFirst: "W\xE4hle zuerst eine Forgotten-Basis",
       plunderChat: "Beute: {name} Lvl {level} \u2014 Tib {tib}, Kristall {cry}",
@@ -2300,6 +2302,7 @@ var ShockrTools = (() => {
       campSpawned: "{time}: Nieuw L{level} {type} verschenen op {coord}",
       campTypeCamp: "Camp",
       campTypeOutpost: "Outpost",
+      campTypeInfected: "Ge\xEFnfecteerd camp",
       markerTitle: "Object #{id}",
       plunderSelectFirst: "Selecteer eerst een Forgotten-base",
       plunderChat: "Buit: {name} Lvl {level} \u2014 Tib {tib}, Crystal {cry}",
@@ -4939,6 +4942,9 @@ var ShockrTools = (() => {
     }
   }
 
+  // lib/camp-types.js
+  var CAMP_TYPES = Object.freeze({ 1: "camp", 2: "camp", 3: "outpost", 4: "base", 7: "infected" });
+
   // plugins/camp-tracker.js
   var DEFAULTS = {
     size: 24,
@@ -5062,7 +5068,7 @@ var ShockrTools = (() => {
         } else {
           this._addMarker(camp.id, camp.x, camp.y, index);
           if (!this._firstUpdate && alertEnabled && index === 0) {
-            const type = t(camp.campType === 2 ? "campTypeCamp" : "campTypeOutpost");
+            const type = t(campTypeKey(camp.campType));
             const time = (/* @__PURE__ */ new Date()).toLocaleTimeString("de-DE", { hour12: false });
             const cx = Math.round(camp.x);
             const cy = Math.round(camp.y);
@@ -5149,6 +5155,12 @@ var ShockrTools = (() => {
       }
     }
   };
+  function campTypeKey(campType) {
+    const type = CAMP_TYPES[campType];
+    if (type === "camp") return "campTypeCamp";
+    if (type === "infected") return "campTypeInfected";
+    return "campTypeOutpost";
+  }
 
   // plugins/kill-info.js
   var PANEL_ID5 = "mehrstrom-killinfo-panel";
@@ -7529,7 +7541,6 @@ var ShockrTools = (() => {
   var DONE_KEY_PREFIX = "st-attacks-done-";
   var REPORT_TYPE_NPC_RAID = 2;
   var REPORT_OUTCOME_DESTROYED = 1;
-  var CAMP_TYPES = { 1: "camp", 2: "camp", 3: "outpost", 4: "base" };
   var AttackTracker = class {
     /** Short description for `/st help`. */
     get description() {
@@ -7891,7 +7902,6 @@ var ShockrTools = (() => {
   var LIST_REFRESH_MS = 60 * 1e3;
   var PLAYER_FACTIONS3 = [1, 2];
   var BASE_VIEW_MODES2 = ["City", "CombatSetup", "Battleground"];
-  var CAMP_TYPES2 = { 1: "camp", 2: "camp", 3: "outpost", 4: "base" };
   var WatchList = class {
     /** Short description for `/st help`. */
     get description() {
@@ -8118,7 +8128,7 @@ var ShockrTools = (() => {
       let targetType = null;
       let level2 = null;
       if (obj && obj.Type === 3) {
-        targetType = CAMP_TYPES2[obj.$CampType] || null;
+        targetType = CAMP_TYPES[obj.$CampType] || null;
         level2 = obj.$Level;
       } else if (obj && obj.Type === 2) {
         targetType = "base";
@@ -8529,7 +8539,6 @@ var ShockrTools = (() => {
   var ATTACK_MAX_AGE_MS = 7 * 24 * 3600 * 1e3;
   var NAME_MAX = 10;
   var LABEL_TOP = 1.25;
-  var CAMP_TYPES3 = { 1: "camp", 2: "camp", 3: "outpost", 4: "base" };
   var STATUS = {
     attacked: { rank: 3, icon: "\u2694", color: "#f44336" },
     claimed: { rank: 2, icon: "\u{1F4CC}", color: "#ff9800" },
@@ -8574,7 +8583,7 @@ var ShockrTools = (() => {
       if (!obj) return null;
       let type = null;
       if (obj.Type === 2) type = "base";
-      else if (obj.Type === 3 && obj.$CampType !== 0) type = CAMP_TYPES3[obj.$CampType] || null;
+      else if (obj.Type === 3 && obj.$CampType !== 0) type = CAMP_TYPES[obj.$CampType] || null;
       else return null;
       const level2 = typeof obj.$Level === "number" && Number.isFinite(obj.$Level) ? obj.$Level : null;
       return { type, level: level2 };
@@ -8790,7 +8799,7 @@ var ShockrTools = (() => {
         y: Number(h.ad.dby),
         playerId: me.id,
         playerName: me.name,
-        targetType: CAMP_TYPES3[parseInt(h.ad.dbn, 10)] || null,
+        targetType: CAMP_TYPES[parseInt(h.ad.dbn, 10)] || null,
         targetLevel: Number.isFinite(Number(h.ad.dbl)) ? Number(h.ad.dbl) : null
       }));
       this.render();
@@ -18038,7 +18047,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.53.1";
+  var ST_VERSION = "5.53.2";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();

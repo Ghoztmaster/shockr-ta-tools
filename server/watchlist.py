@@ -40,7 +40,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 log = logging.getLogger("shockr-alliance")
 
-TARGET_TYPES = ("camp", "outpost", "base")
+TARGET_TYPES = ("camp", "outpost", "base", "infected")
 ACTIONS = ("claim", "unclaim", "unclaim_all", "list")
 CLAIM_TTL_SECONDS = 24 * 3600
 
@@ -70,7 +70,7 @@ class WatchlistPayload(BaseModel):
     def validate_target_type(cls, v: str) -> str:
         v = v.strip().lower()
         if v and v not in TARGET_TYPES:
-            raise ValueError("targetType must be camp, outpost or base")
+            raise ValueError("targetType must be camp, outpost, base or infected")
         return v
 
     @model_validator(mode="after")
@@ -78,7 +78,7 @@ class WatchlistPayload(BaseModel):
         if self.action in ("claim", "unclaim") and (self.targetX is None or self.targetY is None):
             raise ValueError(f"{self.action} needs targetX and targetY")
         if self.action == "claim" and not self.targetType:
-            raise ValueError("claim needs targetType (camp, outpost or base)")
+            raise ValueError("claim needs targetType (camp, outpost, base or infected)")
         return self
 
 

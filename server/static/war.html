@@ -205,6 +205,7 @@
             <option value="camp">Camp</option>
             <option value="outpost">Outpost</option>
             <option value="base">Base</option>
+            <option value="infected" data-i18n="typeInfected">Infected</option>
         </select>
     </div>
     <div title="Coordinate range (empty = no limit)">
@@ -419,7 +420,7 @@ function targetHtml(t) {
     const open = expanded.has(t.key);
     const who = t.attackers.map(p => p.attacks > 1 ? `${p.playerName} ×${p.attacks}` : p.playerName).join(', ');
     let html = `<tr class="target s-${t.status}" data-key="${esc(t.key)}">
-        <td>${t.attacks ? (open ? '▾ ' : '▸ ') : ''}${esc(cap(t.targetType))} L${Math.floor(t.targetLevel)}</td>
+        <td>${t.attacks ? (open ? '▾ ' : '▸ ') : ''}${esc(typeLabel(t.targetType))} L${Math.floor(t.targetLevel)}</td>
         <td>${t.x}:${t.y}</td>
         <td>${esc(t.sectorName)}</td>
         <td class="status">${STATUS_LABEL[t.status]}</td>
@@ -476,6 +477,8 @@ function renderPickers() {
 }
 
 function cap(s) { return s ? s[0].toUpperCase() + s.slice(1) : s; }
+/** Target type as shown: Camp/Outpost/Base (game terms), infected translated. */
+function typeLabel(type) { return type === 'infected' ? T('typeInfected') : cap(type); }
 
 /** "08:43" today, otherwise "Mon 28.10 08:43" (browser locale). */
 function timeLabel(ms) {
@@ -546,6 +549,7 @@ for (const k of ['xMin', 'xMax', 'yMin', 'yMax']) {
 
 document.addEventListener('shockr-lang', () => {
     if (lastStatus) showStatus(lastStatus.text, lastStatus.error);
+    renderTargets();   // the infected type label is translated
 });
 
 load();

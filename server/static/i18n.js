@@ -51,6 +51,7 @@
             // Base overview
             basesPageTitle: 'Shockr Alliance Scanner',
             navTargetWatch: '🎯 Target Watch',
+            typeInfected: 'Infected',
             filterType: 'Type:',
             filterMinLevel: 'Min Level:',
             filterAny: 'any',
@@ -394,6 +395,7 @@
             loginUnreachable: 'Server nicht erreichbar',
             basesPageTitle: 'Shockr Allianz-Scanner',
             navTargetWatch: '🎯 Zielbeobachtung',
+            typeInfected: 'Infiziert',
             filterType: 'Typ:',
             filterMinLevel: 'Min. Level:',
             filterAny: 'alle',
@@ -735,6 +737,7 @@
             loginUnreachable: 'Server niet bereikbaar',
             basesPageTitle: 'Shockr Alliance Scanner',
             navTargetWatch: '🎯 Target Watch',
+            typeInfected: 'Geïnfecteerd',
             filterType: 'Type:',
             filterMinLevel: 'Min. level:',
             filterAny: 'alle',

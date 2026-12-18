@@ -23,6 +23,7 @@
 import { chatMessage } from '../lib/main.js';
 import { t } from '../lib/i18n.js';
 import { getMainCity, getObjectsNearCity } from '../lib/city-util.js';
+import { CAMP_TYPES } from '../lib/camp-types.js';
 
 const DEFAULTS = {
     size: 24,
@@ -187,7 +188,7 @@ export class CampTracker {
 
                 // Alert (skip first load to avoid spam)
                 if (!this._firstUpdate && alertEnabled && index === 0) {
-                    const type = t(camp.campType === 2 ? 'campTypeCamp' : 'campTypeOutpost');
+                    const type = t(campTypeKey(camp.campType));
                     const time = new Date().toLocaleTimeString('de-DE', { hour12: false });
                     const cx = Math.round(camp.x);
                     const cy = Math.round(camp.y);
@@ -292,4 +293,12 @@ export class CampTracker {
             }
         } catch { /* ignore */ }
     }
+}
+
+/** i18n key for the spawn alert: camp / infected camp, anything else (outpost, base) as outpost. */
+export function campTypeKey(campType) {
+    const type = CAMP_TYPES[campType];
+    if (type === 'camp') return 'campTypeCamp';
+    if (type === 'infected') return 'campTypeInfected';
+    return 'campTypeOutpost';
 }

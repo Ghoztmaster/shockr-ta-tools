@@ -1,7 +1,31 @@
 {
-  "version": "5.53.1",
-  "date": "2026-11-20",
+  "version": "5.53.2",
+  "date": "2026-12-18",
   "changelog": [
+    {
+      "version": "5.53.2",
+      "date": "2026-12-18",
+      "changes": {
+        "en": [
+          "Attack Tracker now logs attacks on Infected Camps (target type infected); attacks from the last days are picked up after the update",
+          "Infected Camps can be claimed on the WatchList and show up in MapLabels",
+          "Loot and War page: Infected as its own type, with its own option in the Type filter",
+          "CampTracker: spawn alert names an Infected Camp correctly instead of Outpost"
+        ],
+        "de": [
+          "Attack Tracker meldet jetzt Angriffe auf Infizierte Camps (Zieltyp infected); Angriffe der letzten Tage kommen nach dem Update nach",
+          "Infizierte Camps lassen sich auf der WatchList reservieren und erscheinen in MapLabels",
+          "Loot- und War-Seite: Infiziert als eigener Typ, mit eigener Option im Typ-Filter",
+          "CampTracker: Spawn-Meldung nennt ein Infiziertes Camp korrekt statt Outpost"
+        ],
+        "nl": [
+          "Attack Tracker logt nu aanvallen op Infected Camps (targettype infected); aanvallen van de afgelopen dagen komen na de update alsnog binnen",
+          "Infected Camps zijn te claimen op de WatchList en verschijnen in MapLabels",
+          "Loot- en War-pagina: Geïnfecteerd als eigen type, met een eigen optie in het Type-filter",
+          "CampTracker: spawn-melding noemt een Infected Camp nu correct i.p.v. Outpost"
+        ]
+      }
+    },
     {
       "version": "5.53.1",
       "date": "2026-11-20",
@@ -71,24 +95,6 @@
         "nl": [
           "Globale phe ingebouwd (window.phe = webfrontend.phe), zoals de infernal wrapper deed - voor MehrStrom, TAMap en andere scripts die phe.cnc.Util aanroepen",
           "Stopt na 20 s als de client geen webfrontend.phe heeft; de chat toont dan Patch mislukt: phe"
-        ]
-      }
-    },
-    {
-      "version": "5.51.0",
-      "date": "2026-11-11",
-      "changes": {
-        "en": [
-          "Infernal wrapper built in: get_Simulation, DoStep, get_OffenseUnits and get_DefenseUnits, so TABS no longer needs the separate infernal wrapper script",
-          "Patch failures in chat now name the function, e.g. Battleground (get_Simulation, DoStep)"
-        ],
-        "de": [
-          "Infernal Wrapper eingebaut: get_Simulation, DoStep, get_OffenseUnits und get_DefenseUnits - TABS braucht das separate Infernal-Wrapper-Script nicht mehr",
-          "Patch-Fehler im Chat nennen jetzt die Funktion, z. B. Battleground (get_Simulation, DoStep)"
-        ],
-        "nl": [
-          "Infernal wrapper ingebouwd: get_Simulation, DoStep, get_OffenseUnits en get_DefenseUnits - TABS heeft het losse infernal wrapper-script niet meer nodig",
-          "Patch-meldingen in de chat noemen nu de functie, bijv. Battleground (get_Simulation, DoStep)"
         ]
       }
     }

@@ -43,6 +43,7 @@ def claim(store, player_id=164, name="GhoztMasters", x=84, y=293, force=False, s
 
 def test_payload_validation():
     WatchlistPayload(**body())
+    WatchlistPayload(**body(targetType="infected"))   # infected camp, 5.53.2
     WatchlistPayload(**body(action="list", targetX=None, targetY=None, targetType=""))
     WatchlistPayload(**body(action="unclaim_all", targetX=None, targetY=None))
     for bad in (body(action="steal"), body(targetType="player"), body(action="claim", targetType=""),

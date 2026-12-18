@@ -103,6 +103,15 @@ test('won and lost attacks on FG camp/outpost/base are loggable', () => {
     assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '6', dbx: 1, dby: 1 } })), false, 'fortress');
     assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '1', dbx: 1, dby: 1 } })), true, 'camp');
     assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '4', dbx: 1, dby: 1 } })), true, 'base');
+    assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '7', dbx: 1, dby: 1 } })), true, 'infected camp (5.53.2)');
+    assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '5', dbx: 1, dby: 1 } })), false, 'event');
+});
+
+test('infected camp (dbn 7) is sent as targetType infected', () => {
+    const a = mod.buildAttack(header({ ad: { cr: 1, dbl: 31, dbn: '7', dbx: 120, dby: 340 } }), 477, { tib: 0, cry: 0, credits: 0 });
+    assert.equal(a.targetType, 'infected');
+    assert.equal(a.targetLevel, 31);
+    assert.equal(a.destroyed, true);
 });
 
 test('payload matches the server schema', () => {

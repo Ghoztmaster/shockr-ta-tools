@@ -102,6 +102,7 @@
     .type-camp { color: #8bc34a; }
     .type-outpost { color: #4fc3f7; }
     .type-base { color: #ff9800; }
+    .type-infected { color: #ba68c8; }
 
     .loading { text-align: center; padding: 40px; color: #666; }
 
@@ -161,6 +162,7 @@
             <option value="camp">Camp</option>
             <option value="outpost">Outpost</option>
             <option value="base">Base</option>
+            <option value="infected" data-i18n="typeInfected">Infected</option>
         </select>
     </div>
     <div>
@@ -311,13 +313,18 @@ function render() {
     }));
 }
 
+/** Target type as shown: game terms (camp/outpost/base) as is, infected translated. */
+function typeLabel(type) {
+    return type === 'infected' ? T('typeInfected') : type;
+}
+
 function targetHtml(t) {
     const key = t.key;
     const expanded = open.has(key);
     const avgTip = T('lootAvgTip', { tib: fmt(t.avgTib), crystal: fmt(t.avgCrystal), credits: fmt(t.avgCredits), rp: fmt(t.avgRp) });
     const row = `<tr class="target${expanded ? ' open' : ''}" data-key="${key}" title="${esc(T('lootToggleDetail'))}">
         <td><span class="caret">${expanded ? '▾' : '▸'}</span>${t.x}:${t.y}</td>
-        <td><span class="type-${esc(t.targetType)}">${esc(t.targetType)}</span></td>
+        <td><span class="type-${esc(t.targetType)}">${esc(typeLabel(t.targetType))}</span></td>
         <td class="num">${Math.floor(t.targetLevel)}</td>
         <td class="num">${t.attackCount}</td>
         <td class="num" title="${esc(t.players.join(', '))}">${t.players.length}</td>
