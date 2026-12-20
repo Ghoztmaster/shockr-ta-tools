@@ -18,7 +18,7 @@ async function load() {
             name: 'stub-main',
             setup(b) {
                 b.onResolve({ filter: /(^|\/)main\.js$/ }, () => ({ path: 'main', namespace: 'stub' }));
-                b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'export function chatMessage() {}' }));
+                b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'export function chatMessage(m) { (globalThis.__stChat ||= []).push(m); }' }));
             },
         }],
     });
@@ -43,6 +43,7 @@ function setupGame(headers, loot = { 2: 120000, 3: 85000, 4: 42000 }) {
     };
     let delivered = null;
     const requested = [];
+    const pages = [];
     const forbidden = [];
     const reports = {
         RequestReportData(id) {
@@ -66,7 +67,9 @@ function setupGame(headers, loot = { 2: 120000, 3: 85000, 4: 42000 }) {
                 SendSimpleCommand(name, args, cb) {
                     assert.equal(name, 'GetReportHeaderAll');
                     assert.equal(args.type, 1);
-                    setTimeout(() => cb(null, headers), 1);
+                    pages.push(args.skip);
+                    const skip = args.skip || 0;
+                    setTimeout(() => cb(null, headers.slice(skip, skip + (args.take || headers.length))), 1);
                 },
             }) },
         },
@@ -76,7 +79,7 @@ function setupGame(headers, loot = { 2: 120000, 3: 85000, 4: 42000 }) {
         createEventDelegate: (type, ctx, fn) => fn,
         attachNetEvent: (src, name, type, ctx, fn) => { delivered = fn; },
     } } } };
-    return { requested, forbidden, store };
+    return { requested, forbidden, store, pages };
 }
 
 function fakeApi() {
@@ -103,15 +106,20 @@ test('won and lost attacks on FG camp/outpost/base are loggable', () => {
     assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '6', dbx: 1, dby: 1 } })), false, 'fortress');
     assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '1', dbx: 1, dby: 1 } })), true, 'camp');
     assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '4', dbx: 1, dby: 1 } })), true, 'base');
-    assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '7', dbx: 1, dby: 1 } })), true, 'infected camp (5.53.2)');
+    assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '10', dbx: 1, dby: 1 } })), true, 'infected camp: report dbn 10 (5.53.3)');
+    assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '7', dbx: 1, dby: 1 } })), false, 'dbn 7 is the MAP type of an infected camp, not a report type');
     assert.equal(mod.isLoggable(header({ ad: { dbl: 18, dbn: '5', dbx: 1, dby: 1 } })), false, 'event');
 });
 
-test('infected camp (dbn 7) is sent as targetType infected', () => {
-    const a = mod.buildAttack(header({ ad: { cr: 1, dbl: 31, dbn: '7', dbx: 120, dby: 340 } }), 477, { tib: 0, cry: 0, credits: 0 });
+test('infected camp (report dbn 10) is sent as targetType infected; dbn 7 is not', () => {
+    // Header as read live on 2026-12-20 (docs/probes/infected-camp-probe.js)
+    const live = { __type: 'CombatHeaderData:#PresentationService', cr: 1, dbl: 49, dbn: '10', dbx: 198, dby: 301 };
+    const a = mod.buildAttack(header({ ad: live }), 477, { tib: 0, cry: 0, credits: 0 });
     assert.equal(a.targetType, 'infected');
-    assert.equal(a.targetLevel, 31);
+    assert.equal(a.targetLevel, 49);
+    assert.deepEqual([a.targetX, a.targetY], [198, 301]);
     assert.equal(a.destroyed, true);
+    assert.equal(mod.buildAttack(header({ ad: { ...live, dbn: '7' } }), 477, {}), null, 'dbn 7 in a report: not infected');
 });
 
 test('payload matches the server schema', () => {
@@ -229,4 +237,87 @@ test('at most one POST per 5 s; failed POST keeps the outbox', async () => {
     assert.equal(api.posts.length, 2);
     assert.equal(JSON.parse(localStorage.getItem('st-attacks-outbox')).length, 0);
     tracker.stop();
+});
+
+// ─── /st attacks backfill (5.53.3) ───────────────────────────────────
+
+function fakeCli() {
+    const commands = {};
+    return { commands, register: (n, fn) => { commands[n] = fn; }, unregister: (n) => { delete commands[n]; } };
+}
+
+test('/st attacks: registered while running, usage for an unknown subcommand', async () => {
+    setupGame([]);
+    const cli = fakeCli();
+    globalThis.__stChat = [];
+    const tracker = new mod.AttackTracker({ get: () => undefined }, fakeApi(), cli);
+    try {
+        await tracker.start();
+        assert.equal(typeof cli.commands.attacks, 'function');
+        cli.commands.attacks(['nonsense']);
+        assert.ok(globalThis.__stChat.some(l => l.includes('/st attacks backfill')), globalThis.__stChat.join('\n'));
+    } finally {
+        tracker.stop();
+    }
+    assert.equal(cli.commands.attacks, undefined, 'unregistered on stop');
+});
+
+test('backfill reads past the newest 50, ignores the cutoff, skips done and > 7 days', async () => {
+    // Newest first: 60 PvP reports, then 25 infected attacks (dbn 10) as on 18 Dec,
+    // one infected attack already done, one older than 7 days, then 20 PvP
+    const headers = [];
+    let id = 1000;
+    let t = NOW - 1000;
+    for (let i = 0; i < 60; i++) headers.push(header({ i: id--, t: t -= 60_000, tp: 1 }));
+    const infected = [];
+    for (let i = 0; i < 25; i++) {
+        const h = header({ i: id--, t: t -= 60_000, ad: { cr: 4, dbl: 50, dbn: '10', dbx: 200, dby: 296 } });
+        headers.push(h);
+        infected.push(h.i);
+    }
+    const done = header({ i: id--, t: t -= 60_000, ad: { cr: 1, dbl: 50, dbn: '10', dbx: 200, dby: 296 } });
+    headers.push(done);
+    headers.push(header({ i: id--, t: NOW - 8 * 86400 * 1000, ad: { cr: 1, dbl: 50, dbn: '10', dbx: 1, dby: 1 } }));
+    for (let i = 0; i < 20; i++) headers.push(header({ i: id--, t: NOW - 9 * 86400 * 1000 - i, tp: 1 }));
+
+    const game = setupGame(headers);
+    // Cutoff newer than every attack (as after a busy day) and one id already done
+    localStorage.setItem('st-attacks-done-477', JSON.stringify({ cutoff: NOW - 2000, done: [[done.i, done.t]] }));
+    globalThis.__stChat = [];
+    const tracker = new mod.AttackTracker({ get: () => undefined }, fakeApi());
+    tracker.running = true;
+    let result;
+    try {
+        tracker.poll();
+        await sleep(20);
+        assert.equal(tracker._pending.length + (tracker._inFlight ? 1 : 0), 0, 'the normal poll finds nothing (newest 50 are PvP)');
+        result = await tracker.backfill();
+        const queued = [...(tracker._inFlight ? [tracker._inFlight.header.i] : []), ...tracker._pending.map(p => p.header.i)];
+        assert.deepEqual(queued.sort(), [...infected].sort(), 'exactly the 25 infected attacks');
+    } finally {
+        tracker.stop();
+    }
+    assert.deepEqual(result, { read: 100, queued: 25 });
+    assert.deepEqual(game.pages, [0, 0, 50], 'poll page, then two backfill pages: the second reaches past 7 days');
+    assert.deepEqual(game.forbidden, []);
+    assert.ok(globalThis.__stChat.some(l => l.includes('100') && l.includes('25')), globalThis.__stChat.join('\n'));
+});
+
+test('backfill stops at 500 reports deep', async () => {
+    const headers = [];
+    for (let i = 0; i < 700; i++) headers.push(header({ i: 5000 - i, t: NOW - 1000 - i, tp: 1 }));
+    const game = setupGame(headers);
+    const tracker = new mod.AttackTracker({ get: () => undefined }, fakeApi());
+    tracker.running = true;
+    const origLog = console.log;
+    console.log = () => {};
+    let result;
+    try {
+        result = await tracker.backfill();
+    } finally {
+        console.log = origLog;
+        tracker.stop();
+    }
+    assert.equal(result.read, 500);
+    assert.deepEqual(game.pages, [0, 50, 100, 150, 200, 250, 300, 350, 400, 450]);
 });

@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.53.2
+// @version         5.53.3
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -1008,6 +1008,10 @@ var ShockrTools = (() => {
       attackLogged: "Attack logged: {type} L{level} @ {x}:{y}",
       attackLoggedLost: "Attack logged: {type} L{level} @ {x}:{y} (lost)",
       attackLoggedMany: "{n} attacks logged",
+      attacksUsage: "Usage: /st attacks backfill \u2014 read up to 500 reports back and log missed attacks of the last 7 days",
+      attacksBackfillStart: "Backfill: reading up to {max} reports back\u2026",
+      attacksBackfillBusy: "Backfill is already running",
+      attacksBackfillDone: "Backfill: {read} reports read, {queued} attack(s) queued to log",
       descWatchList: "Claim Forgotten targets you intend to attack (/st watch) \u2014 visible to the alliance",
       descBaseInfo: "Offense/defense level + number (#1, #2\u2026) at player bases on the world map",
       descAttackRange: "Attack range circle around your own bases on the world map",
@@ -1143,6 +1147,7 @@ var ShockrTools = (() => {
       wavyCountOne: "Forgotten bases within attack range: {count} ({countW}) \xB7 1 wave",
       wavyLevels: "Levels: {levels}",
       helpCmdWatch: "Claim the selected FG target (force: claim anyway)",
+      helpCmdAttacksBackfill: "Log missed attacks: read up to 500 reports back (last 7 days)",
       helpCmdUnwatch: "Remove your claim on the selected target (all: every claim)",
       watchClaimed: "{type} lvl {level} @ {x}:{y} claimed",
       watchRefreshed: "{type} lvl {level} @ {x}:{y} claimed again (24 h from now)",
@@ -1691,6 +1696,10 @@ var ShockrTools = (() => {
       attackLogged: "Angriff gemeldet: {type} L{level} @ {x}:{y}",
       attackLoggedLost: "Angriff gemeldet: {type} L{level} @ {x}:{y} (verloren)",
       attackLoggedMany: "{n} Angriffe gemeldet",
+      attacksUsage: "Verwendung: /st attacks backfill \u2014 bis zu 500 Berichte zur\xFCcklesen und verpasste Angriffe der letzten 7 Tage melden",
+      attacksBackfillStart: "Backfill: lese bis zu {max} Berichte zur\xFCck\u2026",
+      attacksBackfillBusy: "Backfill l\xE4uft bereits",
+      attacksBackfillDone: "Backfill: {read} Berichte gelesen, {queued} Angriff(e) zum Melden eingereiht",
       descWatchList: "Forgotten-Ziele reservieren, die du angreifen willst (/st watch) \u2014 f\xFCr die Allianz sichtbar",
       descBaseInfo: "Offensiv-/Defensivlevel + Nummer (#1, #2\u2026) an Spielerbasen auf der Weltkarte",
       descAttackRange: "Angriffsreichweite als Kreis um deine eigenen Basen auf der Weltkarte",
@@ -1826,6 +1835,7 @@ var ShockrTools = (() => {
       wavyCountOne: "Forgotten-Basen in Angriffsreichweite: {count} ({countW}) \xB7 1 Welle",
       wavyLevels: "Level: {levels}",
       helpCmdWatch: "Ausgew\xE4hltes FG-Ziel reservieren (force: trotzdem reservieren)",
+      helpCmdAttacksBackfill: "Verpasste Angriffe melden: bis zu 500 Berichte zur\xFCcklesen (letzte 7 Tage)",
       helpCmdUnwatch: "Deine Reservierung des ausgew\xE4hlten Ziels entfernen (all: alle)",
       watchClaimed: "{type} Lv {level} @ {x}:{y} reserviert",
       watchRefreshed: "{type} Lv {level} @ {x}:{y} erneut reserviert (24 Std. ab jetzt)",
@@ -2374,6 +2384,10 @@ var ShockrTools = (() => {
       attackLogged: "Aanval gemeld: {type} L{level} @ {x}:{y}",
       attackLoggedLost: "Aanval gemeld: {type} L{level} @ {x}:{y} (verloren)",
       attackLoggedMany: "{n} aanvallen gemeld",
+      attacksUsage: "Gebruik: /st attacks backfill \u2014 leest tot 500 rapporten terug en meldt gemiste aanvallen van de afgelopen 7 dagen",
+      attacksBackfillStart: "Backfill: leest tot {max} rapporten terug\u2026",
+      attacksBackfillBusy: "Backfill loopt al",
+      attacksBackfillDone: "Backfill: {read} rapporten gelezen, {queued} aanval(len) in de wachtrij om te melden",
       descWatchList: "Forgotten-targets claimen die je wilt aanvallen (/st watch) \u2014 zichtbaar voor de alliance",
       descBaseInfo: "Offense-/defense-level + nummer (#1, #2\u2026) bij speler-bases op de wereldkaart",
       descAttackRange: "Aanvalsbereik als cirkel rond je eigen bases op de wereldkaart",
@@ -2509,6 +2523,7 @@ var ShockrTools = (() => {
       wavyCountOne: "Forgotten-bases binnen aanvalsbereik: {count} ({countW}) \xB7 1 wave",
       wavyLevels: "Levels: {levels}",
       helpCmdWatch: "Geselecteerd FG-target claimen (force: toch claimen)",
+      helpCmdAttacksBackfill: "Gemiste aanvallen melden: leest tot 500 rapporten terug (laatste 7 dagen)",
       helpCmdUnwatch: "Je claim op het geselecteerde target verwijderen (all: alle claims)",
       watchClaimed: "{type} lvl {level} @ {x}:{y} geclaimd",
       watchRefreshed: "{type} lvl {level} @ {x}:{y} opnieuw geclaimd (24 uur vanaf nu)",
@@ -3983,6 +3998,7 @@ var ShockrTools = (() => {
     { cmd: "scanalliance", usage: "/st scanalliance", key: "helpCmdScanAlliance" },
     { cmd: "watch", usage: "/st watch [force]", key: "helpCmdWatch" },
     { cmd: "unwatch", usage: "/st unwatch [all]", key: "helpCmdUnwatch" },
+    { cmd: "attacks", usage: "/st attacks backfill", key: "helpCmdAttacksBackfill" },
     { cmd: "formation", usage: "/st formation save|load|list|delete [name]", key: "helpCmdFormation" },
     { cmd: "targets", usage: "/st targets", key: "helpCmdTargets" },
     { cmd: "markers", usage: "/st markers", key: "helpCmdMarkers" },
@@ -4943,7 +4959,8 @@ var ShockrTools = (() => {
   }
 
   // lib/camp-types.js
-  var CAMP_TYPES = Object.freeze({ 1: "camp", 2: "camp", 3: "outpost", 4: "base", 7: "infected" });
+  var REPORT_CAMP_TYPES = Object.freeze({ 1: "camp", 2: "camp", 3: "outpost", 4: "base", 10: "infected" });
+  var MAP_CAMP_TYPES = Object.freeze({ 1: "camp", 2: "camp", 3: "outpost", 4: "base", 7: "infected" });
 
   // plugins/camp-tracker.js
   var DEFAULTS = {
@@ -5156,7 +5173,7 @@ var ShockrTools = (() => {
     }
   };
   function campTypeKey(campType) {
-    const type = CAMP_TYPES[campType];
+    const type = MAP_CAMP_TYPES[campType];
     if (type === "camp") return "campTypeCamp";
     if (type === "infected") return "campTypeInfected";
     return "campTypeOutpost";
@@ -7536,6 +7553,8 @@ var ShockrTools = (() => {
   var OUTBOX_MAX = 200;
   var DONE_MAX = 100;
   var BACKFILL_DAYS = 7;
+  var BACKFILL_PAGE = 50;
+  var BACKFILL_MAX = 500;
   var CHAT_MAX_LINES = 3;
   var OUTBOX_KEY = "st-attacks-outbox";
   var DONE_KEY_PREFIX = "st-attacks-done-";
@@ -7546,10 +7565,12 @@ var ShockrTools = (() => {
     get description() {
       return t("descAttackTracker");
     }
-    constructor(config, apiClient) {
+    constructor(config, apiClient, cli = null) {
       this.name = "AttackTracker";
       this.config = config;
       this.api = apiClient;
+      this.cli = cli;
+      this._backfillBusy = false;
       this.running = false;
       this._pollTimer = null;
       this._firstTimer = null;
@@ -7567,11 +7588,14 @@ var ShockrTools = (() => {
     }
     async start() {
       this.running = true;
+      if (this.cli) this.cli.register("attacks", (args) => this.command(args));
       this._firstTimer = setTimeout(() => this.poll(), FIRST_POLL_DELAY_MS);
       this._pollTimer = setInterval(() => this.poll(), POLL_INTERVAL_MS2);
     }
     stop() {
       this.running = false;
+      if (this.cli) this.cli.unregister("attacks");
+      this._backfillBusy = false;
       for (const timer of [this._firstTimer, this._flushTimer, this._nextRequestTimer]) {
         if (timer) clearTimeout(timer);
       }
@@ -7620,10 +7644,67 @@ var ShockrTools = (() => {
     }
     _onHeaders(worldId3, headers) {
       if (!this.running) return;
+      this._queue(worldId3, headers, loadDone(worldId3).cutoff);
+    }
+    /** Queue the loggable headers newer than `since` that are not done, pending or in flight. Returns the count. */
+    _queue(worldId3, headers, since2) {
       const state = loadDone(worldId3);
-      const fresh = headers.filter((h) => isLoggable(h) && h.t > state.cutoff && !state.done.some(([id]) => id === h.i) && !(this._inFlight && this._inFlight.header.i === h.i) && !this._pending.some((p) => p.header.i === h.i)).reverse();
+      const fresh = headers.filter((h) => isLoggable(h) && h.t > since2 && !state.done.some(([id]) => id === h.i) && !(this._inFlight && this._inFlight.header.i === h.i) && !this._pending.some((p) => p.header.i === h.i)).sort((a, b) => a.t - b.t);
       for (const h of fresh) this._pending.push({ header: h, worldId: worldId3, attempts: 0 });
       this._processNext();
+      return fresh.length;
+    }
+    /** `/st attacks backfill`. */
+    command(args = []) {
+      if ((args[0] || "").toLowerCase() === "backfill") return this.backfill();
+      chatMessage(`[ST] ${t("attacksUsage")}`);
+      return null;
+    }
+    /**
+     * One-off deep read: header pages of BACKFILL_PAGE down to BACKFILL_MAX
+     * (stops at an empty/short page or once past BACKFILL_DAYS), then every
+     * loggable report of the last BACKFILL_DAYS not yet done is queued -
+     * the cutoff is ignored. Resolves to {read, queued} or null.
+     */
+    async backfill() {
+      if (!this.running) return null;
+      if (!this.api.isConfigured) {
+        chatMessage(`[ST] ${t("attackTrackerStatusNoServer")}`);
+        return null;
+      }
+      if (this._backfillBusy) {
+        chatMessage(`[ST] ${t("attacksBackfillBusy")}`);
+        return null;
+      }
+      const util = gameUtil();
+      let md, net, worldId3;
+      try {
+        md = ClientLib.Data.MainData.GetInstance();
+        net = ClientLib.Net.CommunicationManager.GetInstance();
+        worldId3 = Number(md.get_Server().get_WorldId());
+      } catch {
+        return null;
+      }
+      if (!util || !worldId3 || !this._ensureListener(md, util)) return null;
+      this._backfillBusy = true;
+      chatMessage(`[ST] ${t("attacksBackfillStart", { max: BACKFILL_MAX })}`);
+      const since2 = Date.now() - BACKFILL_DAYS * 86400 * 1e3;
+      const headers = [];
+      try {
+        for (let skip = 0; skip < BACKFILL_MAX && this.running; skip += BACKFILL_PAGE) {
+          if (skip) await new Promise((r) => setTimeout(r, REQUEST_SPACING_MS));
+          const page = await requestHeaders(net, util, skip, BACKFILL_PAGE);
+          if (!page) break;
+          headers.push(...page);
+          if (page.length < BACKFILL_PAGE || page.some((h) => h.t < since2)) break;
+        }
+      } finally {
+        this._backfillBusy = false;
+      }
+      if (!this.running) return null;
+      const queued = this._queue(worldId3, headers, since2);
+      chatMessage(`[ST] ${t("attacksBackfillDone", { read: headers.length, queued })}`);
+      return { read: headers.length, queued };
     }
     _ensureListener(md, util) {
       if (this._listener) return true;
@@ -7759,7 +7840,7 @@ var ShockrTools = (() => {
   function isLoggable(h) {
     if (!h || h.i === void 0 || h.tp !== REPORT_TYPE_NPC_RAID) return false;
     const ad = h.ad || {};
-    return !!CAMP_TYPES[parseInt(ad.dbn, 10)] && Number.isFinite(Number(ad.dbx)) && Number.isFinite(Number(ad.dby)) && typeof h.t === "number";
+    return !!REPORT_CAMP_TYPES[parseInt(ad.dbn, 10)] && Number.isFinite(Number(ad.dbx)) && Number.isFinite(Number(ad.dby)) && typeof h.t === "number";
   }
   function buildAttack(h, worldId3, d) {
     if (!isLoggable(h)) return null;
@@ -7767,7 +7848,7 @@ var ShockrTools = (() => {
     const level2 = Number(ad.dbl);
     const cr = parseInt(ad.cr, 10);
     const attack = {
-      targetType: CAMP_TYPES[parseInt(ad.dbn, 10)],
+      targetType: REPORT_CAMP_TYPES[parseInt(ad.dbn, 10)],
       targetLevel: Number.isFinite(level2) && level2 >= 0 ? level2 : 0,
       targetX: Math.round(Number(ad.dbx)),
       targetY: Math.round(Number(ad.dby)),
@@ -7860,6 +7941,26 @@ var ShockrTools = (() => {
     if (typeof webfrontend !== "undefined" && webfrontend.phe && webfrontend.phe.cnc && webfrontend.phe.cnc.Util) return webfrontend.phe.cnc.Util;
     if (typeof phe !== "undefined" && phe.cnc && phe.cnc.Util) return phe.cnc.Util;
     return null;
+  }
+  function requestHeaders(net, util, skip, take) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(null), ANSWER_TIMEOUT_MS);
+      try {
+        net.SendSimpleCommand(
+          "GetReportHeaderAll",
+          { type: 1, skip, take, sort: 1, ascending: false },
+          util.createEventDelegate(ClientLib.Net.CommandResult, null, (ctx, data) => {
+            clearTimeout(timer);
+            resolve(Array.isArray(data) ? data : []);
+          }),
+          null
+        );
+      } catch (e) {
+        clearTimeout(timer);
+        console.warn("[ST] AttackTracker: GetReportHeaderAll failed", e && e.message);
+        resolve(null);
+      }
+    });
   }
   function loadOutbox() {
     try {
@@ -8128,7 +8229,7 @@ var ShockrTools = (() => {
       let targetType = null;
       let level2 = null;
       if (obj && obj.Type === 3) {
-        targetType = CAMP_TYPES[obj.$CampType] || null;
+        targetType = MAP_CAMP_TYPES[obj.$CampType] || null;
         level2 = obj.$Level;
       } else if (obj && obj.Type === 2) {
         targetType = "base";
@@ -8583,7 +8684,7 @@ var ShockrTools = (() => {
       if (!obj) return null;
       let type = null;
       if (obj.Type === 2) type = "base";
-      else if (obj.Type === 3 && obj.$CampType !== 0) type = CAMP_TYPES[obj.$CampType] || null;
+      else if (obj.Type === 3 && obj.$CampType !== 0) type = MAP_CAMP_TYPES[obj.$CampType] || null;
       else return null;
       const level2 = typeof obj.$Level === "number" && Number.isFinite(obj.$Level) ? obj.$Level : null;
       return { type, level: level2 };
@@ -8799,7 +8900,7 @@ var ShockrTools = (() => {
         y: Number(h.ad.dby),
         playerId: me.id,
         playerName: me.name,
-        targetType: CAMP_TYPES[parseInt(h.ad.dbn, 10)] || null,
+        targetType: REPORT_CAMP_TYPES[parseInt(h.ad.dbn, 10)] || null,
         targetLevel: Number.isFinite(Number(h.ad.dbl)) ? Number(h.ad.dbl) : null
       }));
       this.render();
@@ -18047,7 +18148,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.53.2";
+  var ST_VERSION = "5.53.3";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();
@@ -18079,7 +18180,7 @@ var ShockrTools = (() => {
       onConfig: () => cli.openConfigMenu(),
       onPlugins: () => pluginPanel && pluginPanel.toggle()
     });
-    const attackTracker = new AttackTracker(config, api);
+    const attackTracker = new AttackTracker(config, api, cli);
     const watchList = new WatchList(config, cli, api);
     const targetWatcher = new TargetWatcher(config, api);
     attackTracker.onUnclaimed = (claim) => watchList.notifyDefeated(claim);

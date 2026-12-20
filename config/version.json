@@ -1,7 +1,25 @@
 {
-  "version": "5.53.2",
-  "date": "2026-12-18",
+  "version": "5.53.3",
+  "date": "2026-12-20",
   "changelog": [
+    {
+      "version": "5.53.3",
+      "date": "2026-12-20",
+      "changes": {
+        "en": [
+          "Fix: attacks on Infected Camps are now really logged - reports number them 10, not 7 (verified in the game)",
+          "New: /st attacks backfill reads up to 500 reports back and logs missed attacks of the last 7 days, e.g. the Infected Camp attacks from before this update"
+        ],
+        "de": [
+          "Fix: Angriffe auf Infizierte Camps werden jetzt wirklich gemeldet - Berichte nummerieren sie mit 10, nicht 7 (im Spiel geprüft)",
+          "Neu: /st attacks backfill liest bis zu 500 Berichte zurück und meldet verpasste Angriffe der letzten 7 Tage, z. B. die Angriffe auf Infizierte Camps von vor diesem Update"
+        ],
+        "nl": [
+          "Fix: aanvallen op Infected Camps worden nu echt gelogd - rapporten nummeren ze 10, niet 7 (in de game gecontroleerd)",
+          "Nieuw: /st attacks backfill leest tot 500 rapporten terug en logt gemiste aanvallen van de afgelopen 7 dagen, zoals de Infected Camp-aanvallen van vóór deze update"
+        ]
+      }
+    },
     {
       "version": "5.53.2",
       "date": "2026-12-18",
@@ -77,24 +95,6 @@
         "nl": [
           "Loot-pagina: één rij per target (city id) i.p.v. per coördinaat - een camp dat op dezelfde plek respawnt is nu een aparte rij met eigen level, totaal en gemiddelde",
           "Aanvallen van vóór 5.33.0 (zonder city id) worden nog per coördinaat gegroepeerd"
-        ]
-      }
-    },
-    {
-      "version": "5.52.0",
-      "date": "2026-11-11",
-      "changes": {
-        "en": [
-          "Global phe built in (window.phe = webfrontend.phe), as the infernal wrapper did - for MehrStrom, TAMap and other scripts that call phe.cnc.Util",
-          "Stops after 20 s if the client has no webfrontend.phe; chat then shows Patch failed: phe"
-        ],
-        "de": [
-          "Globales phe eingebaut (window.phe = webfrontend.phe), wie beim Infernal Wrapper - für MehrStrom, TAMap und andere Scripts, die phe.cnc.Util aufrufen",
-          "Hört nach 20 s auf, wenn der Client kein webfrontend.phe hat; der Chat zeigt dann Patch fehlgeschlagen: phe"
-        ],
-        "nl": [
-          "Globale phe ingebouwd (window.phe = webfrontend.phe), zoals de infernal wrapper deed - voor MehrStrom, TAMap en andere scripts die phe.cnc.Util aanroepen",
-          "Stopt na 20 s als de client geen webfrontend.phe heeft; de chat toont dan Patch mislukt: phe"
         ]
       }
     }

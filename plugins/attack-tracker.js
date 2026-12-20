@@ -12,7 +12,9 @@
  *   GetReportHeaderAll {type: 1}            — own attacks (EPlayerReportType.CombatOffense), newest first
  *     h.i report id · h.t time (ms) · h.tp EReportType (2 = NPCRaid = Forgotten, 1 = PvP)
  *     h.s won · h.ad.cr outcome (1 = target destroyed) · h.obi target city id · h.bi own base id
- *     h.ad.dbl target level · h.ad.dbn ENPCCampType as text · h.ad.dbx/dby target coords
+ *     h.ad.dbl target level · h.ad.dbn target type as text · h.ad.dbx/dby target coords
+ *       dbn is NOT the map's ENPCCampType: an infected camp is dbn "10" in a report
+ *       but $CampType 7 on the map (verified 2026-12-20, docs/probes/infected-camp-probe.js)
  *   reports.RequestReportData(id) + ReportDelivered event
  *     rep.GetAttackerTotalResourceReceived(EResourceType.Tiberium/Crystal/Gold) — loot
  *     rep.get_DefenderStart/EndHealthPercent() — defender health (§13, verified on defence reports)
@@ -23,8 +25,8 @@
  * Never MarkReportsAsRead / DeleteReports / set_IsRead: the inbox is not touched.
  *
  * Logged when tp = NPCRaid (no PvP) and the target is a camp / outpost / base / infected camp
- * (dbn 1-2 camp, 3 outpost, 4 base, 7 infected camp since 5.53.2;
- * fortress/event are skipped; lib/camp-types.js) - won AND,
+ * (dbn 1-2 camp, 3 outpost, 4 base, 10 infected camp since 5.53.3; fortress/event
+ * are skipped; REPORT_CAMP_TYPES in lib/camp-types.js) - won AND,
  * since 5.33.0 (War Tracker), lost. Per attack also: destroyed (cr = 1), the
  * target's city id (matches the LayoutScanner scans: "open" targets on the
  * War page), the CP cost (own base's CalculateAttackCommandPointCostToCoord,
@@ -44,12 +46,18 @@
  * cutoff and older reports are ignored from then on. A fresh install starts
  * BACKFILL_DAYS back (the server keeps 7 days). The server dedups as well
  * (playerId + target + ±60 s, and the report id), so a re-send is harmless.
+ *
+ * `/st attacks backfill` (5.53.3): one-off, reads the headers BACKFILL_PAGE at
+ * a time down to BACKFILL_MAX deep (or until past BACKFILL_DAYS) and queues
+ * every loggable report of the last BACKFILL_DAYS that is not in the done
+ * list - the cutoff is ignored, so reports the normal poll skipped (outside
+ * the newest HEADER_TAKE, or not loggable in an older version) come in too.
  */
 import { t } from '../lib/i18n.js';
 import { chatMessage } from '../lib/main.js';
 import { readOwnRole } from '../lib/api-client.js';
 import { worldGeometry } from '../lib/poi-util.js';
-import { CAMP_TYPES } from '../lib/camp-types.js';
+import { REPORT_CAMP_TYPES } from '../lib/camp-types.js';
 
 const POLL_INTERVAL_MS = 2 * 60 * 1000;
 const FIRST_POLL_DELAY_MS = 15 * 1000;
@@ -63,6 +71,9 @@ const MAX_POST_FAILURES = 5;
 const OUTBOX_MAX = 200;
 const DONE_MAX = 100;
 const BACKFILL_DAYS = 7;
+/** `/st attacks backfill`: headers per request and how deep it reads at most. */
+const BACKFILL_PAGE = 50;
+const BACKFILL_MAX = 500;
 /** More attacks in one POST than this → one "N attacks logged" chat line instead of one per attack. */
 const CHAT_MAX_LINES = 3;
 
@@ -78,10 +89,12 @@ export class AttackTracker {
     /** Short description for `/st help`. */
     get description() { return t('descAttackTracker'); }
 
-    constructor(config, apiClient) {
+    constructor(config, apiClient, cli = null) {
         this.name = 'AttackTracker';
         this.config = config;
         this.api = apiClient;
+        this.cli = cli;
+        this._backfillBusy = false;
         this.running = false;
         this._pollTimer = null;
         this._firstTimer = null;
@@ -101,12 +114,15 @@ export class AttackTracker {
 
     async start() {
         this.running = true;
+        if (this.cli) this.cli.register('attacks', (args) => this.command(args));
         this._firstTimer = setTimeout(() => this.poll(), FIRST_POLL_DELAY_MS);
         this._pollTimer = setInterval(() => this.poll(), POLL_INTERVAL_MS);
     }
 
     stop() {
         this.running = false;
+        if (this.cli) this.cli.unregister('attacks');
+        this._backfillBusy = false;
         for (const timer of [this._firstTimer, this._flushTimer, this._nextRequestTimer]) {
             if (timer) clearTimeout(timer);
         }
@@ -157,16 +173,71 @@ export class AttackTracker {
 
     _onHeaders(worldId, headers) {
         if (!this.running) return;
+        this._queue(worldId, headers, loadDone(worldId).cutoff);
+    }
+
+    /** Queue the loggable headers newer than `since` that are not done, pending or in flight. Returns the count. */
+    _queue(worldId, headers, since) {
         const state = loadDone(worldId);
         const fresh = headers
             .filter(h => isLoggable(h)
-                && h.t > state.cutoff
+                && h.t > since
                 && !state.done.some(([id]) => id === h.i)
                 && !(this._inFlight && this._inFlight.header.i === h.i)
                 && !this._pending.some(p => p.header.i === h.i))
-            .reverse();   // oldest first
+            .sort((a, b) => a.t - b.t);   // oldest first
         for (const h of fresh) this._pending.push({ header: h, worldId, attempts: 0 });
         this._processNext();
+        return fresh.length;
+    }
+
+    /** `/st attacks backfill`. */
+    command(args = []) {
+        if ((args[0] || '').toLowerCase() === 'backfill') return this.backfill();
+        chatMessage(`[ST] ${t('attacksUsage')}`);
+        return null;
+    }
+
+    /**
+     * One-off deep read: header pages of BACKFILL_PAGE down to BACKFILL_MAX
+     * (stops at an empty/short page or once past BACKFILL_DAYS), then every
+     * loggable report of the last BACKFILL_DAYS not yet done is queued -
+     * the cutoff is ignored. Resolves to {read, queued} or null.
+     */
+    async backfill() {
+        if (!this.running) return null;
+        if (!this.api.isConfigured) { chatMessage(`[ST] ${t('attackTrackerStatusNoServer')}`); return null; }
+        if (this._backfillBusy) { chatMessage(`[ST] ${t('attacksBackfillBusy')}`); return null; }
+        const util = gameUtil();
+        let md, net, worldId;
+        try {
+            md = ClientLib.Data.MainData.GetInstance();
+            net = ClientLib.Net.CommunicationManager.GetInstance();
+            worldId = Number(md.get_Server().get_WorldId());
+        } catch {
+            return null;
+        }
+        if (!util || !worldId || !this._ensureListener(md, util)) return null;
+
+        this._backfillBusy = true;
+        chatMessage(`[ST] ${t('attacksBackfillStart', { max: BACKFILL_MAX })}`);
+        const since = Date.now() - BACKFILL_DAYS * 86400 * 1000;
+        const headers = [];
+        try {
+            for (let skip = 0; skip < BACKFILL_MAX && this.running; skip += BACKFILL_PAGE) {
+                if (skip) await new Promise(r => setTimeout(r, REQUEST_SPACING_MS));
+                const page = await requestHeaders(net, util, skip, BACKFILL_PAGE);
+                if (!page) break;
+                headers.push(...page);
+                if (page.length < BACKFILL_PAGE || page.some(h => h.t < since)) break;
+            }
+        } finally {
+            this._backfillBusy = false;
+        }
+        if (!this.running) return null;
+        const queued = this._queue(worldId, headers, since);
+        chatMessage(`[ST] ${t('attacksBackfillDone', { read: headers.length, queued })}`);
+        return { read: headers.length, queued };
     }
 
     _ensureListener(md, util) {
@@ -301,11 +372,11 @@ export class AttackTracker {
 // ─── Pure helpers (exported for the tests) ───────────────────────────
 
 /** Attack (won or lost) on a Forgotten camp/outpost/base/infected camp (tp NPCRaid) with coordinates;
- *  h.ad.dbn (ENPCCampType, as text) must be in CAMP_TYPES (lib/camp-types.js). */
+ *  h.ad.dbn (as text) must be in REPORT_CAMP_TYPES (lib/camp-types.js; infected = 10). */
 export function isLoggable(h) {
     if (!h || h.i === undefined || h.tp !== REPORT_TYPE_NPC_RAID) return false;
     const ad = h.ad || {};
-    return !!CAMP_TYPES[parseInt(ad.dbn, 10)] && Number.isFinite(Number(ad.dbx)) && Number.isFinite(Number(ad.dby))
+    return !!REPORT_CAMP_TYPES[parseInt(ad.dbn, 10)] && Number.isFinite(Number(ad.dbx)) && Number.isFinite(Number(ad.dby))
         && typeof h.t === 'number';
 }
 
@@ -321,7 +392,7 @@ export function buildAttack(h, worldId, d) {
     const level = Number(ad.dbl);
     const cr = parseInt(ad.cr, 10);
     const attack = {
-        targetType: CAMP_TYPES[parseInt(ad.dbn, 10)],
+        targetType: REPORT_CAMP_TYPES[parseInt(ad.dbn, 10)],
         targetLevel: Number.isFinite(level) && level >= 0 ? level : 0,
         targetX: Math.round(Number(ad.dbx)),
         targetY: Math.round(Number(ad.dby)),
@@ -420,6 +491,25 @@ function gameUtil() {
     if (typeof webfrontend !== 'undefined' && webfrontend.phe && webfrontend.phe.cnc && webfrontend.phe.cnc.Util) return webfrontend.phe.cnc.Util;
     if (typeof phe !== 'undefined' && phe.cnc && phe.cnc.Util) return phe.cnc.Util;
     return null;
+}
+
+/** One page of own-attack headers (newest first): the array, or null on an error or after ANSWER_TIMEOUT_MS. */
+function requestHeaders(net, util, skip, take) {
+    return new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(null), ANSWER_TIMEOUT_MS);
+        try {
+            net.SendSimpleCommand('GetReportHeaderAll',
+                { type: 1, skip, take, sort: 1, ascending: false },
+                util.createEventDelegate(ClientLib.Net.CommandResult, null, (ctx, data) => {
+                    clearTimeout(timer);
+                    resolve(Array.isArray(data) ? data : []);
+                }), null);
+        } catch (e) {
+            clearTimeout(timer);
+            console.warn('[ST] AttackTracker: GetReportHeaderAll failed', e && e.message);
+            resolve(null);
+        }
+    });
 }
 
 function loadOutbox() {

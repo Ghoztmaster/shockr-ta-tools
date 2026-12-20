@@ -58,7 +58,7 @@ import {
     attachMapEvents, detachMapEvents,
 } from '../lib/map-overlay.js';
 import { isLoggable } from './attack-tracker.js';
-import { CAMP_TYPES } from '../lib/camp-types.js';
+import { MAP_CAMP_TYPES, REPORT_CAMP_TYPES } from '../lib/camp-types.js';
 
 const WATCH_POLL_MS = 10 * 1000;
 const CLAIM_POLL_MS = 60 * 1000;
@@ -134,7 +134,7 @@ export function currentTarget(world, x, y) {
         if (!obj) return null;
         let type = null;
         if (obj.Type === 2) type = 'base';
-        else if (obj.Type === 3 && obj.$CampType !== 0) type = CAMP_TYPES[obj.$CampType] || null;
+        else if (obj.Type === 3 && obj.$CampType !== 0) type = MAP_CAMP_TYPES[obj.$CampType] || null;
         else return null;
         const level = typeof obj.$Level === 'number' && Number.isFinite(obj.$Level) ? obj.$Level : null;
         return { type, level };
@@ -362,7 +362,7 @@ export class MapLabels {
             .filter(h => isLoggable(h) && now - h.t <= ATTACK_MAX_AGE_MS)
             .map(h => ({
                 x: Number(h.ad.dbx), y: Number(h.ad.dby), playerId: me.id, playerName: me.name,
-                targetType: CAMP_TYPES[parseInt(h.ad.dbn, 10)] || null,
+                targetType: REPORT_CAMP_TYPES[parseInt(h.ad.dbn, 10)] || null,
                 targetLevel: Number.isFinite(Number(h.ad.dbl)) ? Number(h.ad.dbl) : null,
             }));
         this.render();

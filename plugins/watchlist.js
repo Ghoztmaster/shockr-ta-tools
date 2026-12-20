@@ -38,7 +38,7 @@
 import { chatMessage } from '../lib/main.js';
 import { t, escapeHtml } from '../lib/i18n.js';
 import { scanLockHolder } from '../lib/scanner-util.js';
-import { CAMP_TYPES } from '../lib/camp-types.js';
+import { MAP_CAMP_TYPES } from '../lib/camp-types.js';
 
 const POLL_INTERVAL_MS = 2500;
 const LIST_REFRESH_MS = 60 * 1000;
@@ -288,7 +288,7 @@ export function readSelectedTarget() {
         let targetType = null;
         let level = null;
         if (obj && obj.Type === 3) {
-            targetType = CAMP_TYPES[obj.$CampType] || null;   // 0 = destroyed camp → nothing to claim
+            targetType = MAP_CAMP_TYPES[obj.$CampType] || null;   // 0 = destroyed camp → nothing to claim
             level = obj.$Level;
         } else if (obj && obj.Type === 2) {
             targetType = 'base';
