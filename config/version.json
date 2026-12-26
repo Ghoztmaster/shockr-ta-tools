@@ -1,7 +1,25 @@
 {
-  "version": "5.53.3",
-  "date": "2026-12-20",
+  "version": "5.54.0",
+  "date": "2026-12-26",
   "changelog": [
+    {
+      "version": "5.54.0",
+      "date": "2026-12-26",
+      "changes": {
+        "en": [
+          "Layouts page: Growth follows the resource you sort by - Tiberium shows Growth (Tib), Crystal shows Growth (Cry), the other tabs show both together",
+          "Sorting on the Growth column uses the value you see; the layout cards show the same variant"
+        ],
+        "de": [
+          "Layouts-Seite: Growth folgt der Ressource, nach der du sortierst - Tiberium zeigt Growth (Tib), Kristall zeigt Growth (Krist), die anderen Tabs beides zusammen",
+          "Sortieren nach der Growth-Spalte nutzt den angezeigten Wert; die Layout-Karten zeigen dieselbe Variante"
+        ],
+        "nl": [
+          "Layouts-pagina: Growth volgt de resource waarop je sorteert - Tiberium toont Growth (Tib), Crystal toont Growth (Cry), de andere tabs beide samen",
+          "Sorteren op de Growth-kolom gebruikt de waarde die je ziet; de layout-kaarten tonen dezelfde variant"
+        ]
+      }
+    },
     {
       "version": "5.53.3",
       "date": "2026-12-20",
@@ -77,24 +95,6 @@
           "Nieuwe plugin GhoztWatch (standaard uit, /st plugin enable ghoztwatch): volg tot 20 vijandelijke spelers",
           "/st ghoztwatch add|remove <naam>, list, clear; het oog-icoon opent het paneel met punten, bases, activiteit en history",
           "Chatmeldingen elke 5 min bij verandering: weer actief / 60 min inactief, aantal bases, bases vernietigd, alliance- of naamwissel"
-        ]
-      }
-    },
-    {
-      "version": "5.52.1",
-      "date": "2026-11-17",
-      "changes": {
-        "en": [
-          "Loot page: one row per target (city id) instead of per coordinate - a camp that respawned on the same spot is now a separate row with its own level, total and average",
-          "Attacks from before 5.33.0 (no city id) are still grouped per coordinate"
-        ],
-        "de": [
-          "Loot-Seite: eine Zeile pro Ziel (City-ID) statt pro Koordinate - ein Camp, das an derselben Stelle neu erscheint, ist jetzt eine eigene Zeile mit eigenem Level, Summe und Durchschnitt",
-          "Angriffe von vor 5.33.0 (ohne City-ID) werden weiterhin pro Koordinate gruppiert"
-        ],
-        "nl": [
-          "Loot-pagina: één rij per target (city id) i.p.v. per coördinaat - een camp dat op dezelfde plek respawnt is nu een aparte rij met eigen level, totaal en gemiddelde",
-          "Aanvallen van vóór 5.33.0 (zonder city id) worden nog per coördinaat gegroepeerd"
         ]
       }
     }

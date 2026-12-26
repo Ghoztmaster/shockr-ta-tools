@@ -18,7 +18,8 @@ sent by the userscript for this page:
   the bottom of the base area (8 - y), from the scan's buildings (mdb ids).
 - Growth: own layout score (NOT the AIO growth-rate simulation): per empty
   field (tib neighbours² + crystal neighbours²), summed, / 10. Concentrated
-  clusters score higher than scattered fields.
+  clusters score higher than scattered fields. Sent as growthTib (tib part),
+  growthCry (crystal part) and growth (both); the page picks one per tab.
 - Loot (Tiberium / Crystal / Dollar): the average loot of the alliance's won
   attacks on that target (city id, else coordinate); without such attacks an
   estimate = the average over won attacks on the same type and level
@@ -92,7 +93,7 @@ def layout_metrics(grid: list[list[int]], buildings: list[dict]) -> dict:
     tib = {n: 0 for n in SPOT_SIZES}
     cry = {n: 0 for n in SPOT_SIZES}
     mix = {n: 0 for n in SPOT_SIZES}
-    growth = 0
+    growth_tib = growth_cry = 0
     power_centres: set[tuple[int, int]] = set()
     for y in range(BASE_ROWS):
         for x in range(GRID_W):
@@ -100,7 +101,8 @@ def layout_metrics(grid: list[list[int]], buildings: list[dict]) -> dict:
                 continue
             around = [base[ny][nx] for nx, ny in _neighbours(x, y)]
             t, c = around.count(2), around.count(1)
-            growth += t * t + c * c
+            growth_tib += t * t
+            growth_cry += c * c
             if min(t, 7) in tib and not c:
                 tib[min(t, 7)] += 1
             if min(c, 7) in cry and not t:
@@ -119,7 +121,9 @@ def layout_metrics(grid: list[list[int]], buildings: list[dict]) -> dict:
         "tibSpots": [tib[n] for n in SPOT_SIZES],
         "crySpots": [cry[n] for n in SPOT_SIZES],
         "mixSpots": [mix[n] for n in SPOT_SIZES],
-        "growth": round(growth / 10, 1),
+        "growthTib": round(growth_tib / 10, 1),
+        "growthCry": round(growth_cry / 10, 1),
+        "growth": round((growth_tib + growth_cry) / 10, 1),
         "cyRow": BASE_ROWS - cy["y"] if cy else None,
         "cyCol": cy["x"] if cy else None,
         "dfRow": BASE_ROWS - df["y"] if df else None,

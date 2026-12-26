@@ -275,6 +275,14 @@ const TAB_KEY = 'shockr_layouts_tab';
 // Per tab: the column it sorts on (descending) and highlights. The data has no
 // production per hour, so the BaseScanner metrics stand in for it.
 const TABS = { tib: 'tibSpots', cry: 'crySpots', mix: 'mixSpots', power: 'power8', attack: 'freeBlock' };
+// Growth variant per tab: tiberium only, crystal only, else both together
+const GROWTH_BOTH = { field: 'growth', label: 'lyColGrowth', tip: 'lyTipGrowth' };
+const GROWTH = {
+    tib: { field: 'growthTib', label: 'lyColGrowthTib', tip: 'lyTipGrowthTib' },
+    cry: { field: 'growthCry', label: 'lyColGrowthCry', tip: 'lyTipGrowthCry' },
+};
+const growthVariant = () => GROWTH[tab] || GROWTH_BOTH;
+const growthOf = b => b[growthVariant().field];
 const TYPE_LABEL = { camp: 'Camp', outpost: 'Outpost', base: 'Base', player: null };
 // Tile colours: 0 empty, 1 crystal, 2 tiberium, anything else (woods, scrub, oil, swamp) an obstacle
 const TILE_FILL = { 0: '#2b2b2b', 1: '#1e4f9c', 2: '#2e7d32' };
@@ -388,7 +396,8 @@ function filtered() {
 }
 
 // ─── Columns ────────────────────────────────────────────────
-// sort: value used for sorting (null last); cell: inner HTML; when: column shown only if true
+// sort: value used for sorting (null last); cell: inner HTML; when: column shown only if true;
+// label / tip: i18n key, or a function returning one
 
 const spots = arr => arr.join(' | ');
 const spotsSort = arr => arr.reduce((v, n) => v * 100 + n, 0);   // 7 first, then 6, ...
@@ -412,7 +421,8 @@ const COLUMNS = [
     { key: 'lootCredits', label: 'lyColDollar', num: true, when: attackTab, sort: b => b.lootCredits, cell: b => lootCell(b, b.lootCredits) },
     { key: 'cp', label: 'lyColCp', num: true, sort: b => b.cp,
       cell: b => b.cp === null ? `<span class="muted" title="${esc(T('lyTipCpUnknown'))}">—</span>` : `<span title="${esc(T('lyTipCp'))}">${b.cp}</span>` },
-    { key: 'growth', label: 'lyColGrowth', tip: 'lyTipGrowth', num: true, sort: b => b.growth, cell: b => b.growth.toFixed(1) },
+    { key: 'growth', label: () => growthVariant().label, tip: () => growthVariant().tip, num: true,
+      sort: growthOf, cell: b => growthOf(b).toFixed(1) },
     { key: 'sum', label: 'lyColSum', num: true, when: attackTab, sort: b => b.lootTib === null ? null : b.lootTib + b.lootCrystal,
       cell: b => lootCell(b, b.lootTib === null ? null : b.lootTib + b.lootCrystal) },
     { key: 'cyRow', label: 'lyColCy', tip: 'lyTipCy', num: true, sort: b => b.cyRow, cell: b => b.cyRow ?? '—' },
@@ -525,10 +535,11 @@ function render() {
 }
 
 function renderTable(rows) {
+    const text = k => k ? esc(T(typeof k === 'function' ? k() : k)) : '';
     const cols = COLUMNS.filter(c => !c.when || c.when());
     document.getElementById('thead').innerHTML = '<tr>' + cols.map(c =>
         `<th class="${c.num ? 'num' : ''}${c.key === sortKey ? ' sorted' : ''}${c.key === TABS[tab] ? ' hl' : ''}" data-sort="${c.sort ? c.key : ''}"` +
-        `${c.tip ? ` title="${esc(T(c.tip))}"` : ''}>${c.label ? esc(T(c.label)) : ''}` +
+        `${c.tip ? ` title="${text(c.tip)}"` : ''}>${text(c.label)}` +
         `${c.key === sortKey ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>';
     const tbody = document.getElementById('tbody');
     if (!data) return;
@@ -559,7 +570,7 @@ function renderLayouts(rows) {
             `<div class="meta"><span title="${esc(T('lyTipPower8'))}">P8 ${b.power8}</span>` +
             `<span title="${esc(T('lyTipCy'))}">CY ${b.cyRow ?? '—'}</span>` +
             `<span title="${esc(T('lyTipDf'))}">DF ${b.dfRow ?? '—'}</span>` +
-            `<span title="${esc(T('lyTipGrowth'))}">G ${b.growth.toFixed(1)}</span></div>` +
+            `<span title="${esc(T(growthVariant().tip))}">G ${growthOf(b).toFixed(1)}</span></div>` +
             (attackMode() ? `<div class="meta">${attackCell(b)}</div>` : '') +
             '</div>';
     }).join('');

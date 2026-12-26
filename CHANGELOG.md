@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.54.0] — 2026-12-26
+
+Server (website) + userscript-versie, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.
+
+### Layouts-pagina: Growth per gekozen resource
+- `GET /api/layouts` stuurt per base `growthTib` (tib-buren²), `growthCry` (crystal-buren²) en `growth` (samen), elk / 10
+- Eén Growth-kolom die de tab bij "Sorteren op" volgt: Tiberium → `growthTib`, Crystal → `growthCry`, Mixed / Power / Attack → `growth`. Kolomkop en tooltip noemen de variant (en/de/nl); sorteren op de kolom en de G-waarde op de layout-kaarten gebruiken dezelfde waarde
+
+### Tests
+- `tests/test_layouts.py`: de drie growth-waarden, en aanwezig in de route
+- `tests/layouts-page.test.mjs`: kolomkop, waarde, sortering en kaarten per tab
+
 ## [5.53.1] — 2026-11-20
 
 Userscript, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.

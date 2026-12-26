@@ -101,6 +101,19 @@ def test_mix_and_edge_fields():
     assert m["mixSpots"][SPOT_INDEX[3]] == 1          # (1,1): 2 tib + 1 cry
 
 
+def test_growth_per_resource():
+    # one tiberium at (0,0) and one crystal at (8,7): each has 3 empty neighbours
+    rows = ["200000000"] + ["000000000"] * 6 + ["000000001"]
+    m = layout_metrics(decode_tiles(pack_tiles(rows)), [])
+    assert (m["growthTib"], m["growthCry"], m["growth"]) == (0.3, 0.3, 0.6)
+    # two tiberium side by side: (0,1) and (1,1) see 2, (2,0) and (2,1) see 1 -> 10; crystal (8,7) -> 3
+    rows = ["220000000"] + ["000000000"] * 6 + ["000000001"]
+    m = layout_metrics(decode_tiles(pack_tiles(rows)), [])
+    assert (m["growthTib"], m["growthCry"], m["growth"]) == (1.0, 0.3, 1.3)
+    m = layout_metrics(decode_tiles(pack_tiles(EMPTY)), [])
+    assert (m["growthTib"], m["growthCry"], m["growth"]) == (0, 0, 0)
+
+
 def test_power8_no_touching_centres():
     m = layout_metrics(decode_tiles(pack_tiles(EMPTY)), [])
     # 9x8 empty base: centres need all 8 neighbours inside; greedy row-major, no two centres adjacent
@@ -193,6 +206,7 @@ def test_layouts_route(env):
     ids = {b["cityId"]: b for b in data["bases"]}
     assert set(ids) == {1, 2, 3}                       # newest per city, own scope only, max 7 days
     assert ids[1]["level"] == 21
+    assert {"growthTib", "growthCry", "growth"} <= set(ids[1])
     assert ids[2]["type"] == "outpost" and ids[3]["type"] == "player"
     assert data["ownBases"] == [{"cityId": 3, "name": "My base", "x": 99, "y": 290, "faction": 2}]
     assert c.get("/api/layouts", params={"maxAgeHours": 1}).json()["bases"] == [] or \
