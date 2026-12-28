@@ -210,9 +210,9 @@ h3 { font-size: 1rem; font-weight: 700; color: var(--text-bright); margin: 1.25r
 
   <!-- Language switcher -->
   <div class="lang-bar">
-    <button class="lang-btn active" onclick="setLang('nl')">🇳🇱 Nederlands</button>
-    <button class="lang-btn" onclick="setLang('de')">🇩🇪 Deutsch</button>
-    <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
+    <button class="lang-btn active" onclick="chooseLang('nl')">🇳🇱 Nederlands</button>
+    <button class="lang-btn" onclick="chooseLang('de')">🇩🇪 Deutsch</button>
+    <button class="lang-btn" onclick="chooseLang('en')">🇬🇧 English</button>
   </div>
 
   <!-- ==================== HERO ==================== -->
@@ -1153,16 +1153,23 @@ function setLang(lang) {
     ));
   });
   document.documentElement.lang = lang;
-  try { localStorage.setItem('shockr-guide-lang', lang); } catch(e) {}
 }
 
-// Init: check saved preference or default NL
-try {
-  const saved = localStorage.getItem('shockr-guide-lang');
-  setLang(saved && ['nl','de','en'].includes(saved) ? saved : 'nl');
-} catch(e) {
-  setLang('nl');
+// A click on a language button: keep the choice in the address (reload, sharing)
+function chooseLang(lang) {
+  setLang(lang);
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  } catch(e) {}
 }
+
+// Init: ?lang=nl|de|en (the login page's link sends it), else the browser language, else English
+const LANGS = ['nl', 'de', 'en'];
+const wanted = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+const browser = String(navigator.language || '').slice(0, 2).toLowerCase();
+setLang(LANGS.includes(wanted) ? wanted : LANGS.includes(browser) ? browser : 'en');
 </script>
 </body>
 </html>

@@ -33,6 +33,16 @@
         border-radius: 6px;
     }
     .login p { color: #999; font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
+    .login .install {
+        margin-bottom: 18px;
+        padding: 10px 12px;
+        background: #1d2f38;
+        border: 1px solid #4fc3f7;
+        border-radius: 4px;
+        line-height: 1.5;
+    }
+    .login .install a { color: #4fc3f7; font-weight: bold; }
+    .login .install div { color: #999; font-size: 13px; margin-top: 4px; }
     .login label { display: block; color: #999; font-size: 12px; margin-bottom: 4px; }
     .login input {
         width: 100%;
@@ -70,6 +80,11 @@
 </div>
 
 <form class="login" id="loginForm">
+    <div class="install">
+        <strong data-i18n="loginInstallQuestion"></strong>
+        <a href="install" id="installLink" data-i18n="loginInstallLink"></a>
+        <div data-i18n="loginInstallKey"></div>
+    </div>
     <p data-i18n="loginIntro"></p>
     <label for="playerName" data-i18n="loginName"></label>
     <input id="playerName" name="playerName" autocomplete="username" required maxlength="50" autofocus data-i18n-placeholder="loginNamePlaceholder">
@@ -80,6 +95,13 @@
 </form>
 
 <script>
+// The guide opens in the language of this page
+function updateInstallLink() {
+    document.getElementById('installLink').href = 'install?lang=' + ShockrI18n.getLang();
+}
+updateInstallLink();
+document.addEventListener('shockr-lang', updateInstallLink);
+
 // Error shown last, so a language switch can re-translate it
 let lastErrorKey = null;
 function showError(key) {
