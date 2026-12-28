@@ -86,6 +86,14 @@ Quick version:
 2. Open `dist/shockr-ta-tools.user.js` → click "Install"
 3. Reload the game
 
+### Choose your language and type commands
+
+**Language:** click the shield icon in the top-left → **Config** → **Language** (English, Deutsch, Nederlands). Applies immediately. Or type `/st config set language de`.
+
+**Commands** go in the normal chat box at the bottom of the game, where you also write messages; then press Enter. Start the line with `/st`, without quotation marks: with anything before it, the line is sent as normal chat.
+
+**Config → Import** only takes the full text from `/st config export`, not commands.
+
 ### Connect to the alliance server
 
 The alliance plugins need the server and a personal key. Get the **enrollment code** from your alliance chat (it is never in the script or this repo) and type, in one go:

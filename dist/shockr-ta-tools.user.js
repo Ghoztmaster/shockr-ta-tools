@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.54.0
+// @version         5.55.0
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -628,6 +628,11 @@ var ShockrTools = (() => {
       cancel: "Cancel",
       commandError: "Error: {error}",
       unknownCommand: "Unknown command: {cmd}. Type /st help",
+      languageName: "English",
+      languageChanged: "Language: {language}",
+      configMenuLanguage: "Language",
+      configImportIsCommand: "\u274C This is a command \u2014 type it in the normal chat box at the bottom of the game and press Enter. Only the text from /st config export goes here.",
+      missingSlash: "Did you mean /st {cmd}? Commands start with /st \u2014 your message was sent as normal chat.",
       // ── Help ──
       helpHeader: "Shockr Tools v{version} \u2014 Commands",
       helpPlugins: "Plugins",
@@ -1170,7 +1175,7 @@ var ShockrTools = (() => {
       watchAgoHours: "{n} hours ago",
       // ── Toolbar (5.26.0) ──
       toolbarConfig: "Config",
-      toolbarConfigHint: "Export / import your Shockr settings",
+      toolbarConfigHint: "Language, export / import your Shockr settings",
       toolbarPlugins: "Plugins",
       toolbarPluginsHint: "Turn plugins on and off",
       pluginPanelTitle: "Plugins",
@@ -1329,6 +1334,11 @@ var ShockrTools = (() => {
       cancel: "Abbrechen",
       commandError: "Fehler: {error}",
       unknownCommand: "Unbekannter Befehl: {cmd}. Tippe /st help",
+      languageName: "Deutsch",
+      languageChanged: "Sprache: {language}",
+      configMenuLanguage: "Sprache",
+      configImportIsCommand: "\u274C Das ist ein Befehl \u2014 tippe ihn ins normale Chatfeld unten im Spiel und dr\xFCcke Enter. Hier geh\xF6rt nur der Text aus /st config export hinein.",
+      missingSlash: "Meintest du /st {cmd}? Befehle beginnen mit /st \u2014 deine Nachricht ging als normaler Chat raus.",
       helpHeader: "Shockr Tools v{version} \u2014 Befehle",
       helpPlugins: "Plugins",
       helpPluginList: "alle Plugins anzeigen (an/aus)",
@@ -1858,7 +1868,7 @@ var ShockrTools = (() => {
       watchAgoHours: "vor {n} Stunden",
       // ── Toolbar (5.26.0) ──
       toolbarConfig: "Config",
-      toolbarConfigHint: "Shockr-Einstellungen exportieren / importieren",
+      toolbarConfigHint: "Sprache, Shockr-Einstellungen exportieren / importieren",
       toolbarPlugins: "Plugins",
       toolbarPluginsHint: "Plugins ein- und ausschalten",
       pluginPanelTitle: "Plugins",
@@ -2017,6 +2027,11 @@ var ShockrTools = (() => {
       cancel: "Annuleren",
       commandError: "Fout: {error}",
       unknownCommand: "Onbekend commando: {cmd}. Typ /st help",
+      languageName: "Nederlands",
+      languageChanged: "Taal: {language}",
+      configMenuLanguage: "Taal",
+      configImportIsCommand: "\u274C Dit is een commando \u2014 typ het in het gewone chatvak onderin het spel en druk op Enter. Hier hoort alleen de tekst van /st config export.",
+      missingSlash: "Bedoelde je /st {cmd}? Commando's beginnen met /st \u2014 je bericht is als gewone chat verstuurd.",
       helpHeader: "Shockr Tools v{version} \u2014 Commando's",
       helpPlugins: "Plugins",
       helpPluginList: "toon alle plugins (aan/uit)",
@@ -2546,7 +2561,7 @@ var ShockrTools = (() => {
       watchAgoHours: "{n} uur geleden",
       // ── Toolbar (5.26.0) ──
       toolbarConfig: "Config",
-      toolbarConfigHint: "Shockr-instellingen exporteren / importeren",
+      toolbarConfigHint: "Taal, Shockr-instellingen exporteren / importeren",
       toolbarPlugins: "Plugins",
       toolbarPluginsHint: "Plugins aan- en uitzetten",
       pluginPanelTitle: "Plugins",
@@ -2681,6 +2696,9 @@ var ShockrTools = (() => {
     const lang = String(_config ? _config.get("language", DEFAULT_LANGUAGE) : DEFAULT_LANGUAGE).toLowerCase();
     return LANGUAGES.includes(lang) ? lang : DEFAULT_LANGUAGE;
   }
+  function languageName(code) {
+    return STRINGS[code].languageName;
+  }
   function t(key, vars) {
     const table = STRINGS[getLanguage()];
     let str = table[key] !== void 0 ? table[key] : STRINGS[DEFAULT_LANGUAGE][key];
@@ -2692,6 +2710,19 @@ var ShockrTools = (() => {
   }
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+  }
+
+  // lib/st-command.js
+  function isStCommand(text) {
+    return /^\s*\/st(?=\s|$)/.test(String(text || ""));
+  }
+  function missingSlashCommand(text, names2) {
+    const m = String(text || "").match(/^\s*st\s+(\S+)/i);
+    const cmd = m && m[1].toLowerCase();
+    return cmd && names2.includes(cmd) ? cmd : null;
+  }
+  function looksLikeStCommand(text) {
+    return /^[\s"'`„“”‚‘’«»]*\/?st\s+[a-z]/i.test(String(text || ""));
   }
 
   // lib/register-panel.js
@@ -3073,9 +3104,26 @@ var ShockrTools = (() => {
       if (this._panel) this._panel.remove();
       this._panel = null;
     }
-    /** 5.26.0: the toolbar's "Config" button - choose Export or Import. */
-    openMenu({ onExport, onImport }) {
+    /** 5.26.0: the toolbar's "Config" button - language, Export or Import. onLanguage(code) stores the choice. */
+    openMenu({ onExport, onImport, onLanguage }) {
       const { panel, body } = this._open(t("configMenuTitle"));
+      const select = document.createElement("select");
+      select.style.cssText = "padding:3px 6px;background:#111;color:#ddd;border:1px solid #555;border-radius:3px;font-size:12px;";
+      for (const code of LANGUAGES) {
+        const option = document.createElement("option");
+        option.value = code;
+        option.textContent = languageName(code);
+        select.append(option);
+      }
+      select.value = getLanguage();
+      select.addEventListener("change", () => {
+        onLanguage(select.value);
+        this.openMenu({ onExport, onImport, onLanguage });
+      });
+      const label = document.createElement("label");
+      label.style.cssText = "display:flex;align-items:center;gap:8px;margin-bottom:10px;";
+      label.append(t("configMenuLanguage"), select);
+      body.append(label);
       body.append(this._note(t("configMenuIntro")));
       const exp = this._button(t("configMenuExport"));
       exp.addEventListener("click", () => onExport());
@@ -3208,7 +3256,6 @@ var ShockrTools = (() => {
       this.config = config;
       this.commands = {};
       this._setHooks = {};
-      this.PREFIX = "/st";
       this._handleKeyDown = this._handleKeyDown.bind(this);
       this._transferPanel = new ConfigTransferPanel();
     }
@@ -3274,7 +3321,17 @@ var ShockrTools = (() => {
     }
     /** 5.26.0: the toolbar's "Config" button. */
     openConfigMenu() {
-      this._transferPanel.openMenu({ onExport: () => this.openExport(), onImport: () => this.openImport() });
+      this._transferPanel.openMenu({
+        onExport: () => this.openExport(),
+        onImport: () => this.openImport(),
+        onLanguage: (lang) => this.setLanguage(lang)
+      });
+    }
+    /** The Config panel's language list: t() reads the config on every call, so this applies at once. */
+    setLanguage(lang) {
+      this.config.set("language", lang);
+      chatMessage(`[ST] ${escapeHtml(t("languageChanged", { language: t("languageName") }))}`);
+      return getLanguage();
     }
     openExport() {
       this._transferPanel.openExport(exportConfig(this.config.data));
@@ -3291,7 +3348,7 @@ var ShockrTools = (() => {
     /** Import an export text; @returns {{ok: boolean, message: string}} (translated). */
     _importConfig(text) {
       const parsed = parseImport(text);
-      if (!parsed.ok) return { ok: false, message: t("configImportInvalid") };
+      if (!parsed.ok) return { ok: false, message: t(looksLikeStCommand(text) ? "configImportIsCommand" : "configImportInvalid") };
       const n = applyImport(this.config, parsed.data);
       return { ok: true, message: t("configImportDone", { n }) };
     }
@@ -3305,7 +3362,12 @@ var ShockrTools = (() => {
     _handleKeyDown(e) {
       if (e.key !== "Enter") return;
       const el = this._getInputElement();
-      if (!el || !el.value.startsWith(this.PREFIX)) return;
+      if (!el) return;
+      if (!isStCommand(el.value)) {
+        const cmd2 = missingSlashCommand(el.value, Object.keys(this.commands));
+        if (cmd2) setTimeout(() => chatMessage(`[ST] ${escapeHtml(t("missingSlash", { cmd: cmd2 }))}`), 50);
+        return;
+      }
       const line = el.value.trim();
       const parts = line.split(/\s+/);
       const cmd = (parts[1] || "").toLowerCase();
@@ -11325,7 +11387,6 @@ var ShockrTools = (() => {
   var SAVE_VERSION = "3.2.0";
   var KEYUP_DELAY_MS = 50;
   var WHISPER = "/whisper ";
-  var ST_PREFIX = "/st";
   var WORD_CHAR = /[A-Za-z0-9_.-]/;
   var LINE_TYPES = /* @__PURE__ */ new Set(["text", "search", ""]);
   var DIAG_AFTER = 5;
@@ -11693,7 +11754,7 @@ var ShockrTools = (() => {
     // ── keyboard ──
     _onKeyUp(e) {
       const el = eventTarget(e);
-      if (!isTextInput(el) || el.value === "" || el.value.startsWith(ST_PREFIX)) return;
+      if (!isTextInput(el) || el.value === "" || isStCommand(el.value)) return;
       if (isSpace(e)) {
         if (this._runCommand(el, el.value)) return;
         this._applyAutoTag(el);
@@ -11705,7 +11766,7 @@ var ShockrTools = (() => {
     _onEnterCapture(e) {
       if (!isEnter(e)) return;
       const el = eventTarget(e);
-      if (!isLineInput(el) || !el.value || el.value.startsWith(ST_PREFIX)) return;
+      if (!isLineInput(el) || !el.value || isStCommand(el.value)) return;
       const c = parseCommand(el.value);
       if (!c || c.cmd === "whisper") return;
       if (this._runCommand(el, el.value)) {
@@ -18148,7 +18209,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.54.0";
+  var ST_VERSION = "5.55.0";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();

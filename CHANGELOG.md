@@ -1,5 +1,24 @@
 # Changelog
 
+## [5.55.0] — 2026-12-28
+
+Userscript, handleiding, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.
+
+Aanleiding: een alliantielid plakte `/st config set language de` in het importvenster en kreeg alleen "geen Shockr-config-export".
+
+### Taal en commando's
+- Config-paneel (schildje → Config): keuzelijst English / Deutsch / Nederlands, direct toegepast (`lib/config-transfer.js`, `Cli.setLanguage`)
+- Importvenster: geplakt commando (ook met aanhalingstekens of zonder slash) → melding dat het in het gewone chatvak hoort
+- `lib/st-command.js` (nieuw): één herkenning voor CLI, ChatHelper en importvenster. Een regel is een commando als hij met `/st` als los woord begint, na eventuele spaties; `/stconfig` telt niet meer
+- "st <bekend commando>" zonder slash gaat als gewone chat weg, met een lokale hint
+
+### Handleiding
+- `INSTALL_GUIDE.html` (NL/DE/EN): nieuwe stap 4 "Taal kiezen en commando's typen", volgende stappen hernummerd; zelfde uitleg in `INSTALL.md` (NL/DE) en `README.md` (EN)
+
+### Tests
+- `tests/cli.test.mjs` (nieuw): commandoherkenning, hint, importmelding en taalkeuzelijst
+- Bekend, apart op te lossen (ook al in 5.54.0): één falende test in `tests/watchlist.test.mjs` en één in `tests/map-labels.test.mjs`, dat daarna ook niet afsluit; zie `docs/ISSUES.md` #11
+
 ## [5.54.0] — 2026-12-26
 
 Server (website) + userscript-versie, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.

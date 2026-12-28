@@ -216,6 +216,18 @@ The `install.track` endpoint (currently commented out) also sends `installId`, `
 
 ---
 
+## Issue #11 — Failing tests in `watchlist` and `map-labels`
+
+**Labels:** `tests`
+
+**Description**
+Already present in 5.54.0, found while releasing 5.55.0; to be fixed separately. Cause not investigated.
+
+- `tests/watchlist.test.mjs` — "AttackTracker passes the server's unclaimed claims to the hook": the chat gets an extra line `[ST] Attack logged: ... (lost)` that the test does not expect
+- `tests/map-labels.test.mjs` — "own won attacks become ⚔ with the own name; lost/PvP/old reports ignored" fails, and the test process does not exit afterwards, so a plain `npm test` hangs
+
+---
+
 ## Summary
 
 | # | Title | Severity | Type |
@@ -230,3 +242,4 @@ The `install.track` endpoint (currently commented out) also sends `installId`, `
 | 8 | CampTracker false alerts on re-enable | Low | Bug |
 | 9 | PlayerStatus own-base color indistinct | Low | Bug |
 | 10 | Data sent to external server without consent | — | Security |
+| 11 | Failing tests in watchlist and map-labels | Low | Tests |

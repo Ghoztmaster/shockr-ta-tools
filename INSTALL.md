@@ -31,6 +31,14 @@ Tampermonkey is een browser-extensie die userscripts beheert.
 3. Na het laden zie je in de chat: `[ST] v5.0.0 loaded — 3/3 plugins active`
 4. Op de wereldkaart verschijnen gekleurde markers bij camps en online-status kleuren bij alliance-bases
 
+### Stap 4: Taal kiezen en commando's typen
+
+**Taal:** klik op het schildje linksboven → **Config** → kies bij **Taal** Nederlands, Deutsch of English. Werkt meteen. Met een commando kan ook: `/st config set language nl`.
+
+**Commando's** typ je in het gewone chatvak onderin het spel, waar je ook berichten aan je alliance schrijft. Druk daarna op Enter. Begin de regel met `/st`, zonder aanhalingstekens; staat er iets vóór, dan gaat de regel als gewoon chatbericht naar iedereen.
+
+**Config → Importeren** is alleen voor de volledige tekst van `/st config export`, niet voor commando's.
+
 ### Updaten zonder je instellingen te verliezen
 
 Het script controleert zelf dagelijks op updates en installeert ze automatisch. Je hoeft normaal niets te doen.
@@ -111,6 +119,14 @@ Tampermonkey ist eine Browser-Erweiterung für Userscripts.
 2. Seite neu laden (F5 oder Strg+R)
 3. Nach dem Laden siehst du im Chat: `[ST] v5.0.0 loaded — 3/3 plugins active`
 4. Auf der Weltkarte erscheinen farbige Markierungen bei Camps und Online-Status-Farben bei Allianz-Basen
+
+### Schritt 4: Sprache wählen und Befehle eingeben
+
+**Sprache:** klicke auf das Schildsymbol oben links → **Config** → wähle bei **Sprache** Deutsch, Nederlands oder English. Gilt sofort. Oder mit einem Befehl: `/st config set language de`.
+
+**Befehle** tippst du ins normale Chatfeld unten im Spiel, wo du auch Nachrichten an deine Allianz schreibst. Drücke danach Enter. Beginne die Zeile mit `/st`, ohne Anführungszeichen; steht etwas davor, geht die Zeile als normale Chatnachricht an alle.
+
+**Config → Importieren** ist nur für den vollständigen Text aus `/st config export`, nicht für Befehle.
 
 ### Aktualisieren, ohne deine Einstellungen zu verlieren
 

@@ -59,13 +59,13 @@
  */
 import { chatMessage } from '../lib/main.js';
 import { t, escapeHtml } from '../lib/i18n.js';
+import { isStCommand } from '../lib/st-command.js';
 
 const STORAGE_KEY = 'chatHelper';
 const LEGACY_KEY = 'myContacts';
 const SAVE_VERSION = '3.2.0';         // the original's saveObjVer, kept for compatibility
 const KEYUP_DELAY_MS = 50;            // original onkeyupDelay
 const WHISPER = '/whisper ';
-const ST_PREFIX = '/st';
 /** Characters that belong to a word for Alt+b/i/u/s: letters, digits, _ . - */
 const WORD_CHAR = /[A-Za-z0-9_.-]/;
 const LINE_TYPES = new Set(['text', 'search', '']);
@@ -470,7 +470,7 @@ export class ChatHelper {
 
     _onKeyUp(e) {
         const el = eventTarget(e);
-        if (!isTextInput(el) || el.value === '' || el.value.startsWith(ST_PREFIX)) return;
+        if (!isTextInput(el) || el.value === '' || isStCommand(el.value)) return;
         if (isSpace(e)) {
             if (this._runCommand(el, el.value)) return;
             this._applyAutoTag(el);
@@ -483,7 +483,7 @@ export class ChatHelper {
     _onEnterCapture(e) {
         if (!isEnter(e)) return;
         const el = eventTarget(e);
-        if (!isLineInput(el) || !el.value || el.value.startsWith(ST_PREFIX)) return;
+        if (!isLineInput(el) || !el.value || isStCommand(el.value)) return;
         const c = parseCommand(el.value);
         if (!c || c.cmd === 'whisper') return;
         if (this._runCommand(el, el.value)) {

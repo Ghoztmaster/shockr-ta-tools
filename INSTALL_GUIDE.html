@@ -151,6 +151,13 @@ p { margin-bottom: 0.75rem; }
   :root:not([data-theme="dark"]) .cmd { background: #f0f0f3; color: #0e7490; }
 }
 
+/* Drawing of the chat window: where to type */
+.chat-demo { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 0.75rem 0; font-size: 0.85rem; }
+.chat-demo-title { padding: 0.35rem 0.75rem; background: var(--bg-card-hover); color: var(--text-dim); }
+.chat-demo-log { padding: 0.6rem 0.75rem 1.4rem; }
+.chat-demo-input { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; padding: 0.5rem 0.75rem; border: 2px solid var(--accent); border-radius: 0 0 7px 7px; }
+.chat-demo-input span { color: var(--accent); font-weight: 600; }
+
 /* Checklist */
 .checklist { list-style: none; padding: 0; }
 .checklist li { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.6rem 0; }
@@ -378,9 +385,81 @@ h3 { font-size: 1rem; font-weight: 700; color: var(--text-bright); margin: 1.25r
     </div>
   </div>
 
-  <!-- ==================== STEP 4: CHECKLIST ==================== -->
+  <!-- ==================== STEP 4: LANGUAGE & COMMANDS ==================== -->
   <div class="section">
-    <div class="section-label"><span class="num">4</span> Check</div>
+    <div class="section-label"><span class="num">4</span> Taal / Sprache / Language</div>
+
+    <!-- NL -->
+    <div data-lang="nl">
+      <h2>Taal kiezen en commando's typen</h2>
+      <p><strong>Zet eerst Shockr in jouw taal:</strong> klik op het schildje (🛡️⚡) linksboven → <strong>Config</strong> → kies bij <strong>Taal</strong> Nederlands, Deutsch of English. De keuze werkt meteen.</p>
+      <p>Of met een commando:</p>
+      <code class="cmd">/st config set language nl</code>
+      <h3>Commando's typen</h3>
+      <p>Commando's die met <code>/st</code> beginnen, typ je in het <strong>gewone chatvak onderin het spel</strong>: dezelfde regel waarin je berichten aan je alliance schrijft. Druk daarna op <strong>Enter</strong>. Het antwoord met <code>[ST]</code> ervoor zie alleen jij.</p>
+      <div class="chat-demo" role="img" aria-label="Chatvenster onderin het spel: hier typen, dan Enter">
+        <div class="chat-demo-title">Chatvenster onderin het spel</div>
+        <div class="chat-demo-log">Speler: hallo allemaal</div>
+        <div class="chat-demo-input"><code>/st help</code><span>◀ hier typen, dan Enter</span></div>
+      </div>
+      <ul class="features">
+        <li>Begin de regel met <code>/st</code>, dus met de schuine streep en zonder aanhalingstekens.</li>
+        <li>Staat er iets vóór <code>/st</code>, dan gaat de regel als gewoon chatbericht naar iedereen.</li>
+      </ul>
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Niet in Config → Importeren.</strong> Dat venster is alleen voor de volledige tekst van <code>/st config export</code> (een back-up van al je instellingen), niet voor commando's.</div>
+      </div>
+    </div>
+    <!-- DE -->
+    <div data-lang="de">
+      <h2>Sprache wählen und Befehle eingeben</h2>
+      <p><strong>Stelle Shockr zuerst auf deine Sprache:</strong> klicke auf das Schildsymbol (🛡️⚡) oben links → <strong>Config</strong> → wähle bei <strong>Sprache</strong> Deutsch, Nederlands oder English. Die Auswahl gilt sofort.</p>
+      <p>Oder mit einem Befehl:</p>
+      <code class="cmd">/st config set language de</code>
+      <h3>Befehle eingeben</h3>
+      <p>Befehle, die mit <code>/st</code> beginnen, tippst du ins <strong>normale Chatfeld unten im Spiel</strong>: dieselbe Zeile, in der du Nachrichten an deine Allianz schreibst. Drücke danach <strong>Enter</strong>. Die Antwort mit <code>[ST]</code> davor siehst nur du.</p>
+      <div class="chat-demo" role="img" aria-label="Chatfenster unten im Spiel: hier tippen, dann Enter">
+        <div class="chat-demo-title">Chatfenster unten im Spiel</div>
+        <div class="chat-demo-log">Spieler: hallo zusammen</div>
+        <div class="chat-demo-input"><code>/st help</code><span>◀ hier tippen, dann Enter</span></div>
+      </div>
+      <ul class="features">
+        <li>Beginne die Zeile mit <code>/st</code>, also mit dem Schrägstrich und ohne Anführungszeichen.</li>
+        <li>Steht etwas vor <code>/st</code>, geht die Zeile als normale Chatnachricht an alle.</li>
+      </ul>
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Nicht in Config → Importieren.</strong> Dieses Fenster ist nur für den vollständigen Text aus <code>/st config export</code> (eine Sicherung aller Einstellungen), nicht für Befehle.</div>
+      </div>
+    </div>
+    <!-- EN -->
+    <div data-lang="en">
+      <h2>Choose your language and type commands</h2>
+      <p><strong>First set Shockr to your language:</strong> click the shield icon (🛡️⚡) in the top-left → <strong>Config</strong> → under <strong>Language</strong> choose English, Deutsch or Nederlands. It applies immediately.</p>
+      <p>Or with a command:</p>
+      <code class="cmd">/st config set language en</code>
+      <h3>Typing commands</h3>
+      <p>Commands that start with <code>/st</code> go in the <strong>normal chat box at the bottom of the game</strong>: the same line where you write messages to your alliance. Then press <strong>Enter</strong>. Only you see the reply, which starts with <code>[ST]</code>.</p>
+      <div class="chat-demo" role="img" aria-label="Chat window at the bottom of the game: type here, then Enter">
+        <div class="chat-demo-title">Chat window at the bottom of the game</div>
+        <div class="chat-demo-log">Player: hello everyone</div>
+        <div class="chat-demo-input"><code>/st help</code><span>◀ type here, then Enter</span></div>
+      </div>
+      <ul class="features">
+        <li>Start the line with <code>/st</code>, with the slash and without quotation marks.</li>
+        <li>If anything comes before <code>/st</code>, the line is sent to everyone as a normal chat message.</li>
+      </ul>
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Not in Config → Import.</strong> That window is only for the full text from <code>/st config export</code> (a backup of all your settings), not for commands.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 5: CHECKLIST ==================== -->
+  <div class="section">
+    <div class="section-label"><span class="num">5</span> Check</div>
 
     <!-- NL -->
     <div data-lang="nl">
@@ -471,9 +550,9 @@ h3 { font-size: 1rem; font-weight: 700; color: var(--text-bright); margin: 1.25r
     </ul>
   </div>
 
-  <!-- ==================== STEP 5: SCANNER ==================== -->
+  <!-- ==================== STEP 6: SCANNER ==================== -->
   <div class="section">
-    <div class="section-label"><span class="num">5</span> Scanner</div>
+    <div class="section-label"><span class="num">6</span> Scanner</div>
 
     <!-- NL -->
     <div data-lang="nl">
@@ -530,7 +609,7 @@ h3 { font-size: 1rem; font-weight: 700; color: var(--text-bright); margin: 1.25r
 
   <!-- ==================== WHAT'S NEW (5.30.0 - 5.53.0) ==================== -->
   <div class="section">
-    <div class="section-label"><span class="num">6</span> Nieuw / What’s new / Was ist neu</div>
+    <div class="section-label"><span class="num">7</span> Nieuw / What’s new / Was ist neu</div>
 
     <!-- NL -->
     <div data-lang="nl">
@@ -863,7 +942,7 @@ h3 { font-size: 1rem; font-weight: 700; color: var(--text-bright); margin: 1.25r
 
   <!-- ==================== REPLACED SCRIPTS ==================== -->
   <div class="section">
-    <div class="section-label"><span class="num">7</span> Uitschakelen / Disable / Deaktivieren</div>
+    <div class="section-label"><span class="num">8</span> Uitschakelen / Disable / Deaktivieren</div>
 
     <!-- NL -->
     <div data-lang="nl">

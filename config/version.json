@@ -1,7 +1,34 @@
 {
-  "version": "5.54.0",
-  "date": "2026-12-26",
+  "version": "5.55.0",
+  "date": "2026-12-28",
   "changelog": [
+    {
+      "version": "5.55.0",
+      "date": "2026-12-28",
+      "changes": {
+        "en": [
+          "Language list (English, Deutsch, Nederlands) in the Config panel: shield icon → Config, applies at once",
+          "Import window: a pasted /st command now gets a clear message - commands go in the normal chat box",
+          "Typed \"st config\" without the slash? A local hint tells you that commands start with /st",
+          "/st commands also work with spaces in front; /st further on in a message stays ordinary chat",
+          "Install guide: new step about choosing your language and typing commands"
+        ],
+        "de": [
+          "Sprachauswahl (English, Deutsch, Nederlands) im Config-Panel: Schildsymbol → Config, gilt sofort",
+          "Import-Fenster: ein eingefügter /st-Befehl bekommt jetzt eine klare Meldung - Befehle gehören ins normale Chatfeld",
+          "\"st config\" ohne Schrägstrich getippt? Ein lokaler Hinweis sagt dir, dass Befehle mit /st beginnen",
+          "/st-Befehle funktionieren auch mit Leerzeichen davor; /st weiter hinten in einer Nachricht bleibt normaler Chat",
+          "Installationsanleitung: neuer Schritt zu Sprachwahl und Befehlseingabe"
+        ],
+        "nl": [
+          "Taalkeuzelijst (English, Deutsch, Nederlands) in het Config-paneel: schildje → Config, werkt meteen",
+          "Importvenster: een geplakt /st-commando krijgt nu een duidelijke melding - commando's horen in het gewone chatvak",
+          "\"st config\" zonder slash getypt? Een lokale hint zegt dat commando's met /st beginnen",
+          "/st-commando's werken ook met spaties ervoor; /st verderop in een bericht blijft gewone chat",
+          "Installatiehandleiding: nieuwe stap over taal kiezen en commando's typen"
+        ]
+      }
+    },
     {
       "version": "5.54.0",
       "date": "2026-12-26",
@@ -74,27 +101,6 @@
         ],
         "nl": [
           "Tib vs Crystal ratio-balk in loot-paneel — groen/blauw gradient toont resourceverhouding in één oogopslag"
-        ]
-      }
-    },
-    {
-      "version": "5.53.0",
-      "date": "2026-11-17",
-      "changes": {
-        "en": [
-          "New plugin GhoztWatch (off by default, /st plugin enable ghoztwatch): follow up to 20 enemy players",
-          "/st ghoztwatch add|remove <name>, list, clear; the eye icon opens the panel with points, bases, activity and history",
-          "Chat alerts every 5 min on change: active again / 60 min inactive, base count, bases destroyed, alliance or name change"
-        ],
-        "de": [
-          "Neues Plugin GhoztWatch (standardmäßig aus, /st plugin enable ghoztwatch): bis zu 20 feindliche Spieler verfolgen",
-          "/st ghoztwatch add|remove <Name>, list, clear; das Augen-Symbol öffnet das Panel mit Punkten, Basen, Aktivität und Verlauf",
-          "Chat-Meldungen alle 5 Min. bei Änderung: wieder aktiv / 60 Min. inaktiv, Basenanzahl, zerstörte Basen, Allianz- oder Namenswechsel"
-        ],
-        "nl": [
-          "Nieuwe plugin GhoztWatch (standaard uit, /st plugin enable ghoztwatch): volg tot 20 vijandelijke spelers",
-          "/st ghoztwatch add|remove <naam>, list, clear; het oog-icoon opent het paneel met punten, bases, activiteit en history",
-          "Chatmeldingen elke 5 min bij verandering: weer actief / 60 min inactief, aantal bases, bases vernietigd, alliance- of naamwissel"
         ]
       }
     }
