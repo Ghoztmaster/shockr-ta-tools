@@ -154,6 +154,45 @@ class TestRoutes:
         r = env["client"].get("/api/version")
         assert r.status_code == 200 and r.json()["version"] == BUILD_VERSION
 
+    def test_version_answer_holds_only_the_public_fields(self, env):
+        r = env["client"].get("/api/version").json()
+        assert set(r) == {"version", "date", "changelog", "important"}
+        assert all(set(c) == {"version", "date", "changes"} for c in r["changelog"])
+        # extra or odd content of the file never reaches the answer
+        write(env["cfg"] / "version.json", {"version": "9.0.0", "date": {"path": "/app"}, "important": "yes", "secret": "x",
+              "changelog": [{"version": "9.0.0", "date": ["x"], "player": "x", "changes": {"en": ["a"]}}]})
+        assert env["client"].get("/api/version").json() == {
+            "version": "9.0.0", "date": None, "important": False,
+            "changelog": [{"version": "9.0.0", "date": None, "changes": {"en": ["a"]}}]}
+        write(env["cfg"] / "version.json", {"version": "9.0.1", "important": True})
+        assert env["client"].get("/api/version").json()["important"] is True
+
+    def test_version_broken_file_shows_no_details(self, env):
+        (env["cfg"] / "version.json").write_text("{ broken", encoding="utf-8")
+        r = env["client"].get("/api/version")
+        assert r.status_code == 200
+        assert r.json() == {"version": None, "date": None, "changelog": [], "important": False}
+
+    def test_version_get_only_and_cors_for_the_game(self, env):
+        for method in ("POST", "PUT", "PATCH", "DELETE", "OPTIONS"):
+            assert env["client"].request(method, "/api/version").status_code == 405, method
+        game = "https://prodgame40.alliances.commandandconquer.com"
+        get = lambda origin: env["client"].get("/api/version", headers={"Origin": origin}).headers
+        assert get(game)["access-control-allow-origin"] == game
+        assert "access-control-allow-origin" not in get("https://evil.example")
+
+    def test_no_other_api_route_is_public(self, env):
+        """Every GET /api route without login or key: 401/403. /api/members has no check in
+        the app - nginx Basic Auth guards it (docs/DEPLOY.md §8)."""
+        public = {"/api/version", "/api/health"}
+        nginx_admin = {"/api/members"}
+        paths = {r.path for r in main.app.routes if r.path.startswith("/api/") and "GET" in (getattr(r, "methods", None) or ())}
+        assert public | nginx_admin <= paths
+        for path in paths - public - nginx_admin:
+            url = re.sub(r"\{\w+\}", "1", path)
+            r = env["client"].get(url, params={"worldId": 1}, follow_redirects=False)
+            assert r.status_code in (401, 403), (path, r.status_code)
+
     def test_info_api_needs_session(self, env):
         assert env["client"].get("/api/info").status_code == 401
         login(env)

@@ -1,5 +1,27 @@
 # Changelog
 
+## [5.56.0] — 2026-12-28
+
+Userscript + server + `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`. Daarnaast één keer het nginx-blok uit `docs/DEPLOY.md` §14.
+
+### Versiemelding voor spelers (`lib/update-check.js`, `lib/update-panel.js`)
+- Eigen versie uit `GM_info` (`lib/bootstrap.js` geeft hem als `__stInfo` mee aan de bundel; terugval: de ingebouwde versie). Alleen een hogere serverversie telt
+- Controle bij het laden en daarna elk uur, ook zonder key
+- Chatregel (lokaal) met link naar de `@downloadURL`, één keer per versie (`update.notified`, via de config voor alle werelden). De link komt nooit van de server
+- Oranje stipje op het schild (`Toolbar.setNotice`) zolang er een nieuwere versie bekend is
+- `"important": true` in `config/version.json`: pop-up met de changelog van die versie, "Nu bijwerken" en "Later" (tot de volgende keer laden)
+- Na een update één regel "Bijgewerkt naar X — nieuw: ..."; de eerste changelog-regel wordt door `build.js` ingebakken, dus ook zonder server
+- Server onbereikbaar of fout: alleen een console-regel
+- `update.*` gaat niet mee in `/st config export`
+
+### Server
+- `GET /api/version`: vlag `important` erbij; het antwoord bevat precies `version`, `date`, `changelog` en `important`
+- `docs/DEPLOY.md` §14: nginx-blok met alleen GET en `limit_req`
+
+### Tests
+- `tests/update-check.test.mjs`, `tests/toolbar.test.mjs`, `tests/config-transfer.test.mjs`, `tests/test_siteinfo.py` (velden, methodes, foutgevallen, CORS, en dat geen andere `/api`-route zonder login antwoord geeft)
+- NIET LIVE GEVERIFIEERD: klikken op de link in het chatvenster van het spel
+
 ## [5.55.0] — 2026-12-28
 
 Userscript, handleiding, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.

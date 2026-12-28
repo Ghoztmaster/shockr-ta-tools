@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.55.0
+// @version         5.56.0
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -75,7 +75,7 @@ SOFTWARE.
 */
 
 (function () {
-function __stBundle() {
+function __stBundle(__stInfo) {
 var ShockrTools = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -103,6 +103,9 @@ var ShockrTools = (() => {
 
   // <define:__ST_PLUGIN_SHORT__>
   var define_ST_PLUGIN_SHORT_default = { AllianceScanner: { en: "Scans the bases of your alliance members", de: "Scannt die Basen deiner Allianzmitglieder", nl: "Scant de bases van je alliance-leden" }, ArmyOverview: { en: "Base, defense, army and repair charges of every base in one panel", de: "Basis, Verteidigung, Armee und Reparaturladungen jeder Basis in einem Panel", nl: "Base, defense, leger en repair charges van elke base in \xE9\xE9n paneel" }, AttackRange: { en: "Attack range circle around your own bases", de: "Angriffsreichweite als Kreis um deine eigenen Basen", nl: "Aanvalsbereik als cirkel rond je eigen bases" }, AttackTracker: { en: "Logs your attacks on Forgotten targets", de: "Meldet deine Angriffe auf Forgotten-Ziele", nl: "Meldt je aanvallen op Forgotten-targets" }, AutoCollect: { en: "Collects the resource packages of all your bases automatically", de: "Sammelt die Ressourcenpakete aller deiner Basen automatisch ein", nl: "Verzamelt de resource-pakketten van al je bases automatisch" }, AutoRepair: { en: "Repairs damaged units right after every attack", de: "Repariert besch\xE4digte Einheiten direkt nach jedem Angriff", nl: "Repareert beschadigde units direct na elke aanval" }, BaseInfo: { en: "Offense/defense level and number at player bases", de: "Offensiv-/Defensivlevel und Nummer an Spielerbasen", nl: "Offense-/defense-level en nummer bij spelerbases" }, BaseStatus: { en: "One panel with cooldown, protection, alert and support weapon of every base", de: "Ein Panel mit Cooldown, Schutz, Alarm und Unterst\xFCtzungswaffe jeder Basis", nl: "E\xE9n paneel met cooldown, protection, alert en support weapon van elke base" }, CampTracker: { en: "FG base markers on the world map", de: "FG-Basen-Markierungen auf der Weltkarte", nl: "FG-base markers op de wereldkaart" }, ChatHelper: { en: "Clickable coordinates, BB-code shortcuts and contacts in chat", de: "Anklickbare Koordinaten, BB-Code-K\xFCrzel und Kontakte im Chat", nl: "Klikbare co\xF6rdinaten, BB-code-sneltoetsen en contacten in de chat" }, ChatManager: { en: "Chat: close at start, longer history, your name highlighted, links clickable", de: "Chat: beim Start schlie\xDFen, l\xE4ngerer Verlauf, dein Name hervorgehoben, Links anklickbar", nl: "Chat: dichtklappen bij opstarten, langere geschiedenis, je naam gemarkeerd, links klikbaar" }, FormationSaver: { en: "Save attack formations by name and load them back", de: "Angriffsformationen unter einem Namen speichern und laden", nl: "Aanvalsformaties op naam opslaan en terugladen" }, GhoztWatch: { en: "Follow enemy players over time, with chat alerts", de: "Feindliche Spieler \xFCber Zeit verfolgen, mit Chat-Meldungen", nl: "Vijandelijke spelers over tijd volgen, met chatmeldingen" }, KillInfo: { en: "Plunder panel for the selected Forgotten base", de: "Pl\xFCnder-Panel f\xFCr die gew\xE4hlte Forgotten-Basis", nl: "Plunderpaneel voor de geselecteerde Forgotten-base" }, LayoutScanner: { en: "Scans nearby Forgotten base layouts for the alliance", de: "Scannt Layouts naher Forgotten-Basen f\xFCr die Allianz", nl: "Scant layouts van Forgotten-bases in de buurt voor de alliance" }, LootSummary: { en: "Lootable resources of a Forgotten target in the info panel", de: "Pl\xFCnderbare Ressourcen eines Forgotten-Ziels im Infofenster", nl: "Plunderbare resources van een Forgotten-target in het infopaneel" }, MapLabels: { en: "Who views, claimed or attacked a Forgotten target", de: "Wer ein Forgotten-Ziel ansieht, reserviert oder angegriffen hat", nl: "Wie een Forgotten-target bekijkt, claimde of aanviel" }, MarkerNav: { en: "List of your map markers, click to jump to one", de: "Liste deiner Kartenmarkierungen, Klick springt hin", nl: "Lijst van je kaartmarkers, klik om erheen te springen" }, McvTimer: { en: "Progress to the next MCV in a small movable panel", de: "Fortschritt zum n\xE4chsten MBF in einem kleinen verschiebbaren Panel", nl: "Voortgang naar de volgende MCV in een klein verplaatsbaar paneel" }, MissionHider: { en: "Hide the mission tracker on the left", de: "Das Missionsfenster links ausblenden", nl: "De mission tracker links verbergen" }, MovableMenu: { en: "Drag game windows and menus to another spot", de: "Spielfenster und Men\xFCs an eine andere Stelle ziehen", nl: "Game-vensters en menu's naar een andere plek slepen" }, PlayerStatus: { en: "Alliance base colors by online status", de: "Allianz-Basisfarben nach Online-Status", nl: "Alliance-basekleuren op online-status" }, PoiAnalyser: { en: "Alliance POI bonuses on the map and in the info panel", de: "Allianz-POI-Boni auf der Karte und im Infofenster", nl: "Alliance-POI-bonussen op de kaart en in het infopaneel" }, ProductionOverview: { en: "Production per base per hour in one panel", de: "Produktion pro Basis pro Stunde in einem Panel", nl: "Productie per base per uur in \xE9\xE9n paneel" }, PvpAlert: { en: "Alarm when your base is attacked while the game is in the background", de: "Alarm, wenn deine Basis angegriffen wird, w\xE4hrend das Spiel im Hintergrund ist", nl: "Alarm als je base wordt aangevallen terwijl de game op de achtergrond staat" }, RepairGuard: { en: "Blocks the Repair All buttons", de: "Blockiert die Repair-All-Buttons", nl: "Blokkeert de Repair All-knoppen" }, ResourceOverview: { en: "Storage per base: how full, and when it is full", de: "Lager pro Basis: wie voll, und wann es voll ist", nl: "Opslag per base: hoe vol, en wanneer hij vol is" }, SectorHud: { en: "Sector HUD with view coordinates and POIs per sector", de: "Sektor-HUD mit Ansichtskoordinaten und POIs pro Sektor", nl: "Sector-HUD met kijkco\xF6rdinaten en POI's per sector" }, SpamBlock: { en: "Hide in-game mail from players you block", de: "Ingame-Mails blockierter Spieler ausblenden", nl: "In-game mail van geblokkeerde spelers verbergen" }, SupportCalibrate: { en: "Calibrate all support weapons on a base in one click from the world-map menu", de: "Alle Unterst\xFCtzungswaffen mit einem Klick im Weltkarten-Men\xFC auf eine Basis kalibrieren", nl: "Alle support weapons met \xE9\xE9n klik vanuit het wereldkaart-menu op een base kalibreren" }, TargetBoard: { en: "In-game overview of alliance targets \u2014 who is watching and who is attacking", de: "In-Game-\xDCbersicht der Allianz-Ziele \u2014 wer schaut und wer greift an", nl: "In-game overzicht van alliance-targets \u2014 wie kijkt en wie valt aan" }, TargetWatcher: { en: "Tells the alliance which target you are looking at", de: "Zeigt der Allianz, welches Ziel du ansiehst", nl: "Laat de alliance zien welk target je bekijkt" }, TransferAll: { en: "Pull all tiberium and crystal into one base in one click", de: "Alles Tiberium und Kristall mit einem Klick in eine Basis holen", nl: "Alle tiberium en crystal met \xE9\xE9n klik naar \xE9\xE9n base halen" }, TunnelInfo: { en: "Tunnel level, required offense and influence range", de: "Tunnel-Level, ben\xF6tigte Offensive und Einflussbereich", nl: "Tunnel-level, benodigde offense en invloedsbereik" }, TunnelPoiAnalyzer: { en: "Who activates each tunnel exit, spawn-risk bases, worthless POIs", de: "Wer Tunnelausg\xE4nge aktiviert, Basen mit Spawn-Risiko, wertlose POIs", nl: "Wie tunnel exits activeert, bases met spawn-risico, waardeloze POI's" }, UpgradeCalc: { en: "Upgrade cost and saving time per building", de: "Upgrade-Kosten und Sparzeit pro Geb\xE4ude", nl: "Upgrade-kosten en spaartijd per gebouw" }, UpgradePriority: { en: "Which production building to upgrade first, per resource, over all bases", de: "Welches Produktionsgeb\xE4ude zuerst ausbauen, pro Ressource, \xFCber alle Basen", nl: "Welk productiegebouw eerst upgraden, per resource, over alle bases" }, WatchList: { en: "Claim Forgotten targets you intend to attack", de: "Forgotten-Ziele reservieren, die du angreifen willst", nl: "Forgotten-targets claimen die je wilt aanvallen" }, Wavy: { en: "Forgotten attack waves per base", de: "Forgotten-Angriffswellen pro Basis", nl: "Forgotten-aanvalsgolven per base" } };
+
+  // <define:__ST_WHATS_NEW__>
+  var define_ST_WHATS_NEW_default = { en: "Shockr tells you when a new version is out: chat line with an update link and a dot on the shield icon", de: "Shockr meldet eine neue Version: Chatzeile mit Update-Link und ein Punkt auf dem Schildsymbol", nl: "Shockr meldt een nieuwe versie: chatregel met updatelink en een stipje op het schild-icoon" };
 
   // lib/game-ready.js
   async function waitForGame({ maxAttempts = 200, intervalMs = 100 } = {}) {
@@ -928,7 +931,15 @@ var ShockrTools = (() => {
       registerRestoreInvalid: "\u274C Key not valid",
       registerExportTitle: "Your backup code",
       registerExportNotice: "Keep this code somewhere safe. If you ever have to reinstall the script, it puts your settings and key back via /st config import.",
-      updateAvailable: 'New version {version} available. Tampermonkey menu \u2192 "Check for userscript updates" (your settings are kept).',
+      updateAvailable: "New version {version} available \u2014 Tampermonkey updates within 24 hours, or {link} to update now, then reload the game (F5).",
+      updateClickHere: "click here",
+      updateDot: "new version {version} available",
+      updateDone: "Updated to {version} \u2014 new: {line}",
+      updateDoneShort: "Updated to {version}",
+      updatePanelTitle: "Important update: Shockr {version}",
+      updatePanelReload: "After updating, reload the game (F5). Your settings are kept.",
+      updatePanelNow: "Update now",
+      updatePanelLater: "Later",
       configLost: '\u26A0\uFE0F Config not found in localStorage or GM storage. If you updated the script via "Import", your config was wiped. Use /st config import with your export code, or /st register.',
       // ── CampTracker ──
       campSpawned: "{time}: New L{level} {type} spawned at {coord}",
@@ -1629,7 +1640,15 @@ var ShockrTools = (() => {
       registerRestoreInvalid: "\u274C Key nicht g\xFCltig",
       registerExportTitle: "Dein Sicherungscode",
       registerExportNotice: "Bewahre diesen Code sicher auf. Falls du das Script jemals neu installieren musst, setzt er deine Einstellungen und deinen Key \xFCber /st config import zur\xFCck.",
-      updateAvailable: 'Neue Version {version} verf\xFCgbar. Tampermonkey-Men\xFC \u2192 "Nach Userscript-Updates suchen" (deine Einstellungen bleiben erhalten).',
+      updateAvailable: "Neue Version {version} verf\xFCgbar \u2014 Tampermonkey aktualisiert innerhalb von 24 Stunden, oder {link}, um jetzt zu aktualisieren, danach das Spiel neu laden (F5).",
+      updateClickHere: "klicke hier",
+      updateDot: "neue Version {version} verf\xFCgbar",
+      updateDone: "Aktualisiert auf {version} \u2014 neu: {line}",
+      updateDoneShort: "Aktualisiert auf {version}",
+      updatePanelTitle: "Wichtiges Update: Shockr {version}",
+      updatePanelReload: "Lade das Spiel nach dem Aktualisieren neu (F5). Deine Einstellungen bleiben erhalten.",
+      updatePanelNow: "Jetzt aktualisieren",
+      updatePanelLater: "Sp\xE4ter",
       configLost: '\u26A0\uFE0F Konfiguration weder im localStorage noch im GM-Speicher gefunden. Wenn du das Script \xFCber "Importieren" aktualisiert hast, wurde sie gel\xF6scht. Nutze /st config import mit deinem Export-Code oder /st register.',
       campSpawned: "{time}: Neues L{level} {type} erschienen bei {coord}",
       campTypeCamp: "Camp",
@@ -2322,7 +2341,15 @@ var ShockrTools = (() => {
       registerRestoreInvalid: "\u274C Key niet geldig",
       registerExportTitle: "Je back-upcode",
       registerExportNotice: "Bewaar deze code ergens veilig. Als je het script ooit opnieuw moet installeren, kun je hiermee je instellingen en key terugzetten via /st config import.",
-      updateAvailable: 'Nieuwe versie {version} beschikbaar. Tampermonkey-menu \u2192 "Controleren op updates" (je instellingen blijven behouden).',
+      updateAvailable: "Nieuwe versie {version} beschikbaar \u2014 Tampermonkey werkt binnen 24 uur bij, of {link} om nu bij te werken, daarna het spel herladen (F5).",
+      updateClickHere: "klik hier",
+      updateDot: "nieuwe versie {version} beschikbaar",
+      updateDone: "Bijgewerkt naar {version} \u2014 nieuw: {line}",
+      updateDoneShort: "Bijgewerkt naar {version}",
+      updatePanelTitle: "Belangrijke update: Shockr {version}",
+      updatePanelReload: "Herlaad het spel na het bijwerken (F5). Je instellingen blijven behouden.",
+      updatePanelNow: "Nu bijwerken",
+      updatePanelLater: "Later",
       configLost: '\u26A0\uFE0F Config niet gevonden in localStorage en GM-storage. Als je het script via "Importeren" hebt bijgewerkt, is je config gewist. Gebruik /st config import met je export-code, of /st register.',
       campSpawned: "{time}: Nieuw L{level} {type} verschenen op {coord}",
       campTypeCamp: "Camp",
@@ -2972,10 +2999,10 @@ var ShockrTools = (() => {
       this._restoreInput = input;
       return block;
     }
-    _showStatus(el, text, color) {
-      el.textContent = text;
-      el.style.color = color;
-      el.style.display = "block";
+    _showStatus(el2, text, color) {
+      el2.textContent = text;
+      el2.style.color = color;
+      el2.style.display = "block";
     }
     _build() {
       const panel = document.createElement("div");
@@ -3073,7 +3100,8 @@ var ShockrTools = (() => {
   var FORMAT_KEY = "st-config";
   var FOCUS_DELAY_MS2 = 50;
   function exportConfig(data) {
-    return JSON.stringify({ [FORMAT_KEY]: data || {} });
+    const settings = Object.fromEntries(Object.entries(data || {}).filter(([k]) => !k.startsWith("update.")));
+    return JSON.stringify({ [FORMAT_KEY]: settings });
   }
   function parseImport(text) {
     let obj;
@@ -3207,10 +3235,10 @@ var ShockrTools = (() => {
       return { panel, body };
     }
     _note(text, color = "#aaa") {
-      const el = document.createElement("div");
-      el.textContent = text;
-      el.style.cssText = `color:${color};margin-bottom:8px;line-height:1.4;`;
-      return el;
+      const el2 = document.createElement("div");
+      el2.textContent = text;
+      el2.style.cssText = `color:${color};margin-bottom:8px;line-height:1.4;`;
+      return el2;
     }
     _area(value, readOnly) {
       const area = document.createElement("textarea");
@@ -3243,9 +3271,9 @@ var ShockrTools = (() => {
       return row;
     }
     _feedback() {
-      const el = document.createElement("div");
-      el.style.cssText = "min-height:16px;margin-top:6px;font-size:12px;font-weight:bold;";
-      return el;
+      const el2 = document.createElement("div");
+      el2.style.cssText = "min-height:16px;margin-top:6px;font-size:12px;font-weight:bold;";
+      return el2;
     }
   };
 
@@ -3276,9 +3304,9 @@ var ShockrTools = (() => {
     }
     /** Start listening for chat input. */
     start() {
-      const el = this._getInputElement();
-      if (el) {
-        el.addEventListener("keydown", this._handleKeyDown);
+      const el2 = this._getInputElement();
+      if (el2) {
+        el2.addEventListener("keydown", this._handleKeyDown);
       }
       this.register("config", (args, rawArgs = "") => {
         const [action, ...rest] = args;
@@ -3354,21 +3382,21 @@ var ShockrTools = (() => {
     }
     /** Stop listening. */
     stop() {
-      const el = this._getInputElement();
-      if (el) {
-        el.removeEventListener("keydown", this._handleKeyDown);
+      const el2 = this._getInputElement();
+      if (el2) {
+        el2.removeEventListener("keydown", this._handleKeyDown);
       }
     }
     _handleKeyDown(e) {
       if (e.key !== "Enter") return;
-      const el = this._getInputElement();
-      if (!el) return;
-      if (!isStCommand(el.value)) {
-        const cmd2 = missingSlashCommand(el.value, Object.keys(this.commands));
+      const el2 = this._getInputElement();
+      if (!el2) return;
+      if (!isStCommand(el2.value)) {
+        const cmd2 = missingSlashCommand(el2.value, Object.keys(this.commands));
         if (cmd2) setTimeout(() => chatMessage(`[ST] ${escapeHtml(t("missingSlash", { cmd: cmd2 }))}`), 50);
         return;
       }
-      const line = el.value.trim();
+      const line = el2.value.trim();
       const parts = line.split(/\s+/);
       const cmd = (parts[1] || "").toLowerCase();
       const args = parts.slice(2);
@@ -3383,9 +3411,9 @@ var ShockrTools = (() => {
       } else {
         chatMessage(`[ST] ${escapeHtml(t("unknownCommand", { cmd }))}`);
       }
-      el.value = "";
-      el.focus();
-      setTimeout(() => el.focus(), 5);
+      el2.value = "";
+      el2.focus();
+      setTimeout(() => el2.focus(), 5);
       e.preventDefault();
       return false;
     }
@@ -4318,6 +4346,16 @@ var ShockrTools = (() => {
   // lib/update-check.js
   var VERSION_PATH = "/api/version";
   var FETCH_TIMEOUT_MS = 8e3;
+  var CHECK_INTERVAL_MS = 60 * 60 * 1e3;
+  var VERSION_RE = /^\d+(\.\d+){1,3}$/;
+  var KEY_NOTIFIED = "update.notified";
+  var KEY_LAST = "update.lastversion";
+  var DOWNLOAD_URL = true ? "https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js" : "";
+  var WHATS_NEW = typeof define_ST_WHATS_NEW_default === "object" ? define_ST_WHATS_NEW_default : null;
+  function ownVersion(fallback) {
+    const v = typeof __stInfo === "object" && __stInfo ? String(__stInfo.version || "").trim() : "";
+    return VERSION_RE.test(v) ? v : fallback;
+  }
   function compareVersions(a, b) {
     const pa = parse(a);
     const pb = parse(b);
@@ -4334,37 +4372,144 @@ var ShockrTools = (() => {
       return Number.isFinite(n) ? n : 0;
     });
   }
-  async function checkForUpdate(baseUrl, current, fetchFn = globalThis.fetch) {
+  async function fetchVersion(baseUrl, fetchFn = globalThis.fetch) {
     const base = String(baseUrl || "").trim().replace(/\/$/, "");
-    if (!base || typeof fetchFn !== "function") return { newer: false, version: null };
-    let timer = null;
+    if (!base) throw new Error("no server url");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
     try {
-      const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-      if (ctrl) timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
-      const resp = await fetchFn(base + VERSION_PATH, { method: "GET", signal: ctrl ? ctrl.signal : void 0 });
-      if (!resp || !resp.ok) return { newer: false, version: null };
+      const resp = await fetchFn(base + VERSION_PATH, { method: "GET", signal: ctrl.signal });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
-      const version = data && typeof data.version === "string" ? data.version.trim() : "";
-      if (!version) return { newer: false, version: null };
-      return { newer: compareVersions(version, current) > 0, version };
-    } catch {
-      return { newer: false, version: null };
+      const version = String(data && data.version || "").trim();
+      if (!VERSION_RE.test(version)) throw new Error("no version in the answer");
+      const entry = Array.isArray(data.changelog) ? data.changelog.find((e) => e && e.version === version) : null;
+      const changes = entry && entry.changes && typeof entry.changes === "object" ? entry.changes : {};
+      return { version, important: data.important === true, changes };
     } finally {
-      if (timer) clearTimeout(timer);
+      clearTimeout(timer);
     }
   }
-  var announced = false;
-  async function announceUpdateOnce({ url, current, notify, fetchFn }) {
-    if (announced) return null;
-    const result = await checkForUpdate(url, current, fetchFn);
-    if (!result.newer || announced) return null;
-    announced = true;
-    try {
-      notify(result.version);
-    } catch (e) {
-      console.warn("[ST] Update notice failed:", e);
+  function changesFor(changes, lang) {
+    const list = [changes && changes[lang], changes && changes.en].find((l) => Array.isArray(l) && l.length);
+    return (list || []).filter((c) => typeof c === "string");
+  }
+  var UpdateNotifier = class {
+    /**
+     * @param {object} opts
+     * @param {import('./config.js').Config} opts.config
+     * @param {string} opts.current — the running version
+     * @param {() => string} opts.getUrl — server url, read on every check
+     * @param {(version: string) => void} opts.onNewVersion — chat line, once per version
+     * @param {(version: string|null) => void} opts.onPending — newer version known / null = up to date (dot)
+     * @param {(info: {version: string, changes: object}) => void} opts.onImportant — popup, once per page load
+     * @param {(version: string) => void} opts.onUpdated — first start after an update
+     */
+    constructor(opts) {
+      this._o = opts;
+      this._timer = null;
+      this._popupShown = /* @__PURE__ */ new Set();
     }
-    return result.version;
+    start() {
+      this._reportUpdated();
+      this._timer = setInterval(() => this.check(), CHECK_INTERVAL_MS);
+      return this.check();
+    }
+    stop() {
+      clearInterval(this._timer);
+      this._timer = null;
+    }
+    /** Never throws. */
+    async check() {
+      const { config, current, getUrl, fetchFn, onNewVersion, onPending, onImportant } = this._o;
+      try {
+        const info = await fetchVersion(getUrl(), fetchFn);
+        if (compareVersions(info.version, current) <= 0) {
+          onPending(null);
+          return;
+        }
+        onPending(info.version);
+        if (config.get(KEY_NOTIFIED) !== info.version) {
+          config.set(KEY_NOTIFIED, info.version);
+          onNewVersion(info.version);
+        }
+        if (info.important && !this._popupShown.has(info.version)) {
+          this._popupShown.add(info.version);
+          onImportant(info);
+        }
+      } catch (e) {
+        console.log(`[ST] Update check failed: ${e && e.message ? e.message : e}`);
+      }
+    }
+    /** One line when this version is higher than the one that ran last. */
+    _reportUpdated() {
+      const { config, current, onUpdated } = this._o;
+      const last = config.get(KEY_LAST);
+      if (last === current) return;
+      config.set(KEY_LAST, current);
+      const updated = last === void 0 ? !config.isNew : compareVersions(current, last) > 0;
+      if (updated) onUpdated(current);
+    }
+  };
+
+  // lib/update-panel.js
+  var PANEL_ID4 = "st-update-panel";
+  var BTN = "padding:5px 12px;color:#fff;border-radius:3px;cursor:pointer;font-size:12px;text-decoration:none;";
+  var UpdatePanel = class {
+    constructor() {
+      this._panel = null;
+      this._onKeyDown = (e) => {
+        if (e.key === "Escape") this.hide();
+      };
+    }
+    hide() {
+      document.removeEventListener("keydown", this._onKeyDown);
+      if (this._panel) this._panel.remove();
+      this._panel = null;
+    }
+    /** @param {{version: string, changes: string[], url: string}} info — changes in the player's language */
+    show({ version, changes, url }) {
+      this.hide();
+      const panel = document.createElement("div");
+      panel.id = PANEL_ID4;
+      panel.style.cssText = `
+            position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            z-index: 10002; width: 440px; max-width: calc(100vw - 16px); max-height: calc(100vh - 32px);
+            overflow-y: auto; box-sizing: border-box;
+            background: rgba(20, 20, 20, 0.95); color: #ddd; border: 1px solid #ff9800; border-radius: 4px;
+            padding: 10px 14px 14px; font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 12px;
+            pointer-events: auto;`;
+      const close = el("div", "\u2715", "float:right;cursor:pointer;color:#999;font-size:14px;line-height:1;padding:2px 0 4px 8px;");
+      close.title = t("close");
+      close.addEventListener("click", () => this.hide());
+      const title = el("div", t("updatePanelTitle", { version }), "color:#ffb74d;font-size:13px;font-weight:bold;margin-bottom:8px;");
+      panel.append(close, title);
+      if (changes.length) {
+        const list = el("ul", "", "margin:0 0 10px;padding-left:18px;line-height:1.5;");
+        for (const c of changes) list.append(el("li", c, ""));
+        panel.append(list);
+      }
+      panel.append(el("div", t("updatePanelReload"), "color:#aaa;line-height:1.4;"));
+      const now = el("a", t("updatePanelNow"), `${BTN}background:#2a5a8a;border:1px solid #3a7ab8;`);
+      now.href = url;
+      now.target = "_blank";
+      now.rel = "noopener";
+      const later = el("button", t("updatePanelLater"), `${BTN}background:#444;border:1px solid #666;`);
+      later.type = "button";
+      later.addEventListener("click", () => this.hide());
+      const row = el("div", "", "display:flex;gap:6px;margin-top:10px;");
+      row.append(now, later);
+      panel.append(row);
+      document.body.appendChild(panel);
+      document.addEventListener("keydown", this._onKeyDown);
+      this._panel = panel;
+    }
+  };
+  function el(tag, text, css) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    node.style.cssText = css;
+    return node;
   }
 
   // lib/drag.js
@@ -4383,12 +4528,12 @@ var ShockrTools = (() => {
       y: Math.round(Math.min(Math.max(0, pos.y), maxY))
     };
   }
-  function makeDraggable(el, handle, { config, prefix, onClick, onMove }) {
+  function makeDraggable(el2, handle, { config, prefix, onClick, onMove }) {
     handle.addEventListener("mousedown", (e) => {
       if (e.button !== 0) return;
       const startX = e.clientX;
       const startY = e.clientY;
-      const rect = el.getBoundingClientRect();
+      const rect = el2.getBoundingClientRect();
       let dragging = false;
       const move = (ev) => {
         const dx = ev.clientX - startX;
@@ -4400,16 +4545,16 @@ var ShockrTools = (() => {
           { w: rect.width, h: rect.height },
           { w: window.innerWidth, h: window.innerHeight }
         );
-        el.style.left = `${pos.x}px`;
-        el.style.top = `${pos.y}px`;
+        el2.style.left = `${pos.x}px`;
+        el2.style.top = `${pos.y}px`;
         if (onMove) onMove();
       };
       const up = () => {
         document.removeEventListener("mousemove", move);
         document.removeEventListener("mouseup", up);
         if (dragging) {
-          config.set(`${prefix}.x`, parseInt(el.style.left, 10));
-          config.set(`${prefix}.y`, parseInt(el.style.top, 10));
+          config.set(`${prefix}.x`, parseInt(el2.style.left, 10));
+          config.set(`${prefix}.y`, parseInt(el2.style.top, 10));
         } else if (onClick) {
           onClick();
         }
@@ -4471,6 +4616,8 @@ var ShockrTools = (() => {
       this._items = [];
       this._button = null;
       this._grid = null;
+      this._dot = null;
+      this._notice = null;
       this._onDocDown = (e) => {
         if (this._grid && this._grid.contains(e.target)) return;
         if (this._button && this._button.contains(e.target)) return;
@@ -4519,6 +4666,7 @@ var ShockrTools = (() => {
       hover(btn);
       document.body.appendChild(btn);
       this._button = btn;
+      this._renderNotice();
       makeDraggable(btn, btn, {
         config: this.config,
         prefix: "toolbar",
@@ -4527,6 +4675,24 @@ var ShockrTools = (() => {
           if (this.isOpen()) this._placeGrid();
         }
       });
+    }
+    /** 5.56.0: orange dot on the main button with `text` as its tooltip; null removes it. */
+    setNotice(text) {
+      this._notice = text || null;
+      this._renderNotice();
+    }
+    _renderNotice() {
+      if (!this._button) return;
+      if (this._dot) this._dot.remove();
+      this._dot = null;
+      this._button.title = this._notice ? `Shockr TA Tools \u2014 ${this._notice}` : "Shockr TA Tools";
+      if (!this._notice) return;
+      const dot = document.createElement("div");
+      dot.style.cssText = `
+            position: absolute; right: -4px; top: -4px; width: 11px; height: 11px; box-sizing: border-box;
+            background: #ff9800; border: 1px solid #1a1a1a; border-radius: 50%; pointer-events: none;`;
+      this._button.appendChild(dot);
+      this._dot = dot;
     }
     isOpen() {
       return !!this._grid && this._grid.style.display !== "none";
@@ -4611,14 +4777,14 @@ var ShockrTools = (() => {
       }
     }
   };
-  function hover(el) {
-    el.addEventListener("mouseenter", () => {
-      el.style.borderColor = "#9fd4f5";
-      el.style.color = "#b3e5fc";
+  function hover(el2) {
+    el2.addEventListener("mouseenter", () => {
+      el2.style.borderColor = "#9fd4f5";
+      el2.style.color = "#b3e5fc";
     });
-    el.addEventListener("mouseleave", () => {
-      el.style.borderColor = "#5f8fb4";
-      el.style.color = ICON_COLOR;
+    el2.addEventListener("mouseleave", () => {
+      el2.style.borderColor = "#5f8fb4";
+      el2.style.color = ICON_COLOR;
     });
   }
 
@@ -4737,7 +4903,7 @@ var ShockrTools = (() => {
 
   // lib/plugin-panel.js
   var SHORT = typeof define_ST_PLUGIN_SHORT_default === "object" && define_ST_PLUGIN_SHORT_default ? define_ST_PLUGIN_SHORT_default : {};
-  var PANEL_ID4 = "st-plugin-panel";
+  var PANEL_ID5 = "st-plugin-panel";
   var PANEL_WIDTH = 320;
   var MAX_LIST_HEIGHT = 480;
   var MARGIN = 8;
@@ -4819,7 +4985,7 @@ var ShockrTools = (() => {
     }
     _build() {
       const panel = document.createElement("div");
-      panel.id = PANEL_ID4;
+      panel.id = PANEL_ID5;
       panel.style.cssText = `
             display: none;
             position: fixed;
@@ -5167,17 +5333,17 @@ var ShockrTools = (() => {
     }
     /** Create a marker DOM element and track it. */
     _addMarker(cityId, x, y, index) {
-      const el = document.createElement("div");
-      el.title = t("markerTitle", { id: cityId });
-      this._applyStyle(el);
-      this.markers.set(cityId, { el, x, y, index });
-      this._updateElement(el, x, y, index);
-      this._addToDom(el);
+      const el2 = document.createElement("div");
+      el2.title = t("markerTitle", { id: cityId });
+      this._applyStyle(el2);
+      this.markers.set(cityId, { el: el2, x, y, index });
+      this._updateElement(el2, x, y, index);
+      this._addToDom(el2);
     }
     /** Apply CSS styling to a marker element. */
-    _applyStyle(el) {
+    _applyStyle(el2) {
       const size = this._cfg("size");
-      Object.assign(el.style, {
+      Object.assign(el2.style, {
         position: "absolute",
         pointerEvents: "none",
         fontFamily: this._cfg("font"),
@@ -5195,7 +5361,7 @@ var ShockrTools = (() => {
       });
     }
     /** Update a single marker element's position and label. */
-    _updateElement(el, x, y, index) {
+    _updateElement(el2, x, y, index) {
       const visMain = ClientLib.Vis.VisMain.GetInstance();
       const region = visMain.get_Region();
       const gw = region.get_GridWidth();
@@ -5205,30 +5371,30 @@ var ShockrTools = (() => {
       const viewH = region.get_ViewHeight();
       const viewW = region.get_ViewWidth();
       if (screenTop < 0 || screenLeft < 0 || screenTop > viewH || screenLeft > viewW) {
-        if (el.parentElement) el.remove();
+        if (el2.parentElement) el2.remove();
         return;
       }
-      el.style.top = screenTop + "px";
-      el.style.left = screenLeft + "px";
-      if (el.getAttribute("st-idx") !== String(index)) {
-        el.innerHTML = "#" + (index + 1);
-        el.style.backgroundColor = index < 3 ? "rgba(0,240,0,0.9)" : "rgba(200,240,0,0.9)";
-        el.setAttribute("st-idx", String(index));
+      el2.style.top = screenTop + "px";
+      el2.style.left = screenLeft + "px";
+      if (el2.getAttribute("st-idx") !== String(index)) {
+        el2.innerHTML = "#" + (index + 1);
+        el2.style.backgroundColor = index < 3 ? "rgba(0,240,0,0.9)" : "rgba(200,240,0,0.9)";
+        el2.setAttribute("st-idx", String(index));
       }
-      if (!el.parentElement) this._addToDom(el);
+      if (!el2.parentElement) this._addToDom(el2);
     }
     /** Update positions of all markers (called on scroll/zoom). */
     _updatePositions() {
-      for (const [, { el, x, y, index }] of this.markers) {
-        this._updateElement(el, x, y, index);
+      for (const [, { el: el2, x, y, index }] of this.markers) {
+        this._updateElement(el2, x, y, index);
       }
     }
     /** Append a marker to the game's canvas parent. */
-    _addToDom(el) {
+    _addToDom(el2) {
       try {
         const canvas = document.querySelector("canvas");
         if (canvas && canvas.parentElement) {
-          canvas.parentElement.appendChild(el);
+          canvas.parentElement.appendChild(el2);
         }
       } catch {
       }
@@ -5242,7 +5408,7 @@ var ShockrTools = (() => {
   }
 
   // plugins/kill-info.js
-  var PANEL_ID5 = "mehrstrom-killinfo-panel";
+  var PANEL_ID6 = "mehrstrom-killinfo-panel";
   var RES_TIB = 2;
   var RES_CRY = 6;
   var PLAYER_FACTIONS = [1, 2];
@@ -5300,7 +5466,7 @@ var ShockrTools = (() => {
     _ensurePanel() {
       if (this._panel && document.body.contains(this._panel)) return this._panel;
       const panel = document.createElement("div");
-      panel.id = PANEL_ID5;
+      panel.id = PANEL_ID6;
       panel.style.cssText = `
             display: none;
             position: fixed;
@@ -5750,11 +5916,11 @@ var ShockrTools = (() => {
       maxY: Math.ceil(y0 + h) + margin
     };
   }
-  function addToMap(el) {
+  function addToMap(el2) {
     try {
       const canvas = document.querySelector("canvas");
-      if (canvas && canvas.parentElement && el.parentElement !== canvas.parentElement) {
-        canvas.parentElement.appendChild(el);
+      if (canvas && canvas.parentElement && el2.parentElement !== canvas.parentElement) {
+        canvas.parentElement.appendChild(el2);
       }
     } catch {
     }
@@ -6843,7 +7009,7 @@ var ShockrTools = (() => {
   };
 
   // plugins/upgrade-calc.js
-  var PANEL_ID6 = "st-upgradecalc-panel";
+  var PANEL_ID7 = "st-upgradecalc-panel";
   var TOOLBAR_ID = "upgradecalc";
   var RES_TIB2 = 1;
   var RES_POWER = 5;
@@ -6944,7 +7110,7 @@ var ShockrTools = (() => {
     _ensurePanel() {
       if (this._panel && document.body.contains(this._panel)) return this._panel;
       const panel = document.createElement("div");
-      panel.id = PANEL_ID6;
+      panel.id = PANEL_ID7;
       panel.style.cssText = `
             display: none;
             position: fixed;
@@ -8412,7 +8578,7 @@ var ShockrTools = (() => {
       });
     }
     _clear() {
-      for (const { el } of this.labels.values()) el.remove();
+      for (const { el: el2 } of this.labels.values()) el2.remove();
       this.labels.clear();
     }
     /**
@@ -8493,10 +8659,10 @@ var ShockrTools = (() => {
           }
           label.x = base.x;
           label.y = base.y;
-          const el = label.el;
-          el.textContent = labelText(base.number, base.levels);
-          el.style.color = base.own ? OWN_COLOR2 : OTHER_COLOR;
-          el.title = base.levels ? t("baseInfoTitle", { off: base.levels.off.toFixed(2), def: base.levels.def.toFixed(2) }) : t("baseInfoUnknown");
+          const el2 = label.el;
+          el2.textContent = labelText(base.number, base.levels);
+          el2.style.color = base.own ? OWN_COLOR2 : OTHER_COLOR;
+          el2.title = base.levels ? t("baseInfoTitle", { off: base.levels.off.toFixed(2), def: base.levels.def.toFixed(2) }) : t("baseInfoUnknown");
           this._place(label);
         }
         for (const [id, label] of this.labels) {
@@ -8531,8 +8697,8 @@ var ShockrTools = (() => {
       addToMap(label.el);
     }
     _createElement() {
-      const el = document.createElement("div");
-      Object.assign(el.style, {
+      const el2 = document.createElement("div");
+      Object.assign(el2.style, {
         position: "absolute",
         pointerEvents: "none",
         zIndex: "10",
@@ -8544,8 +8710,8 @@ var ShockrTools = (() => {
         background: "rgba(0,0,0,0.75)",
         whiteSpace: "nowrap"
       });
-      el.setAttribute("data-st-baseinfo", "1");
-      return el;
+      el2.setAttribute("data-st-baseinfo", "1");
+      return el2;
     }
   };
 
@@ -8649,8 +8815,8 @@ var ShockrTools = (() => {
       }
     }
     _createEl() {
-      const el = document.createElement("div");
-      Object.assign(el.style, {
+      const el2 = document.createElement("div");
+      Object.assign(el2.style, {
         position: "absolute",
         pointerEvents: "none",
         zIndex: "9",
@@ -8659,8 +8825,8 @@ var ShockrTools = (() => {
         background: "rgba(255,152,0,0.06)",
         boxSizing: "border-box"
       });
-      el.className = "st-attack-range";
-      return el;
+      el2.className = "st-attack-range";
+      return el2;
     }
     /** Position every circle; hide all off the world map or off-screen. */
     _reposition() {
@@ -8968,7 +9134,7 @@ var ShockrTools = (() => {
       this.render();
     }
     _clear() {
-      for (const { el } of this.labels.values()) el.remove();
+      for (const { el: el2 } of this.labels.values()) el2.remove();
       this.labels.clear();
     }
     /** Rebuild the labels from the current data; never throws. */
@@ -9009,16 +9175,16 @@ var ShockrTools = (() => {
         console.warn("[ST] MapLabels: render failed", e && e.message);
       }
     }
-    _fill(el, lines) {
-      el.textContent = "";
+    _fill(el2, lines) {
+      el2.textContent = "";
       for (const line of lines) {
         const st = STATUS[line.status];
         const row = document.createElement("div");
         row.textContent = `${st.icon} ${truncateName(line.playerName)}`;
         row.style.color = st.color;
-        el.appendChild(row);
+        el2.appendChild(row);
       }
-      el.title = lines.map((l) => `${STATUS[l.status].icon} ${l.playerName}`).join("\n");
+      el2.title = lines.map((l) => `${STATUS[l.status].icon} ${l.playerName}`).join("\n");
     }
     _reposition() {
       try {
@@ -9044,8 +9210,8 @@ var ShockrTools = (() => {
     }
     _createElement() {
       const size = Math.max(11, Math.round(Number(this.config ? this.config.get("camptracker.fontsize", 20) : 20) * 0.6));
-      const el = document.createElement("div");
-      Object.assign(el.style, {
+      const el2 = document.createElement("div");
+      Object.assign(el2.style, {
         position: "absolute",
         transform: "translateX(-50%)",
         pointerEvents: "none",
@@ -9059,8 +9225,8 @@ var ShockrTools = (() => {
         background: "rgba(0,0,0,0.7)",
         whiteSpace: "nowrap"
       });
-      el.setAttribute("data-st-maplabel", "1");
-      return el;
+      el2.setAttribute("data-st-maplabel", "1");
+      return el2;
     }
   };
 
@@ -9299,8 +9465,8 @@ var ShockrTools = (() => {
       addToMap(tn.circle);
     }
     _createLabel() {
-      const el = document.createElement("div");
-      Object.assign(el.style, {
+      const el2 = document.createElement("div");
+      Object.assign(el2.style, {
         position: "absolute",
         pointerEvents: "none",
         zIndex: "10",
@@ -9312,12 +9478,12 @@ var ShockrTools = (() => {
         background: "rgba(0,0,0,0.75)",
         whiteSpace: "nowrap"
       });
-      el.className = "st-tunnel-info";
-      return el;
+      el2.className = "st-tunnel-info";
+      return el2;
     }
     _createCircle() {
-      const el = document.createElement("div");
-      Object.assign(el.style, {
+      const el2 = document.createElement("div");
+      Object.assign(el2.style, {
         position: "absolute",
         pointerEvents: "none",
         zIndex: "8",
@@ -9326,8 +9492,8 @@ var ShockrTools = (() => {
         borderStyle: "dashed",
         boxSizing: "border-box"
       });
-      el.className = "st-tunnel-range";
-      return el;
+      el2.className = "st-tunnel-range";
+      return el2;
     }
   };
 
@@ -10030,7 +10196,7 @@ var ShockrTools = (() => {
       });
     }
     _clear() {
-      for (const { el } of this.labels.values()) el.remove();
+      for (const { el: el2 } of this.labels.values()) el2.remove();
       this.labels.clear();
     }
     /** Rescan the visible POIs and render their labels; never throws. */
@@ -10094,8 +10260,8 @@ var ShockrTools = (() => {
       addToMap(label.el);
     }
     _createElement() {
-      const el = document.createElement("div");
-      Object.assign(el.style, {
+      const el2 = document.createElement("div");
+      Object.assign(el2.style, {
         // Base Info's label style
         position: "absolute",
         pointerEvents: "none",
@@ -10108,8 +10274,8 @@ var ShockrTools = (() => {
         background: "rgba(0,0,0,0.75)",
         whiteSpace: "nowrap"
       });
-      el.setAttribute("data-st-poi", "1");
-      return el;
+      el2.setAttribute("data-st-poi", "1");
+      return el2;
     }
     // ─── Info panel ──────────────────────────────────────────────────
     _hookPanels() {
@@ -10335,9 +10501,9 @@ var ShockrTools = (() => {
       const own = ownAlliance();
       const summary = sectorSummary(this.knownPois(own && own.id), own && own.id, geo);
       const cur = summary[here];
-      const el = this._ensureElement();
-      el.style.display = "";
-      el.textContent = "";
+      const el2 = this._ensureElement();
+      el2.style.display = "";
+      el2.textContent = "";
       const line1 = document.createElement("div");
       const coords = document.createElement("span");
       coords.textContent = `${c.x}:${c.y} `;
@@ -10358,8 +10524,8 @@ var ShockrTools = (() => {
         if (s.sector === here) chip.style.textDecoration = "underline";
         line2.appendChild(chip);
       }
-      el.append(line1, line2);
-      el.title = [
+      el2.append(line1, line2);
+      el2.title = [
         ...summary.map((s) => `${sectorAbbr(s.sector)}: ${t("sectorHudPoi", { own: s.own, enemy: s.enemy, free: s.free })}`),
         t("sectorHudSeenNote"),
         t("sectorHudClickNote")
@@ -10367,8 +10533,8 @@ var ShockrTools = (() => {
     }
     _ensureElement() {
       if (this.el) return this.el;
-      const el = document.createElement("div");
-      Object.assign(el.style, {
+      const el2 = document.createElement("div");
+      Object.assign(el2.style, {
         // top-left, right of the game's own corner menu
         position: "fixed",
         left: "128px",
@@ -10385,15 +10551,15 @@ var ShockrTools = (() => {
         userSelect: "none",
         whiteSpace: "nowrap"
       });
-      el.setAttribute("data-st-sectorhud", "1");
-      el.addEventListener("mousedown", (e) => {
+      el2.setAttribute("data-st-sectorhud", "1");
+      el2.addEventListener("mousedown", (e) => {
         if (e.button === 0) this._pasteCoords();
         if (e.button === 2) this._jumpCoords();
       });
-      el.addEventListener("contextmenu", (e) => e.preventDefault());
-      document.body.appendChild(el);
-      this.el = el;
-      return el;
+      el2.addEventListener("contextmenu", (e) => e.preventDefault());
+      document.body.appendChild(el2);
+      this.el = el2;
+      return el2;
     }
     /** Left click: "[coords]x:y[/coords]" into the chat input at the cursor. */
     _pasteCoords() {
@@ -10445,8 +10611,8 @@ var ShockrTools = (() => {
   }
   function domOf(widget) {
     try {
-      const el = typeof widget.getContainerElement === "function" ? widget.getContainerElement() : widget.getContentElement();
-      return el && el.getDomElement() || null;
+      const el2 = typeof widget.getContainerElement === "function" ? widget.getContainerElement() : widget.getContentElement();
+      return el2 && el2.getDomElement() || null;
     } catch {
       return null;
     }
@@ -10499,14 +10665,14 @@ var ShockrTools = (() => {
         } catch {
         }
       }
-      for (const { el, type, fn, capture } of this._domListeners) el.removeEventListener(type, fn, capture);
+      for (const { el: el2, type, fn, capture } of this._domListeners) el2.removeEventListener(type, fn, capture);
       for (const win of this._madeMovable) {
         try {
           win.setMovable(false);
         } catch {
         }
       }
-      for (const el of this._shifted) el.style.transform = "";
+      for (const el2 of this._shifted) el2.style.transform = "";
       this._qxListeners = [];
       this._domListeners = [];
       this._madeMovable = [];
@@ -10573,9 +10739,9 @@ var ShockrTools = (() => {
       const id = widget.addListener(type, fn, this);
       this._qxListeners.push({ widget, id });
     }
-    _domListen(el, type, fn, capture = false) {
-      el.addEventListener(type, fn, capture);
-      this._domListeners.push({ el, type, fn, capture });
+    _domListen(el2, type, fn, capture = false) {
+      el2.addEventListener(type, fn, capture);
+      this._domListeners.push({ el: el2, type, fn, capture });
     }
     _viewport() {
       return { vw: window.innerWidth || 1024, vh: window.innerHeight || 768 };
@@ -10601,10 +10767,10 @@ var ShockrTools = (() => {
       }
     }
     _attachWindowDom(win) {
-      const el = domOf(win);
-      if (!el || this._attached.has(el)) return;
-      this._attached.add(el);
-      this._domListen(el, "mousedown", () => {
+      const el2 = domOf(win);
+      if (!el2 || this._attached.has(el2)) return;
+      this._attached.add(el2);
+      this._domListen(el2, "mousedown", () => {
         const start = { ...win.getLayoutProperties() || {} };
         const up = () => {
           document.removeEventListener("mouseup", up, true);
@@ -10642,38 +10808,38 @@ var ShockrTools = (() => {
         this._restoreOverlay(ov);
       }
     }
-    _offset(el) {
-      const m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(el.style.transform || "");
+    _offset(el2) {
+      const m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(el2.style.transform || "");
       return m ? { dx: Number(m[1]), dy: Number(m[2]) } : { dx: 0, dy: 0 };
     }
     /** Clamp a translate offset so the overlay stays reachable, then apply it. */
-    _shift(el, dx, dy) {
-      const cur = this._offset(el);
-      const r = el.getBoundingClientRect();
+    _shift(el2, dx, dy) {
+      const cur = this._offset(el2);
+      const r = el2.getBoundingClientRect();
       const baseLeft = r.left - cur.dx;
       const baseTop = r.top - cur.dy;
       const { vw, vh } = this._viewport();
       const c = clampPosition2(baseLeft + dx, baseTop + dy, r.width, vw, vh);
       const off = { dx: c.left - Math.round(baseLeft), dy: c.top - Math.round(baseTop) };
-      el.style.transform = off.dx || off.dy ? `translate(${off.dx}px, ${off.dy}px)` : "";
-      this._shifted.add(el);
+      el2.style.transform = off.dx || off.dy ? `translate(${off.dx}px, ${off.dy}px)` : "";
+      this._shifted.add(el2);
       return off;
     }
     _restoreOverlay(ov) {
       if (!this.running) return;
-      const el = domOf(ov);
+      const el2 = domOf(ov);
       const pos = this._positions()[widgetId(ov)];
-      if (el && pos && typeof pos.dx === "number") this._shift(el, pos.dx, pos.dy);
+      if (el2 && pos && typeof pos.dx === "number") this._shift(el2, pos.dx, pos.dy);
     }
     _attachOverlayDom(ov) {
-      const el = domOf(ov);
-      if (!el || this._attached.has(el)) return;
-      this._attached.add(el);
-      this._domListen(el, "mousedown", (e) => {
+      const el2 = domOf(ov);
+      if (!el2 || this._attached.has(el2)) return;
+      this._attached.add(el2);
+      this._domListen(el2, "mousedown", (e) => {
         if (!this.running || e.button !== 0) return;
-        const r = el.getBoundingClientRect();
+        const r = el2.getBoundingClientRect();
         if (e.clientY - r.top > HEADER_PX) return;
-        const start = { x: e.clientX, y: e.clientY, ...this._offset(el) };
+        const start = { x: e.clientX, y: e.clientY, ...this._offset(el2) };
         let dragging = false;
         let off = null;
         const move = (ev) => {
@@ -10684,7 +10850,7 @@ var ShockrTools = (() => {
             dragging = true;
             document.body.style.userSelect = "none";
           }
-          off = this._shift(el, start.dx + dx, start.dy + dy);
+          off = this._shift(el2, start.dx + dx, start.dy + dy);
         };
         const up = () => {
           document.removeEventListener("mousemove", move, true);
@@ -11357,9 +11523,9 @@ var ShockrTools = (() => {
         const cryPct = 100 - tibPct;
         const barWidget = new qx.ui.core.Widget().set({ height: 8, marginTop: 2, marginBottom: 2 });
         barWidget.addListenerOnce("appear", () => {
-          const el = barWidget.getContentElement().getDomElement();
-          if (!el) return;
-          Object.assign(el.style, {
+          const el2 = barWidget.getContentElement().getDomElement();
+          if (!el2) return;
+          Object.assign(el2.style, {
             background: `linear-gradient(to right, ${COLORS2.tib} 0%, ${COLORS2.tib} ${tibPct}%, ${COLORS2.cry} ${tibPct}%, ${COLORS2.cry} 100%)`,
             borderRadius: "3px",
             opacity: "0.85"
@@ -11494,11 +11660,11 @@ var ShockrTools = (() => {
       return a > b ? 1 : a < b ? -1 : 0;
     });
   }
-  function isLineInput(el) {
-    return !!el && String(el.tagName).toUpperCase() === "INPUT" && LINE_TYPES.has(String(el.type || "text").toLowerCase());
+  function isLineInput(el2) {
+    return !!el2 && String(el2.tagName).toUpperCase() === "INPUT" && LINE_TYPES.has(String(el2.type || "text").toLowerCase());
   }
-  function isTextInput(el) {
-    return isLineInput(el) || !!el && (el.type === "textarea" || String(el.tagName).toUpperCase() === "TEXTAREA");
+  function isTextInput(el2) {
+    return isLineInput(el2) || !!el2 && (el2.type === "textarea" || String(el2.tagName).toUpperCase() === "TEXTAREA");
   }
   function eventTarget(e) {
     try {
@@ -11522,11 +11688,11 @@ var ShockrTools = (() => {
       return null;
     }
   }
-  function textBoxIn(el) {
-    if (!el) return null;
-    if (isTextInput(el)) return el;
+  function textBoxIn(el2) {
+    if (!el2) return null;
+    if (isTextInput(el2)) return el2;
     try {
-      const all = el.querySelectorAll ? el.querySelectorAll("input, textarea") : [];
+      const all = el2.querySelectorAll ? el2.querySelectorAll("input, textarea") : [];
       for (const c of all) if (isLineInput(c)) return c;
       for (const c of all) if (isTextInput(c)) return c;
     } catch {
@@ -11550,25 +11716,25 @@ var ShockrTools = (() => {
       widget = null;
     }
     if (widget) {
-      const el2 = textBoxIn(widgetDom(widget, "getContentElement")) || textBoxIn(widgetDom(widget, "getContainerElement"));
-      if (el2) return { widget, el: el2 };
+      const el3 = textBoxIn(widgetDom(widget, "getContentElement")) || textBoxIn(widgetDom(widget, "getContainerElement"));
+      if (el3) return { widget, el: el3 };
     }
-    const el = textBoxIn(widgetDom(chat, "getContentElement")) || textBoxIn(widgetDom(chat, "getContainerElement"));
-    return el ? { widget: null, el } : null;
+    const el2 = textBoxIn(widgetDom(chat, "getContentElement")) || textBoxIn(widgetDom(chat, "getContainerElement"));
+    return el2 ? { widget: null, el: el2 } : null;
   }
-  function inChatWidget(el) {
+  function inChatWidget(el2) {
     const chat = chatWidget();
-    if (!chat || !el) return false;
+    if (!chat || !el2) return false;
     for (const root of [widgetDom(chat, "getContainerElement"), widgetDom(chat, "getContentElement")]) {
       try {
-        if (root && root !== el && root.contains(el)) return true;
+        if (root && root !== el2 && root.contains(el2)) return true;
       } catch {
       }
     }
     return false;
   }
   function describeChatRoute() {
-    const tag = (el) => el ? `<${String(el.tagName).toLowerCase()}${el.type ? " type=" + el.type : ""}>` : "null";
+    const tag = (el2) => el2 ? `<${String(el2.tagName).toLowerCase()}${el2.type ? " type=" + el2.type : ""}>` : "null";
     const out = [];
     let app = null;
     try {
@@ -11602,11 +11768,11 @@ var ShockrTools = (() => {
     out.push(`chat widget content ${tag(widgetDom(chat, "getContentElement"))}, container ${tag(widgetDom(chat, "getContainerElement"))}`);
     return out.join(" \xB7 ");
   }
-  function setFieldValue(el, value, widget) {
+  function setFieldValue(el2, value, widget) {
     let w = widget || null;
     if (!w) {
       try {
-        w = qx.ui.core.Widget.getWidgetByElement(el);
+        w = qx.ui.core.Widget.getWidgetByElement(el2);
       } catch {
         w = null;
       }
@@ -11614,17 +11780,17 @@ var ShockrTools = (() => {
     if (w && typeof w.setValue === "function") {
       try {
         const own = w.getContentElement && w.getContentElement().getDomElement();
-        if (own === el) {
+        if (own === el2) {
           w.setValue(value);
-          if (el.value !== value) el.value = value;
+          if (el2.value !== value) el2.value = value;
           return;
         }
       } catch {
       }
     }
-    el.value = value;
+    el2.value = value;
     try {
-      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el2.dispatchEvent(new Event("input", { bubbles: true }));
     } catch {
     }
   }
@@ -11649,9 +11815,9 @@ var ShockrTools = (() => {
       this._onKeyDown = this._onKeyDown.bind(this);
       this._onEnterCapture = this._onEnterCapture.bind(this);
       this._onWinKeyUp = (e) => {
-        const el = eventTarget(e);
-        if (this._isChat(el)) return;
-        this._logUnhookedTarget(el);
+        const el2 = eventTarget(e);
+        if (this._isChat(el2)) return;
+        this._logUnhookedTarget(el2);
         this._onKeyUp(e);
       };
       this._onWinKeyDown = (e) => {
@@ -11660,15 +11826,15 @@ var ShockrTools = (() => {
         this._onKeyDown(e);
       };
       this._onFocusIn = (e) => {
-        const el = eventTarget(e);
-        if (this._isChat(el) || !isLineInput(el) || !inChatWidget(el)) return;
+        const el2 = eventTarget(e);
+        if (this._isChat(el2) || !isLineInput(el2) || !inChatWidget(el2)) return;
         let widget = null;
         try {
-          widget = qx.ui.core.Widget.getWidgetByElement(el);
+          widget = qx.ui.core.Widget.getWidgetByElement(el2);
         } catch {
           widget = null;
         }
-        this._attach({ widget, el }, "focus");
+        this._attach({ widget, el: el2 }, "focus");
       };
     }
     async start() {
@@ -11695,8 +11861,8 @@ var ShockrTools = (() => {
       const hook = t(this._chat ? "chatHelperHooked" : "chatHelperNotHooked");
       return `${t("chatHelperStatus", { n: this.contacts.length })} \xB7 ${hook}`;
     }
-    _isChat(el) {
-      return !!this._chat && el === this._chat.el;
+    _isChat(el2) {
+      return !!this._chat && el2 === this._chat.el;
     }
     _hookChat() {
       if (!this.running) return;
@@ -11717,93 +11883,93 @@ var ShockrTools = (() => {
     }
     _attach(found, how) {
       this._unhookChat();
-      const { el } = found;
-      el.addEventListener("keyup", this._onKeyUp);
-      el.addEventListener("keydown", this._onEnterCapture);
-      el.addEventListener("keydown", this._onKeyDown);
+      const { el: el2 } = found;
+      el2.addEventListener("keyup", this._onKeyUp);
+      el2.addEventListener("keydown", this._onEnterCapture);
+      el2.addEventListener("keydown", this._onKeyDown);
       try {
-        el.setAttribute("data-st-chathelper", "chat");
+        el2.setAttribute("data-st-chathelper", "chat");
       } catch {
       }
       this._chat = found;
       this._misses = 0;
-      console.log(`[ST] ChatHelper: chat input hooked via ${how} (<${String(el.tagName).toLowerCase()} type=${el.type}>)`);
+      console.log(`[ST] ChatHelper: chat input hooked via ${how} (<${String(el2.tagName).toLowerCase()} type=${el2.type}>)`);
     }
     /** Once, while the chat is not hooked: what the first key was typed in (diagnostics). */
-    _logUnhookedTarget(el) {
-      if (this._chat || this._loggedTarget || !el) return;
+    _logUnhookedTarget(el2) {
+      if (this._chat || this._loggedTarget || !el2) return;
       this._loggedTarget = true;
-      const cls = el.className ? ` class="${String(el.className).slice(0, 60)}"` : "";
-      console.warn(`[ST] ChatHelper: key in <${String(el.tagName).toLowerCase()}${el.type ? " type=" + el.type : ""}${cls}> while the chat is not hooked (in chat widget: ${inChatWidget(el)}) - ${describeChatRoute()}`);
+      const cls = el2.className ? ` class="${String(el2.className).slice(0, 60)}"` : "";
+      console.warn(`[ST] ChatHelper: key in <${String(el2.tagName).toLowerCase()}${el2.type ? " type=" + el2.type : ""}${cls}> while the chat is not hooked (in chat widget: ${inChatWidget(el2)}) - ${describeChatRoute()}`);
     }
     _unhookChat() {
       if (!this._chat) return;
-      const { el } = this._chat;
-      el.removeEventListener("keyup", this._onKeyUp);
-      el.removeEventListener("keydown", this._onEnterCapture);
-      el.removeEventListener("keydown", this._onKeyDown);
+      const { el: el2 } = this._chat;
+      el2.removeEventListener("keyup", this._onKeyUp);
+      el2.removeEventListener("keydown", this._onEnterCapture);
+      el2.removeEventListener("keydown", this._onKeyDown);
       try {
-        el.removeAttribute("data-st-chathelper");
+        el2.removeAttribute("data-st-chathelper");
       } catch {
       }
       this._chat = null;
     }
-    _set(el, value) {
-      setFieldValue(el, value, this._isChat(el) ? this._chat.widget : null);
+    _set(el2, value) {
+      setFieldValue(el2, value, this._isChat(el2) ? this._chat.widget : null);
     }
     // ── keyboard ──
     _onKeyUp(e) {
-      const el = eventTarget(e);
-      if (!isTextInput(el) || el.value === "" || isStCommand(el.value)) return;
+      const el2 = eventTarget(e);
+      if (!isTextInput(el2) || el2.value === "" || isStCommand(el2.value)) return;
       if (isSpace(e)) {
-        if (this._runCommand(el, el.value)) return;
-        this._applyAutoTag(el);
+        if (this._runCommand(el2, el2.value)) return;
+        this._applyAutoTag(el2);
       }
       clearTimeout(this._timer);
-      this._timer = setTimeout(() => this._whisperComplete(e, el), KEYUP_DELAY_MS);
+      this._timer = setTimeout(() => this._whisperComplete(e, el2), KEYUP_DELAY_MS);
     }
     /** Enter on a chat line with a chat-helper command: handle it, never send it. */
     _onEnterCapture(e) {
       if (!isEnter(e)) return;
-      const el = eventTarget(e);
-      if (!isLineInput(el) || !el.value || isStCommand(el.value)) return;
-      const c = parseCommand(el.value);
+      const el2 = eventTarget(e);
+      if (!isLineInput(el2) || !el2.value || isStCommand(el2.value)) return;
+      const c = parseCommand(el2.value);
       if (!c || c.cmd === "whisper") return;
-      if (this._runCommand(el, el.value)) {
+      if (this._runCommand(el2, el2.value)) {
         e.preventDefault();
         e.stopPropagation();
       }
     }
     _onKeyDown(e) {
-      const el = eventTarget(e);
-      if (!isTextInput(el)) return;
+      const el2 = eventTarget(e);
+      if (!isTextInput(el2)) return;
       if (isEnter(e)) {
-        if (el.type === "textarea" && el.value !== "") this._applyAutoTag(el);
+        if (el2.type === "textarea" && el2.value !== "") this._applyAutoTag(el2);
         return;
       }
       if (!e.altKey || e.shiftKey || e.ctrlKey || e.altGraphKey) return;
       const kc = e.keyCode;
       const suppress = this.config.get("ChatHelper.suppressAltKeys", true);
       const wrap = (tag) => {
-        this._wrap(el, tag);
+        this._wrap(el2, tag);
         if (suppress) e.preventDefault();
       };
-      if (kc === 49 && el.type === "textarea") {
-        const st = el.scrollTop;
-        this._set(el, autoTag(el.value));
-        el.scrollTop = st;
-        this._caret(el, 0);
+      if (kc === 49 && el2.type === "textarea") {
+        const st = el2.scrollTop;
+        this._set(el2, autoTag(el2.value));
+        el2.scrollTop = st;
+        this._caret(el2, 0);
       } else if (kc === 50) {
         const url = prompt(t("chatHelperUrlPrompt"), "");
-        if (url !== null) this._set(el, el.value + "[url]" + url + "[/url]");
+        if (url !== null) this._set(el2, el2.value + "[url]" + url + "[/url]");
       } else if (kc === 80 || kc === 51) {
         wrap("[player]");
       } else if (kc === 65 || kc === 52) {
         wrap("[alliance]");
       } else if (kc === 48) {
-        const st = el.scrollTop;
-        this._set(el, clearTags(el.value));
-        el.scrollTop = st;
+        const st = el2.scrollTop;
+        this._set(el2, clearTags(el2.value));
+        el2.scrollTop = st;
       } else if (kc === 66) {
         wrap("[b]");
       } else if (kc === 73) {
@@ -11814,39 +11980,39 @@ var ShockrTools = (() => {
         wrap("[s]");
       }
     }
-    _applyAutoTag(el) {
-      const tagged = autoTag(el.value);
-      if (tagged !== el.value) this._set(el, tagged);
+    _applyAutoTag(el2) {
+      const tagged = autoTag(el2.value);
+      if (tagged !== el2.value) this._set(el2, tagged);
     }
-    _wrap(el, tag) {
-      const st = el.scrollTop;
-      const r = wrapTag(tag, el.value, el.selectionStart, el.selectionEnd);
+    _wrap(el2, tag) {
+      const st = el2.scrollTop;
+      const r = wrapTag(tag, el2.value, el2.selectionStart, el2.selectionEnd);
       if (!r) return;
-      this._set(el, r.value);
-      this._caret(el, r.caret);
-      if (el.type === "textarea") el.scrollTop = st;
+      this._set(el2, r.value);
+      this._caret(el2, r.caret);
+      if (el2.type === "textarea") el2.scrollTop = st;
     }
-    _caret(el, pos) {
+    _caret(el2, pos) {
       try {
-        el.setSelectionRange(pos, pos);
-        el.focus();
+        el2.setSelectionRange(pos, pos);
+        el2.focus();
       } catch {
       }
     }
-    _whisperComplete(e, el) {
-      if (!isLineInput(el) || !el.value) return;
+    _whisperComplete(e, el2) {
+      if (!isLineInput(el2) || !el2.value) return;
       if (e.altGraphKey || e.ctrlKey || e.altKey || !(e.keyCode > 47 && e.keyCode < 91)) return;
-      const r = completeWhisper(el.value, this.contacts);
+      const r = completeWhisper(el2.value, this.contacts);
       if (!r) return;
-      this._set(el, r.value);
+      this._set(el2, r.value);
       try {
-        el.setSelectionRange(r.selStart, r.selEnd, "forward");
+        el2.setSelectionRange(r.selStart, r.selEnd, "forward");
       } catch {
       }
     }
     // ── commands ──
     /** Runs a chat-helper command; true if the line was one (and is consumed). */
-    _runCommand(el, text) {
+    _runCommand(el2, text) {
       const c = parseCommand(text);
       if (!c) return false;
       if (c.cmd === "whisper") {
@@ -11859,7 +12025,7 @@ var ShockrTools = (() => {
         }
         return false;
       }
-      this._set(el, "");
+      this._set(el2, "");
       if (c.cmd === "help") this._showHelp();
       else if (c.cmd === "list") this._list();
       else if (c.cmd === "add") {
@@ -11876,7 +12042,7 @@ var ShockrTools = (() => {
       }
       setTimeout(() => {
         try {
-          el.focus();
+          el2.focus();
         } catch {
         }
       }, 5);
@@ -11912,7 +12078,7 @@ var ShockrTools = (() => {
   var SIREN_SOUND = "data:audio/ogg;base64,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";
 
   // plugins/pvp-alert.js
-  var CHECK_INTERVAL_MS = 5e3;
+  var CHECK_INTERVAL_MS2 = 5e3;
   var PvpAlert = class {
     /** Short description for `/st help`. */
     get description() {
@@ -11933,7 +12099,7 @@ var ShockrTools = (() => {
     }
     async start() {
       this.running = true;
-      this._timer = setInterval(() => this.check(), CHECK_INTERVAL_MS);
+      this._timer = setInterval(() => this.check(), CHECK_INTERVAL_MS2);
       console.log("[ST] PvpAlert: started");
     }
     stop() {
@@ -12006,9 +12172,9 @@ var ShockrTools = (() => {
       const head = document.getElementsByTagName("head")[0];
       if (!head) return;
       if (!this._savedIcons) {
-        this._savedIcons = [...document.querySelectorAll('link[rel~="icon"]')].filter((el) => el !== this._iconLink).map((el) => ({ el, href: el.getAttribute("href") }));
+        this._savedIcons = [...document.querySelectorAll('link[rel~="icon"]')].filter((el2) => el2 !== this._iconLink).map((el2) => ({ el: el2, href: el2.getAttribute("href") }));
       }
-      for (const { el } of this._savedIcons) el.removeAttribute("href");
+      for (const { el: el2 } of this._savedIcons) el2.removeAttribute("href");
       if (!this._iconLink) {
         this._iconLink = document.createElement("link");
         this._iconLink.rel = "shortcut icon";
@@ -12021,7 +12187,7 @@ var ShockrTools = (() => {
     _restoreFavicon() {
       const saved = (this._savedIcons || []).filter((s) => s.href);
       if (saved.length) {
-        for (const { el, href } of saved) el.setAttribute("href", href);
+        for (const { el: el2, href } of saved) el2.setAttribute("href", href);
         if (this._iconLink && this._iconLink.parentNode) this._iconLink.parentNode.removeChild(this._iconLink);
       } else if (this._iconLink) {
         this._setFavicon(NORMAL_FAVICON, null);
@@ -12048,7 +12214,7 @@ var ShockrTools = (() => {
   }
 
   // plugins/target-board.js
-  var PANEL_ID7 = "st-targetboard-panel";
+  var PANEL_ID8 = "st-targetboard-panel";
   var TOOLBAR_ID2 = "targetboard";
   var REFRESH_INTERVAL_MS2 = 2e4;
   var PANEL_WIDTH2 = 400;
@@ -12173,7 +12339,7 @@ var ShockrTools = (() => {
         { w: window.innerWidth, h: window.innerHeight }
       );
       const panel = document.createElement("div");
-      panel.id = PANEL_ID7;
+      panel.id = PANEL_ID8;
       panel.style.cssText = `
             display: none;
             position: fixed;
@@ -12283,7 +12449,7 @@ var ShockrTools = (() => {
   }
 
   // plugins/marker-nav.js
-  var PANEL_ID8 = "st-markernav-panel";
+  var PANEL_ID9 = "st-markernav-panel";
   var TOOLBAR_ID3 = "markernav";
   var REFRESH_INTERVAL_MS3 = 2e3;
   var PANEL_WIDTH3 = 340;
@@ -12439,7 +12605,7 @@ var ShockrTools = (() => {
         { w: window.innerWidth, h: window.innerHeight }
       );
       const panel = document.createElement("div");
-      panel.id = PANEL_ID8;
+      panel.id = PANEL_ID9;
       panel.style.cssText = `
             display: none;
             position: fixed;
@@ -12496,7 +12662,7 @@ var ShockrTools = (() => {
   }
 
   // plugins/tunnel-poi-analyzer.js
-  var PANEL_ID9 = "st-tpa-panel";
+  var PANEL_ID10 = "st-tpa-panel";
   var TOOLBAR_ID4 = "tunnelpoi";
   var REFRESH_INTERVAL_MS4 = 3e3;
   var PANEL_WIDTH4 = 620;
@@ -12898,7 +13064,7 @@ var ShockrTools = (() => {
         { w: window.innerWidth, h: window.innerHeight }
       );
       const panel = document.createElement("div");
-      panel.id = PANEL_ID9;
+      panel.id = PANEL_ID10;
       panel.style.cssText = `
             display: none;
             position: fixed;
@@ -12975,13 +13141,13 @@ var ShockrTools = (() => {
     "Center",
     "Gap"
   ];
-  var PANEL_ID10 = "st-spamblock-panel";
+  var PANEL_ID11 = "st-spamblock-panel";
   var TOOLBAR_ID5 = "spamblock";
   var PANEL_WIDTH5 = 300;
   var DEFAULT_POSITION5 = { x: 150, y: 110 };
-  var BTN = "padding:3px 10px;border-radius:3px;cursor:pointer;font-size:12px;color:#fff;";
-  var BTN_PRIMARY2 = BTN + "background:#2a5a8a;border:1px solid #3a7ab8;";
-  var BTN_GREY2 = BTN + "background:#444;border:1px solid #666;";
+  var BTN2 = "padding:3px 10px;border-radius:3px;cursor:pointer;font-size:12px;color:#fff;";
+  var BTN_PRIMARY2 = BTN2 + "background:#2a5a8a;border:1px solid #3a7ab8;";
+  var BTN_GREY2 = BTN2 + "background:#444;border:1px solid #666;";
   var FIELD2 = "flex:1;min-width:0;box-sizing:border-box;padding:4px 6px;background:#111;color:#eee;border:1px solid #555;border-radius:3px;font-size:12px;";
   function isHeaderList(x) {
     return Array.isArray(x) && x.length > 0 && x.every((h) => h && typeof h === "object" && "i" in h && "fi" in h);
@@ -13448,7 +13614,7 @@ var ShockrTools = (() => {
         { w: window.innerWidth, h: window.innerHeight }
       );
       const panel = document.createElement("div");
-      panel.id = PANEL_ID10;
+      panel.id = PANEL_ID11;
       panel.style.cssText = `
             display: none;
             position: fixed;
@@ -13664,8 +13830,8 @@ var ShockrTools = (() => {
       }
       this._content.innerHTML = this._opts.render(data);
       if (this._opts.onRowClick) {
-        this._content.querySelectorAll("[data-id]").forEach((el) => {
-          el.addEventListener("click", () => this._opts.onRowClick(Number(el.dataset.id), el.dataset.view || ""));
+        this._content.querySelectorAll("[data-id]").forEach((el2) => {
+          el2.addEventListener("click", () => this._opts.onRowClick(Number(el2.dataset.id), el2.dataset.view || ""));
         });
       }
     }
@@ -14230,7 +14396,7 @@ var ShockrTools = (() => {
   };
 
   // plugins/mcv-timer.js
-  var PANEL_ID11 = "st-mcv-panel";
+  var PANEL_ID12 = "st-mcv-panel";
   var REFRESH_MS6 = 10 * 1e3;
   var PANEL_WIDTH6 = 230;
   var GREEN = "#92ff7f";
@@ -14378,7 +14544,7 @@ var ShockrTools = (() => {
         { w: window.innerWidth, h: window.innerHeight }
       );
       const panel = document.createElement("div");
-      panel.id = PANEL_ID11;
+      panel.id = PANEL_ID12;
       panel.style.cssText = `
             position: fixed; left: ${pos.x}px; top: ${pos.y}px; z-index: 9998;
             min-width: 140px; max-width: ${PANEL_WIDTH6}px; box-sizing: border-box;
@@ -14898,7 +15064,7 @@ var ShockrTools = (() => {
     }
     return rows;
   }
-  var BTN2 = "cursor:pointer;padding:1px 8px;border:1px solid #5f8fb4;border-radius:3px;background:#0d2a40;color:#4fc3f7;white-space:nowrap;";
+  var BTN3 = "cursor:pointer;padding:1px 8px;border:1px solid #5f8fb4;border-radius:3px;background:#0d2a40;color:#4fc3f7;white-space:nowrap;";
   var FOCUS = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
   function renderStatus(rows) {
     if (!rows.length) return `<div style="color:#999;padding:12px 0;text-align:center;">${escapeHtml(t("baseStatusNoData"))}</div>`;
@@ -14906,7 +15072,7 @@ var ShockrTools = (() => {
     const td = "padding:3px 5px;white-space:nowrap;";
     let html = "";
     if (rows.some((r) => r.on)) {
-      html += `<div style="margin:4px 0 6px;"><span data-id="0" data-view="${VIEW_RECALL_ALL}" style="${BTN2}">${escapeHtml(t("supportRecallAll"))}</span></div>`;
+      html += `<div style="margin:4px 0 6px;"><span data-id="0" data-view="${VIEW_RECALL_ALL}" style="${BTN3}">${escapeHtml(t("supportRecallAll"))}</span></div>`;
     }
     html += `<table style="border-collapse:collapse;width:100%;"><tr style="border-bottom:1px solid #444;"><th style="${th}">${escapeHtml(t("ovColBase"))}</th><th style="${th}">${escapeHtml(t("baseStatusColCooldown"))}</th><th style="${th}">${escapeHtml(t("baseStatusColProtection"))}</th><th style="${th}">${escapeHtml(t("supportColWeapon"))}</th><th style="${th}">${escapeHtml(t("supportColOn"))}</th><th></th><th></th></tr>`;
     for (const r of rows) {
@@ -14914,7 +15080,7 @@ var ShockrTools = (() => {
       const nameTitle = r.alerted ? `${t("baseStatusAlerted")} - ${t("ovJumpHint")}` : t("ovJumpHint");
       let onCell = "";
       if (r.weapon) onCell = r.on ? escapeHtml(r.on) : `<span style="color:#777;">${escapeHtml(t("supportNotCalibrated"))}</span>`;
-      html += `<tr style="border-bottom:1px solid #2a2a2a;"><td data-id="${r.id}" title="${escapeHtml(nameTitle)}" style="${td}color:${nameColor};cursor:pointer;">${escapeHtml(r.name)}</td><td style="${td}text-align:right;">${escapeHtml(r.cooldown)}</td><td style="${td}text-align:right;">${escapeHtml(r.protection)}</td><td style="${td}${r.weapon ? "" : "color:#777;"}">${escapeHtml(r.weapon || t("baseStatusNone"))}</td><td style="${td}">${onCell}</td><td style="${td}text-align:right;">${r.on ? `<span data-id="${r.id}" data-view="${VIEW_RECALL}" style="${BTN2}">${escapeHtml(t("supportRecall"))}</span>` : ""}</td><td style="${td}"><span data-id="${r.id}" data-view="${VIEW_FOCUS}" title="${escapeHtml(t("baseStatusFocus"))}" style="cursor:pointer;color:#4fc3f7;">${FOCUS}</span></td></tr>`;
+      html += `<tr style="border-bottom:1px solid #2a2a2a;"><td data-id="${r.id}" title="${escapeHtml(nameTitle)}" style="${td}color:${nameColor};cursor:pointer;">${escapeHtml(r.name)}</td><td style="${td}text-align:right;">${escapeHtml(r.cooldown)}</td><td style="${td}text-align:right;">${escapeHtml(r.protection)}</td><td style="${td}${r.weapon ? "" : "color:#777;"}">${escapeHtml(r.weapon || t("baseStatusNone"))}</td><td style="${td}">${onCell}</td><td style="${td}text-align:right;">${r.on ? `<span data-id="${r.id}" data-view="${VIEW_RECALL}" style="${BTN3}">${escapeHtml(t("supportRecall"))}</span>` : ""}</td><td style="${td}"><span data-id="${r.id}" data-view="${VIEW_FOCUS}" title="${escapeHtml(t("baseStatusFocus"))}" style="cursor:pointer;color:#4fc3f7;">${FOCUS}</span></td></tr>`;
     }
     return html + "</table>";
   }
@@ -15184,7 +15350,7 @@ var ShockrTools = (() => {
     }
     return { tab, top, affordable, cities: cities2, rows };
   }
-  var BTN3 = "cursor:pointer;padding:1px 8px;border:1px solid #5f8fb4;border-radius:3px;background:#0d2a40;color:#4fc3f7;white-space:nowrap;";
+  var BTN4 = "cursor:pointer;padding:1px 8px;border:1px solid #5f8fb4;border-radius:3px;background:#0d2a40;color:#4fc3f7;white-space:nowrap;";
   function check(on, label, view, id = 0) {
     return `<span data-id="${id}" data-view="${view}" style="cursor:pointer;white-space:nowrap;margin-right:12px;${on ? "color:#fff;" : "color:#888;"}">${on ? "\u2611" : "\u2610"} ${escapeHtml(label)}</span>`;
   }
@@ -15198,7 +15364,7 @@ var ShockrTools = (() => {
       return `<span data-id="${i}" data-view="tab" style="cursor:pointer;padding:3px 10px;margin-right:4px;border:1px solid ${sel ? "#5f8fb4" : "#444"};border-radius:3px 3px 0 0;${sel ? "background:#0d2a40;color:#4fc3f7;" : "color:#999;"}">${escapeHtml(t(TAB_LABEL[tab]))}</span>`;
     }).join("");
     let html = `<div style="margin:2px 0 8px;">${tabs}</div>`;
-    html += '<div style="margin:0 0 6px;line-height:1.9;">' + check(d.top, t("upOnlyTop"), "top") + check(d.affordable, t("upOnlyAffordable"), "affordable") + `<span data-id="0" data-view="upgradeall" title="${escapeHtml(t("upUpgradeAllHint"))}" style="${BTN3}">${escapeHtml(t("upUpgradeAll"))}</span></div><div style="margin:0 0 8px;line-height:1.9;">` + d.cities.map((c) => check(c.on, c.name, "city", c.id)).join("") + "</div>";
+    html += '<div style="margin:0 0 6px;line-height:1.9;">' + check(d.top, t("upOnlyTop"), "top") + check(d.affordable, t("upOnlyAffordable"), "affordable") + `<span data-id="0" data-view="upgradeall" title="${escapeHtml(t("upUpgradeAllHint"))}" style="${BTN4}">${escapeHtml(t("upUpgradeAll"))}</span></div><div style="margin:0 0 8px;line-height:1.9;">` + d.cities.map((c) => check(c.on, c.name, "city", c.id)).join("") + "</div>";
     if (!d.rows.length) return html + `<div style="color:#999;padding:12px 0;text-align:center;">${escapeHtml(t("upNone"))}</div>`;
     const th = "padding:3px 5px;font-weight:normal;color:#999;white-space:nowrap;";
     const td = "padding:3px 5px;white-space:nowrap;";
@@ -15217,7 +15383,7 @@ var ShockrTools = (() => {
     html += '<table style="border-collapse:collapse;width:100%;"><tr style="border-bottom:1px solid #444;">' + head.map(([k, a]) => `<th style="${th}text-align:${a};">${escapeHtml(t(k))}</th>`).join("") + "<th></th></tr>";
     for (const r of d.rows) {
       let action = "";
-      if (r.state === STATE.AFFORDABLE) action = `<span data-id="${r.id}" data-view="upgrade" style="${BTN3}">${escapeHtml(t("upUpgrade"))}</span>`;
+      if (r.state === STATE.AFFORDABLE) action = `<span data-id="${r.id}" data-view="upgrade" style="${BTN4}">${escapeHtml(t("upUpgrade"))}</span>`;
       else if (r.state === STATE.TRANSFER) action = `<span style="color:#e0b84f;" title="${escapeHtml(t("upTransferHint"))}">${escapeHtml(t("upTransfer"))}</span>`;
       const right = `${td}text-align:right;`;
       html += `<tr style="border-bottom:1px solid #2a2a2a;${r.state === STATE.NO ? "color:#888;" : ""}"><td data-id="${r.cityId}" title="${escapeHtml(t("ovJumpHint"))}" style="${td}color:#4fc3f7;cursor:pointer;">${escapeHtml(r.city)}</td><td style="${td}">${escapeHtml(`${r.type} (${r.x}:${r.y})`)}</td><td style="${right}">${r.level}</td><td style="${right}">${fixed(r.gain, 2)}</td><td style="${right}">${fixed(r.factor, 5)}</td><td style="${right}">${compact2(r.tib)}</td><td style="${right}">${compact2(r.power)}</td><td style="${right}">${compact2(r.tibPerGain)}</td><td style="${right}">${compact2(r.powPerGain)}</td><td style="${right}">${r.eta > 0 ? escapeHtml(formatDuration(r.eta)) : ""}</td><td style="${right}">${action}</td></tr>`;
@@ -15417,8 +15583,8 @@ var ShockrTools = (() => {
     return out;
   }
   function skipped(node, root) {
-    for (let el = node.parentElement; el && el !== root; el = el.parentElement) {
-      if (el.matches && el.matches(SKIP)) return true;
+    for (let el2 = node.parentElement; el2 && el2 !== root; el2 = el2.parentElement) {
+      if (el2.matches && el2.matches(SKIP)) return true;
     }
     return false;
   }
@@ -15470,8 +15636,8 @@ var ShockrTools = (() => {
     let fixed2 = 0;
     try {
       const seen = /* @__PURE__ */ new Set();
-      for (const el of root.querySelectorAll("div[qxselectable]")) {
-        const w = qx.ui.core.Widget.getWidgetByElement(el);
+      for (const el2 of root.querySelectorAll("div[qxselectable]")) {
+        const w = qx.ui.core.Widget.getWidgetByElement(el2);
         if (!w || seen.has(w) || typeof w.getSelectable !== "function") continue;
         seen.add(w);
         if (w.classname === "qx.ui.basic.Label" && !w.getSelectable()) {
@@ -15504,11 +15670,11 @@ var ShockrTools = (() => {
   function badgeText(n) {
     return n > 99 ? "99+" : String(n);
   }
-  function setText(el, text) {
-    if (el.textContent !== text) el.textContent = text;
+  function setText(el2, text) {
+    if (el2.textContent !== text) el2.textContent = text;
   }
-  function setStyle(el, prop, value) {
-    if (el.style[prop] !== value) el.style[prop] = value;
+  function setStyle(el2, prop, value) {
+    if (el2.style[prop] !== value) el2.style[prop] = value;
   }
   var ChatActivity = class {
     constructor(config) {
@@ -15622,8 +15788,8 @@ var ShockrTools = (() => {
       if (this._root && typeof this._root.removeEventListener === "function") {
         for (const ev of ["wheel", "pointerdown", "keydown"]) this._root.removeEventListener(ev, this._onUser, true);
       }
-      for (const el of [...this._badges.values(), this._scrollBtn, this._bar]) {
-        if (el && el.parentNode) el.parentNode.removeChild(el);
+      for (const el2 of [...this._badges.values(), this._scrollBtn, this._bar]) {
+        if (el2 && el2.parentNode) el2.parentNode.removeChild(el2);
       }
       this._badges.clear();
       this._scrollBtn = this._bar = this._root = this._chatButton = null;
@@ -15788,7 +15954,7 @@ var ShockrTools = (() => {
       const bar = doc.createElement("div");
       bar.setAttribute(MARK, "scroll");
       bar.style.cssText = "position:absolute;height:18px;padding:0 8px;border-radius:9px;background:#f57c00;color:#fff;font:bold 11px/18px Arial,sans-serif;cursor:pointer;z-index:1001;user-select:none;white-space:nowrap;";
-      for (const el of [btn, bar]) el.addEventListener("pointerdown", (e) => e.stopPropagation());
+      for (const el2 of [btn, bar]) el2.addEventListener("pointerdown", (e) => e.stopPropagation());
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         this.toggleFollow();
@@ -15814,7 +15980,7 @@ var ShockrTools = (() => {
         return;
       }
       if (!this._scrollBtn) this._makeScrollUi(root.ownerDocument);
-      for (const el of [this._scrollBtn, this._bar]) if (el.parentNode !== root) root.appendChild(el);
+      for (const el2 of [this._scrollBtn, this._bar]) if (el2.parentNode !== root) root.appendChild(el2);
       const rr = root.getBoundingClientRect();
       const sr = scEl.getBoundingClientRect();
       let sbw = 15;
@@ -17423,8 +17589,8 @@ var ShockrTools = (() => {
       }
     }
     _hotkey(e) {
-      const el = e.target;
-      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      const el2 = e.target;
+      if (el2 && (el2.tagName === "INPUT" || el2.tagName === "TEXTAREA" || el2.isContentEditable)) return;
       if (e.keyCode === KEY_NUM0) this._onSimulateClick();
       else if (e.keyCode === KEY_NUM7) this.togglePanel();
     }
@@ -17773,7 +17939,7 @@ var ShockrTools = (() => {
   }
 
   // plugins/ghozt-watch.js
-  var PANEL_ID12 = "st-ghoztwatch-panel";
+  var PANEL_ID13 = "st-ghoztwatch-panel";
   var TOOLBAR_ID12 = "ghoztwatch";
   var CMD = "ghoztwatch";
   var PANEL_WIDTH7 = 560;
@@ -18126,10 +18292,10 @@ var ShockrTools = (() => {
           this._render();
         });
       });
-      this._content.querySelectorAll("[data-remove]").forEach((el) => {
-        el.addEventListener("click", (e) => {
+      this._content.querySelectorAll("[data-remove]").forEach((el2) => {
+        el2.addEventListener("click", (e) => {
           e.stopPropagation();
-          const rec = this.players.find((p) => p.playerId === Number(el.dataset.remove));
+          const rec = this.players.find((p) => p.playerId === Number(el2.dataset.remove));
           if (rec) this.remove(rec.name);
         });
       });
@@ -18142,7 +18308,7 @@ var ShockrTools = (() => {
         { w: window.innerWidth, h: window.innerHeight }
       );
       const panel = document.createElement("div");
-      panel.id = PANEL_ID12;
+      panel.id = PANEL_ID13;
       panel.style.cssText = `
             display: none; position: fixed; left: ${pos.x}px; top: ${pos.y}px; z-index: 10000;
             width: ${PANEL_WIDTH7}px; max-width: calc(100vw - 16px); box-sizing: border-box;
@@ -18209,7 +18375,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.55.0";
+  var ST_VERSION = "5.56.0";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();
@@ -18388,12 +18554,22 @@ var ShockrTools = (() => {
     chatMessage(`[ST] ${t("loaded", { version: ST_VERSION, active: plugins.filter((p) => p.running).length, total: plugins.length })}`);
     console.log(`[ST] v${ST_VERSION} ready`);
     if (config.configLost) chatMessage(`[ST] ${t("configLost")}`);
-    announceUpdateOnce({
-      url: api._url,
-      current: ST_VERSION,
-      notify: (version) => chatMessage(`[ST] ${t("updateAvailable", { version })}`)
-    }).catch(() => {
-    });
+    const updatePanel = new UpdatePanel();
+    new UpdateNotifier({
+      config,
+      current: ownVersion(ST_VERSION),
+      getUrl: () => api._url,
+      onNewVersion: (version) => {
+        const link = `<a href="${escapeHtml(DOWNLOAD_URL)}" target="_blank" rel="noopener" style="color:#ffb74d;text-decoration:underline;cursor:pointer;">${escapeHtml(t("updateClickHere"))}</a>`;
+        chatMessage(`[ST] ${escapeHtml(t("updateAvailable", { version })).replace("{link}", () => link)}`);
+      },
+      onPending: (version) => toolbar.setNotice(version && t("updateDot", { version })),
+      onImportant: ({ version, changes }) => updatePanel.show({ version, changes: changesFor(changes, getLanguage()), url: DOWNLOAD_URL }),
+      onUpdated: (version) => {
+        const line = WHATS_NEW && (WHATS_NEW[getLanguage()] || WHATS_NEW.en);
+        chatMessage(`[ST] ${escapeHtml(t(line ? "updateDone" : "updateDoneShort", { version, line }))}`);
+      }
+    }).start();
   }
   function chatMessage(msg) {
     try {
@@ -18428,6 +18604,9 @@ var ShockrTools = (() => {
  * it loads, gets it back synchronously ('st-gm-config'), and reports every
  * config change ('st-config-changed'), which is written to GM storage. GM
  * storage is shared by all game hosts (cncappXX), localStorage is not.
+ *
+ * 5.56.0: GM_info is not reachable in the page either, so the running script's
+ * version goes in as the bundle's argument: __stInfo = {version} (lib/update-check.js).
  */
 function stBootstrap(bundle) {
     const GM_KEY = 'st-config';
@@ -18476,7 +18655,11 @@ function stBootstrap(bundle) {
 
     // Synchronous: an inline script runs during appendChild, before the next line
     const script = document.createElement('script');
-    script.textContent = '(' + bundle.toString() + ')();';
+    let version = '';
+    try {
+        version = String(GM_info.script.version || '');
+    } catch { /* no GM_info: the bundle uses its built-in version */ }
+    script.textContent = '(' + bundle.toString() + ')(' + JSON.stringify({ version }) + ');';
     (document.head || document.documentElement).appendChild(script);
     script.remove();
 

@@ -1,5 +1,11 @@
 {
-  "planned": [],
+  "planned": [
+    {
+      "en": "AutoCollect: check the package detection on the current game client",
+      "de": "AutoCollect: Paket-Erkennung im aktuellen Spiel-Client prüfen",
+      "nl": "AutoCollect: pakketherkenning controleren op de huidige game-client"
+    }
+  ],
   "ideas": [
     {
       "en": "Resource overflow alarm",

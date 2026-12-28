@@ -1,7 +1,32 @@
 {
-  "version": "5.55.0",
+  "version": "5.56.0",
   "date": "2026-12-28",
+  "important": false,
   "changelog": [
+    {
+      "version": "5.56.0",
+      "date": "2026-12-28",
+      "changes": {
+        "en": [
+          "Shockr tells you when a new version is out: chat line with an update link and a dot on the shield icon",
+          "Checked when the game loads and every hour, without a key too; each version is announced once",
+          "Important updates also show a popup with what is new, with Update now and Later",
+          "After an update one chat line tells you what is new"
+        ],
+        "de": [
+          "Shockr meldet eine neue Version: Chatzeile mit Update-Link und ein Punkt auf dem Schildsymbol",
+          "Prüfung beim Laden des Spiels und jede Stunde, auch ohne Key; jede Version wird einmal gemeldet",
+          "Wichtige Updates zeigen zusätzlich ein Popup mit den Neuerungen, mit Jetzt aktualisieren und Später",
+          "Nach einem Update sagt eine Chatzeile, was neu ist"
+        ],
+        "nl": [
+          "Shockr meldt een nieuwe versie: chatregel met updatelink en een stipje op het schild-icoon",
+          "Controle bij het laden van het spel en elk uur, ook zonder key; elke versie wordt één keer gemeld",
+          "Belangrijke updates tonen ook een pop-up met wat er nieuw is, met Nu bijwerken en Later",
+          "Na een update zegt één chatregel wat er nieuw is"
+        ]
+      }
+    },
     {
       "version": "5.55.0",
       "date": "2026-12-28",
@@ -86,21 +111,6 @@
           "Infected Camps zijn te claimen op de WatchList en verschijnen in MapLabels",
           "Loot- en War-pagina: Geïnfecteerd als eigen type, met een eigen optie in het Type-filter",
           "CampTracker: spawn-melding noemt een Infected Camp nu correct i.p.v. Outpost"
-        ]
-      }
-    },
-    {
-      "version": "5.53.1",
-      "date": "2026-11-20",
-      "changes": {
-        "en": [
-          "Tib vs Crystal ratio bar in loot panel — green/blue gradient shows resource balance at a glance"
-        ],
-        "de": [
-          "Tib-vs-Crystal-Balken im Loot-Panel — grün/blauer Gradient zeigt Ressourcenverteilung auf einen Blick"
-        ],
-        "nl": [
-          "Tib vs Crystal ratio-balk in loot-paneel — groen/blauw gradient toont resourceverhouding in één oogopslag"
         ]
       }
     }

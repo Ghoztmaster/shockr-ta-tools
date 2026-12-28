@@ -812,7 +812,7 @@ async def health():
 @app.get("/api/version", dependencies=[Depends(rate_limit_get)])
 async def get_version(request: Request):
     """Public on purpose: the footer also shows on the login page. Version
-    number + date + short changelog only, no player or alliance data.
+    number + date + short changelog + `important` only, no player or alliance data.
     5.25.0: also read by the userscript (lib/update-check.js) for the in-game
     "new version available" notice - hence the CORS header for the game origin."""
     return game_json(request, site_info.version())

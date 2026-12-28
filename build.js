@@ -4,7 +4,7 @@
  *
  * Usage: node build.js
  *
- * 5.25.0: the bundle is wrapped in `function __stBundle() {...}` and started by
+ * 5.25.0: the bundle is wrapped in `function __stBundle(__stInfo) {...}` and started by
  * lib/bootstrap.js, which runs in the userscript sandbox (GM storage) and
  * injects the bundle into the page.
  */
@@ -12,7 +12,7 @@ const esbuild = require('esbuild');
 const fs = require('fs');
 const path = require('path');
 
-const VERSION = '5.55.0';
+const VERSION = '5.56.0';
 /**
  * 5.25.0: where Tampermonkey checks for updates (daily by default) and fetches
  * the new version from. An update through this URL keeps the script id and its
@@ -46,6 +46,17 @@ function pluginShortTexts() {
     return Object.fromEntries(list.map(p => [p.name, p.short]));
 }
 
+/**
+ * 5.56.0: the first changelog line of this version per language, for the
+ * "Updated to X" chat line (lib/update-check.js).
+ */
+function whatsNew() {
+    const { changelog } = JSON.parse(fs.readFileSync(path.join(__dirname, 'config', 'version.json'), 'utf8'));
+    const entry = changelog.find(e => e.version === VERSION);
+    if (!entry) throw new Error(`config/version.json has no changelog for ${VERSION}`);
+    return Object.fromEntries(Object.entries(entry.changes).map(([lang, lines]) => [lang, lines[0]]));
+}
+
 async function build() {
     const distDir = path.join(__dirname, 'dist');
     if (!fs.existsSync(distDir)) fs.mkdirSync(distDir);
@@ -60,7 +71,11 @@ async function build() {
         minify: false,          // readable output for debugging
         sourcemap: false,
         write: false,
-        define: { __ST_PLUGIN_SHORT__: JSON.stringify(pluginShortTexts()) },
+        define: {
+            __ST_PLUGIN_SHORT__: JSON.stringify(pluginShortTexts()),
+            __ST_DOWNLOAD_URL__: JSON.stringify(UPDATE_URL),
+            __ST_WHATS_NEW__: JSON.stringify(whatsNew()),
+        },
     });
 
     const code = result.outputFiles[0].text;
@@ -70,7 +85,7 @@ async function build() {
     const output = USERSCRIPT_HEADER + '\n'
         + '/*\n' + notice + '*/\n\n'
         + '(function () {\n'
-        + 'function __stBundle() {\n' + code + '}\n\n'
+        + 'function __stBundle(__stInfo) {\n' + code + '}\n\n'
         + bootstrap + '\n'
         + 'stBootstrap(__stBundle);\n'
         + '})();\n';

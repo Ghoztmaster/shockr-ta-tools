@@ -400,9 +400,9 @@ docker compose logs -f | grep -E 'Key revoked|not in alliance list'
 Two new calls come from the GAME PAGE (cross-origin), and neither has - nor needs - an nginx CORS block:
 
 - `POST /shockr/api/enroll/restore` (`/st register` → "I still have my key"): `{playerId, key}`, checked against the stored bcrypt hash; 200 `{"status":"ok"}` and nothing changes, else always 403 `Key not valid` (unknown player, revoked or wrong key - no enumeration). Own rate limit: **5 attempts per IP per hour**, right key included (`restore_limiter`).
-- `GET /shockr/api/version` (already public, used by the website footer): the userscript reads it after loading and shows one chat line when the `version` in `config/version.json` is semver-higher than the running script.
+- `GET /shockr/api/version` (already public, used by the website footer): the userscript reads it after loading and tells the player when the `version` in `config/version.json` is semver-higher than the running script (§14).
 
-**No nginx change.** Both paths fall under the plain `location /shockr/` website block (the `=`/regex blocks for `/api/enroll` and `/api/enroll/[0-9]+` don't match them), so they reach the app without Basic Auth - and the app sets the CORS headers itself (`game_cors_headers()` in `server/main.py`): `Access-Control-Allow-Origin` echoed only for `https://*.alliances.commandandconquer.com`, also on the 403/429 answers (without it the userscript only sees a network error), plus an `OPTIONS /api/enroll/restore` preflight (204). **Do not add an nginx CORS block for these two paths**: a second `Access-Control-Allow-Origin` header makes the browser refuse the response. The `X-Forwarded-For` the website block already sets is what the rate limiter keys on.
+**No nginx change** (v5.56.0: `/api/version` gets its own block with a rate limit, see §14). Both paths fall under the plain `location /shockr/` website block (the `=`/regex blocks for `/api/enroll` and `/api/enroll/[0-9]+` don't match them), so they reach the app without Basic Auth - and the app sets the CORS headers itself (`game_cors_headers()` in `server/main.py`): `Access-Control-Allow-Origin` echoed only for `https://*.alliances.commandandconquer.com`, also on the 403/429 answers (without it the userscript only sees a network error), plus an `OPTIONS /api/enroll/restore` preflight (204). **Do not add an nginx CORS block for these two paths**: a second `Access-Control-Allow-Origin` header makes the browser refuse the response. The `X-Forwarded-For` the website block already sets is what the rate limiter keys on.
 
 ```bash
 # Preflight -> 204 with the allow headers (origin must be a game host)
@@ -466,3 +466,49 @@ curl -s https://packetlab.nl/shockr/api/version        # publiek: alleen versie 
 Deze drie bestanden staan **wel** in git (in tegenstelling tot `keys.json`/`enrollment.json`). Bewerk je ze
 op de VPS, commit dan dezelfde wijziging in de repo - anders botst de volgende `git pull` met de lokale
 wijziging.
+
+## 14. Public version check (`/api/version`, v5.56.0)
+
+`GET /shockr/api/version` is read by every running script (solo players too, no key) when the game loads and every hour, and by the footer of every website page. The answer holds exactly `version`, `date`, `changelog` (newest 3) and `important` from `config/version.json`. The exact block below adds a rate limit and refuses other methods; it replaces "No nginx change" from §13 for this path only.
+
+**Popup for an important release:** set `"important": true` in `config/version.json` (in the repo) and back to `false` with the next release. It always belongs to the newest version.
+
+1. In the `http` context - at the top of the site file, **outside** `server { }`:
+
+```nginx
+# Shockr: 10 requests per minute per IP for the public version check
+limit_req_zone $binary_remote_addr zone=shockr_version:1m rate=10r/m;
+```
+
+2. In `server { }`, **above** the Basic Auth blocks and the broad `location /shockr/`:
+
+```nginx
+    # Shockr Alliance — public version check (GET only, rate limited)
+    location = /shockr/api/version {
+        limit_except GET { deny all; }
+        limit_req zone=shockr_version burst=10 nodelay;
+        limit_req_status 429;
+
+        proxy_pass http://127.0.0.1:8920/api/version;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        # No add_header Access-Control-*: the app already sends it for the game origin
+    }
+```
+
+- **CORS** comes from the app (`game_cors_headers()`), only for `https://*.alliances.commandandconquer.com`. A second header from nginx makes the browser refuse the response. nginx' own 429/403 carries no CORS header; the script then sees a network error and only logs it.
+- **Exact match (`=`)**: no other `/shockr/api/*` path can match this block, so nothing else becomes public.
+- `burst=10` because the website footer asks for the version on every page view.
+
+```bash
+nginx -t && systemctl reload nginx
+
+U=https://packetlab.nl/shockr/api
+curl -s $U/version | head -c 120; echo                                               # {"version":...
+curl -si $U/version -H 'Origin: https://prodgame40.alliances.commandandconquer.com' | grep -ic '^access-control-allow-origin'   # 1
+curl -s -o /dev/null -w '%{http_code}\n' -X POST $U/version                           # 403 (nginx)
+for i in $(seq 15); do curl -s -o /dev/null -w '%{http_code} ' $U/version; done; echo # 200s, then 429
+# Everything else stays closed: 401 or 403 (health is public by design)
+for p in members bases targets layouts attacks attacks/summary attacks/targets watchlist announcements info me target-watch/477 'attacks/alliance?worldId=477'; do
+  curl -s -o /dev/null -w "%{http_code} $p\n" "$U/$p"; done
+```

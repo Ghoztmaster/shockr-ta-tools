@@ -113,7 +113,7 @@ Alternative, in two steps:
 
 ### Updating without losing your settings
 
-The script checks for updates by itself (daily) and installs them automatically — the header's `@updateURL` points at this repo's `dist/shockr-ta-tools.user.js` on `main`. Normally you don't have to do anything. The game chat tells you when a newer version is waiting.
+The script checks for updates by itself (daily) and installs them automatically — the header's `@updateURL` points at this repo's `dist/shockr-ta-tools.user.js` on `main`. Normally you don't have to do anything. The game chat tells you when a newer version is out, with a link to update right away; a dot on the shield icon stays until you are up to date. Reload the game (F5) after updating.
 
 Want it right away? Click the Tampermonkey icon in your browser → **Check for userscript updates**. Or click the install link on GitHub again — Tampermonkey recognises the script and updates it in place.
 

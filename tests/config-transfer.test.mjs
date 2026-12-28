@@ -64,6 +64,10 @@ test('export -> import round trip restores every key, incl. the personal key', (
     assert.deepEqual(JSON.parse(store['st-config'])['movablemenu.positions'], { mail: { left: 5, top: 9 } }, 'saved');
 });
 
+test('export leaves out the update-notice bookkeeping', () => {
+    assert.equal(mod.exportConfig({ language: 'nl', 'update.notified': '9.0.0', 'update.lastversion': '5.56.0' }), '{"st-config":{"language":"nl"}}');
+});
+
 test('import accepts a bare object and lower-cases keys like Config does', () => {
     const parsed = mod.parseImport('  {"API.URL":"https://x.test","Help.Popup":false}  ');
     assert.deepEqual(parsed, { ok: true, data: { 'api.url': 'https://x.test', 'help.popup': false } });

@@ -2,12 +2,15 @@
 
 Four JSON files in the config directory (edited in the repo, deployed with git pull):
 
-- version.json        {"version", "date", "changelog": [{"version", "date",
+- version.json        {"version", "date", "important": bool, "changelog": [{"version", "date",
                                        "changes": {"en": [...], "de": [...], "nl": [...]}}]}
 - announcements.json  [{"message": {"en", "de", "nl"}, "type": "info|warning|update", "active": bool}]
 - roadmap.json        {"planned": [{"en", "de", "nl"}], "ideas": [...]}
 - plugins.json        [{"name", "slug", "defaultEnabled", "replaces": str|null,
                         "short": {"en", "de", "nl"}, "long": {"en", "de", "nl"}}]
+
+`important` (optional, default false) belongs to the newest version: the userscript then
+shows a popup instead of only a chat line. Reset it with the next release.
 
 Each file is re-read when its mtime changes (no restart needed). A missing or
 broken file never breaks a page: it yields an empty value and one log line
@@ -68,6 +71,10 @@ def _change_lists(obj) -> dict:
     return {}
 
 
+def _str(value) -> str | None:
+    return value if isinstance(value, str) else None
+
+
 def _texts(obj) -> dict | None:
     """{"en", "de", "nl"} with at least one non-empty string, else None."""
     if not isinstance(obj, dict):
@@ -91,12 +98,14 @@ class SiteInfo:
         for entry in v.get("changelog") or []:
             if not isinstance(entry, dict) or not entry.get("version"):
                 continue
-            changelog.append({"version": str(entry["version"]), "date": entry.get("date"),
+            changelog.append({"version": str(entry["version"]), "date": _str(entry.get("date")),
                               "changes": _change_lists(entry.get("changes"))})
+        # Public (GET /api/version): exactly these four fields, whatever else the file holds
         return {
-            "version": v.get("version"),
-            "date": v.get("date"),
+            "version": _str(v.get("version")),
+            "date": _str(v.get("date")),
             "changelog": changelog[:CHANGELOG_SHOWN],
+            "important": v.get("important") is True,
         }
 
     def announcements(self) -> list[dict]:

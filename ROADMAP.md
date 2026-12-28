@@ -6,6 +6,30 @@ Legend: ✅ done · 🟡 mostly done · ⬜ open · 🔲 not started
 
 ---
 
+## Nog gepland / Noch geplant / Still planned
+
+Stand 2026-12-28 (v5.55.0), gecontroleerd tegen code en changelog.
+
+### 🇳🇱 Nederlands
+
+- ✅ MapLabels: spelersnamen onder het camp-label — klaar in v5.34.0 (labels zelf sinds v5.14.0)
+- ✅ Alliance scanner auto-pause — klaar in v5.8.0, aangevuld in v5.12.1 (verzendwachtrij) en v5.13.0 (status wordt zelf ververst)
+- 🟡 AutoCollect: `CanCollectResources`-getter op de huidige client — deels: plugin klaar in v5.38.0, getter nog niet live geverifieerd
+
+### 🇩🇪 Deutsch
+
+- ✅ MapLabels: Spielernamen unter dem Camp-Label — fertig in v5.34.0 (Labels selbst seit v5.14.0)
+- ✅ Allianz-Scanner Auto-Pause — fertig in v5.8.0, ergänzt in v5.12.1 (Sendewarteschlange) und v5.13.0 (Status wird selbst aktualisiert)
+- 🟡 AutoCollect: `CanCollectResources`-Getter im aktuellen Client — teilweise: Plugin fertig in v5.38.0, Getter noch nicht live geprüft
+
+### 🇬🇧 English
+
+- ✅ MapLabels: player names below the camp label — done in v5.34.0 (the labels themselves since v5.14.0)
+- ✅ Alliance scanner auto-pause — done in v5.8.0, extended in v5.12.1 (send queue) and v5.13.0 (refreshes the status itself)
+- 🟡 AutoCollect: `CanCollectResources` getter on the current client — partly: plugin done in v5.38.0, getter not yet verified live
+
+---
+
 ## Fase 0 — Repo setup ✅
 
 - [x] `Ghoztmaster/shockr-ta-tools` aangemaakt op GitHub
@@ -72,7 +96,7 @@ Alliance website live.
 ## Fase 4 — Script scanner-integratie 🟡
 
 - [x] `layout-scanner.js` — FG base scanning werkt
-- [ ] `alliance-scanner.js` — alliance-bases scannen (nog niet gebouwd)
+- [x] `alliance-scanner.js` — alliance-bases scannen, automatisch of via `/st scanalliance` (v5.1.0)
 - [ ] `plugins/scan-button.js` — "Bekijk online" knop op wereldkaart (toekomstig, als er behoefte aan is)
 - [x] Config — `api.url` / `api.key` via `/st config set`
 - [x] Consent — scanner pas actief na expliciete opt-in
@@ -88,12 +112,12 @@ Alliance website live.
 - [x] ALLIANCE_GUIDE
 - [x] v5.1.0 release
 
-## Fase 6 — Nieuwe plugins 🔲
+## Fase 6 — Nieuwe plugins 🟡
 
-### 6a — Repair Guard 🔲
+### 6a — Repair Guard ✅
 
-- [ ] `plugins/repair-guard.js` — schakelt alle "Repair All" knoppen en functies uit (DOM-manipulatie)
-- [ ] Toggle via `/st plugin enable/disable repair-guard`
+- [x] `plugins/repair-guard.js` — blokkeert de "Repair All"-functies van de client, per unit repareren blijft werken (v5.2.0)
+- [x] Toggle via `/st plugin enable/disable repair-guard`
 - Doel: voorkom per ongeluk volledig reppen van units (crystal besparen op FA-werelden)
 - Puur client-side, geen server nodig
 - Inspiratie: Leo's script (alliance-intern)
@@ -138,7 +162,7 @@ Uitbreiding van de bestaande alliance-website (`packetlab.nl/shockr/`).
 | 1 | Lokale features (fundament, plugins, opschoning) | 🟡 Grotendeels klaar — unit tests open |
 | 2 | Scanner-backend | ✅ Live op packetlab.nl/shockr/ |
 | 3 | Alliance-website | ✅ Live |
-| 4 | Script scanner-integratie | 🟡 Grotendeels klaar — alliance-scanner en scan-button open |
+| 4 | Script scanner-integratie | 🟡 Grotendeels klaar — scan-button open |
 | 5 | Documentatie & release | ✅ Klaar (v5.1.0) |
-| 6 | Nieuwe plugins (Repair Guard, Upgrade Calculator, Alliance War Dashboard) | 🟡 In progress — 6c-1 userscript, 6c-2 backend en 6c-3 dashboard klaar |
+| 6 | Nieuwe plugins (Repair Guard, Upgrade Calculator, Alliance War Dashboard) | 🟡 In progress — Repair Guard en Upgrade Calculator klaar; 6c-1 userscript, 6c-2 backend en 6c-3 dashboard klaar |
 | Auth | Per-speler keys met enrollment | 🟡 Stap 1 + 2 klaar (v5.6.0) — overgangsperiode gedeelde key loopt |

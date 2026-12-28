@@ -165,6 +165,21 @@ test('toolbar: grid always has the Config button; item click runs and closes; Es
     assert.ok(!tb.isOpen());
 });
 
+test('toolbar: setNotice puts one dot on the button, also before start(); null removes it', () => {
+    const document = setupDom();
+    const tb = new mod.Toolbar(fakeConfig(), { onConfig() {} });
+    tb.setNotice('new version 9.0.0 available');
+    tb.start();
+    const button = document.body.children[0];
+    assert.equal(button.children.length, 1);
+    assert.equal(button.title, 'Shockr TA Tools — new version 9.0.0 available');
+    tb.setNotice('new version 9.0.1 available');
+    assert.equal(button.children.length, 1);
+    tb.setNotice(null);
+    assert.equal(button.children.length, 0);
+    assert.equal(button.title, 'Shockr TA Tools');
+});
+
 // ─── target-board.js ────────────────────────────────────────────────
 
 const NOW = 1_700_000_000_000;
