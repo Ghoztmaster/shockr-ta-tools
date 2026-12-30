@@ -32,7 +32,7 @@
     .header h1 { font-size: 18px; color: #e0e0e0; }
     .nav { font-size: 13px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 
-    /* Resource tabs (same row-of-buttons as the MehrStrom /layouts Tib / Crystal / Attack tabs) */
+    /* Resource tabs (one row of buttons) */
     .tabs {
         background: #222;
         padding: 8px 20px 0;
@@ -347,8 +347,7 @@ function attackMode() { return document.getElementById('attackCheck').checked; }
 function attackTab() { return tab === 'attack'; }
 
 // Largest empty rectangle in the base (rows 1-7, row 0 excluded; only empty
-// fields count, buildings are not in the layout) - the MehrStrom attack_space
-// rule. At least FREE_MIN_W wide and FREE_MIN_H high, else null. Rank: most
+// fields count, buildings are not in the layout). At least FREE_MIN_W wide and FREE_MIN_H high, else null. Rank: most
 // cells, then wider, then lowest, then leftmost.
 const FREE_MIN_W = 4, FREE_MIN_H = 3;
 function freeBlock(b) {

@@ -157,7 +157,7 @@ test('game window: made movable, position saved after a drag and restored on reo
     assert.equal(win.dom.count('mousedown'), 0);
 });
 
-test('other scripts\' windows (TABS, MehrStrom) are never touched', async () => {
+test('other scripts\' windows (TABS and others) are never touched', async () => {
     const env = setup();
     const win = new env.Window('qx.ui.window.Window', false);
     const tabs = new env.Window('TABS.GUI.Window.Stats', false);

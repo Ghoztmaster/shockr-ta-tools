@@ -14,7 +14,7 @@ from server.models import ScanPayload
 
 log = logging.getLogger("shockr-alliance")
 
-# city.get_CityFaction() of a Forgotten target (EFactionType; mehrstrom GAME_CLIENT_API §14 D2)
+# city.get_CityFaction() of a Forgotten target (EFactionType)
 FG_FACTION_TYPES = {4: "base", 5: "camp", 6: "outpost"}
 FG_EVENT_FACTION = 8
 

@@ -19,7 +19,7 @@
  *   - range = server get_MaxAttackDistance(), Euclidean, inclusive
  *   - the number in brackets = bases within floor(range); THAT number sets
  *     the waves: <= 21 → 1, <= 31 → 2, <= 41 → 3, <= 51 → 4, else 5
- *     (the same thresholds MehrStrom verified live, GAME_CLIENT_API §13)
+ *     (thresholds verified live)
  *   - levels = the base's level ($Level, patched in clientlib-patch.js)
  * Results are cached per position for CACHE_MS.
  *

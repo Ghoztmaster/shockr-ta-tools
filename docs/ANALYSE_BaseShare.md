@@ -6,8 +6,8 @@ Datum: 2026-10-15. Bron gelezen, niet live getest; uitspraken over fingerprints 
 
 | Pad | Versie | Opmerking |
 |---|---|---|
-| `mehrstrom/reference/CnCTA-soo-SCRIPT-PACK/TA_BaseShare.user.js` | 22.07.22 (NetquiK) | Origineel, 501 regels. **Basis van deze analyse.** |
-| `mehrstrom/tampermonkey/scripts TA/TA_BaseShare.user.js` = `cnc-ta-script-pack/scripts TA/…` | 22.07.22 | Zelfde, maar beide project-exception-calls uitgecommentarieerd (`console.warn … external lookup/upload disabled`). |
+| `CnCTA-soo-SCRIPT-PACK/TA_BaseShare.user.js` | 22.07.22 (NetquiK) | Origineel, 501 regels. **Basis van deze analyse.** |
+| `cnc-ta-script-pack/scripts TA/…` | 22.07.22 | Zelfde, maar beide project-exception-calls uitgecommentarieerd (`console.warn … external lookup/upload disabled`). |
 | `…/dist/TA_BaseShare.user.js` (beide repos) | 22.07.22 | Gebundelde build van de gecensureerde variant. |
 | `cnc-ta-script-pack/vendor/leo7044/BaseShare.user.js` | 2021.01.16 (leo7044) | Volledige oudere versie, geminificeerd op ~30 regels. Géén loader-stub (zoals `plan-van-aanpak.md` stelt). Verschilt alleen in fingerprint-regexen, knoppositie en attack-knop-logica. |
 
@@ -91,7 +91,7 @@ Datum: 2026-10-15. Bron gelezen, niet live getest; uitspraken over fingerprints 
 
 | Onderdeel | Reden |
 |---|---|
-| Alle verkeer naar `project-exception.net` | Third-party, niet van ons. Lekt spelernaam, player-id en alliance-id bij elke klik op een FG-base buiten bereik, en uploadt alle gescande bases. Al uitgeschakeld in de mehrstrom/script-pack-kopie. |
+| Alle verkeer naar `project-exception.net` | Third-party, niet van ons. Lekt spelernaam, player-id en alliance-id bij elke klik op een FG-base buiten bereik, en uploadt alle gescande bases. Al uitgeschakeld in de script-pack-kopie. |
 | `UpdateCity(null, …)` met data van buiten | Injecteert data van een derde partij in de client-state alsof de game-server die stuurde. Er is geen validatie: een kwaadwillende of verouderde server bepaalt wat de client denkt. |
 | Attack-knop forceren | Omzeilt client-side UI-restricties. Dat valt buiten wat Shockr wil doen, het dwingt server-side niets af, en het is mogelijk in strijd met de spelregels. |
 | OCITY-kaping zoals geïmplementeerd | `UpdateData`/`ReceiveData` keren terug zonder nieuwe timeout zolang er één id ontbreekt. Antwoordt de server niet voor één basis, dan wordt `StopScan` nooit bereikt: de eigen requester en receiver blijven staan en **de echte city-updates van de client stoppen** tot een reload. |

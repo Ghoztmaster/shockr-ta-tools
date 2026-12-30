@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.56.0
+// @version         5.56.1
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -105,7 +105,7 @@ var ShockrTools = (() => {
   var define_ST_PLUGIN_SHORT_default = { AllianceScanner: { en: "Scans the bases of your alliance members", de: "Scannt die Basen deiner Allianzmitglieder", nl: "Scant de bases van je alliance-leden" }, ArmyOverview: { en: "Base, defense, army and repair charges of every base in one panel", de: "Basis, Verteidigung, Armee und Reparaturladungen jeder Basis in einem Panel", nl: "Base, defense, leger en repair charges van elke base in \xE9\xE9n paneel" }, AttackRange: { en: "Attack range circle around your own bases", de: "Angriffsreichweite als Kreis um deine eigenen Basen", nl: "Aanvalsbereik als cirkel rond je eigen bases" }, AttackTracker: { en: "Logs your attacks on Forgotten targets", de: "Meldet deine Angriffe auf Forgotten-Ziele", nl: "Meldt je aanvallen op Forgotten-targets" }, AutoCollect: { en: "Collects the resource packages of all your bases automatically", de: "Sammelt die Ressourcenpakete aller deiner Basen automatisch ein", nl: "Verzamelt de resource-pakketten van al je bases automatisch" }, AutoRepair: { en: "Repairs damaged units right after every attack", de: "Repariert besch\xE4digte Einheiten direkt nach jedem Angriff", nl: "Repareert beschadigde units direct na elke aanval" }, BaseInfo: { en: "Offense/defense level and number at player bases", de: "Offensiv-/Defensivlevel und Nummer an Spielerbasen", nl: "Offense-/defense-level en nummer bij spelerbases" }, BaseStatus: { en: "One panel with cooldown, protection, alert and support weapon of every base", de: "Ein Panel mit Cooldown, Schutz, Alarm und Unterst\xFCtzungswaffe jeder Basis", nl: "E\xE9n paneel met cooldown, protection, alert en support weapon van elke base" }, CampTracker: { en: "FG base markers on the world map", de: "FG-Basen-Markierungen auf der Weltkarte", nl: "FG-base markers op de wereldkaart" }, ChatHelper: { en: "Clickable coordinates, BB-code shortcuts and contacts in chat", de: "Anklickbare Koordinaten, BB-Code-K\xFCrzel und Kontakte im Chat", nl: "Klikbare co\xF6rdinaten, BB-code-sneltoetsen en contacten in de chat" }, ChatManager: { en: "Chat: close at start, longer history, your name highlighted, links clickable", de: "Chat: beim Start schlie\xDFen, l\xE4ngerer Verlauf, dein Name hervorgehoben, Links anklickbar", nl: "Chat: dichtklappen bij opstarten, langere geschiedenis, je naam gemarkeerd, links klikbaar" }, FormationSaver: { en: "Save attack formations by name and load them back", de: "Angriffsformationen unter einem Namen speichern und laden", nl: "Aanvalsformaties op naam opslaan en terugladen" }, GhoztWatch: { en: "Follow enemy players over time, with chat alerts", de: "Feindliche Spieler \xFCber Zeit verfolgen, mit Chat-Meldungen", nl: "Vijandelijke spelers over tijd volgen, met chatmeldingen" }, KillInfo: { en: "Plunder panel for the selected Forgotten base", de: "Pl\xFCnder-Panel f\xFCr die gew\xE4hlte Forgotten-Basis", nl: "Plunderpaneel voor de geselecteerde Forgotten-base" }, LayoutScanner: { en: "Scans nearby Forgotten base layouts for the alliance", de: "Scannt Layouts naher Forgotten-Basen f\xFCr die Allianz", nl: "Scant layouts van Forgotten-bases in de buurt voor de alliance" }, LootSummary: { en: "Lootable resources of a Forgotten target in the info panel", de: "Pl\xFCnderbare Ressourcen eines Forgotten-Ziels im Infofenster", nl: "Plunderbare resources van een Forgotten-target in het infopaneel" }, MapLabels: { en: "Who views, claimed or attacked a Forgotten target", de: "Wer ein Forgotten-Ziel ansieht, reserviert oder angegriffen hat", nl: "Wie een Forgotten-target bekijkt, claimde of aanviel" }, MarkerNav: { en: "List of your map markers, click to jump to one", de: "Liste deiner Kartenmarkierungen, Klick springt hin", nl: "Lijst van je kaartmarkers, klik om erheen te springen" }, McvTimer: { en: "Progress to the next MCV in a small movable panel", de: "Fortschritt zum n\xE4chsten MBF in einem kleinen verschiebbaren Panel", nl: "Voortgang naar de volgende MCV in een klein verplaatsbaar paneel" }, MissionHider: { en: "Hide the mission tracker on the left", de: "Das Missionsfenster links ausblenden", nl: "De mission tracker links verbergen" }, MovableMenu: { en: "Drag game windows and menus to another spot", de: "Spielfenster und Men\xFCs an eine andere Stelle ziehen", nl: "Game-vensters en menu's naar een andere plek slepen" }, PlayerStatus: { en: "Alliance base colors by online status", de: "Allianz-Basisfarben nach Online-Status", nl: "Alliance-basekleuren op online-status" }, PoiAnalyser: { en: "Alliance POI bonuses on the map and in the info panel", de: "Allianz-POI-Boni auf der Karte und im Infofenster", nl: "Alliance-POI-bonussen op de kaart en in het infopaneel" }, ProductionOverview: { en: "Production per base per hour in one panel", de: "Produktion pro Basis pro Stunde in einem Panel", nl: "Productie per base per uur in \xE9\xE9n paneel" }, PvpAlert: { en: "Alarm when your base is attacked while the game is in the background", de: "Alarm, wenn deine Basis angegriffen wird, w\xE4hrend das Spiel im Hintergrund ist", nl: "Alarm als je base wordt aangevallen terwijl de game op de achtergrond staat" }, RepairGuard: { en: "Blocks the Repair All buttons", de: "Blockiert die Repair-All-Buttons", nl: "Blokkeert de Repair All-knoppen" }, ResourceOverview: { en: "Storage per base: how full, and when it is full", de: "Lager pro Basis: wie voll, und wann es voll ist", nl: "Opslag per base: hoe vol, en wanneer hij vol is" }, SectorHud: { en: "Sector HUD with view coordinates and POIs per sector", de: "Sektor-HUD mit Ansichtskoordinaten und POIs pro Sektor", nl: "Sector-HUD met kijkco\xF6rdinaten en POI's per sector" }, SpamBlock: { en: "Hide in-game mail from players you block", de: "Ingame-Mails blockierter Spieler ausblenden", nl: "In-game mail van geblokkeerde spelers verbergen" }, SupportCalibrate: { en: "Calibrate all support weapons on a base in one click from the world-map menu", de: "Alle Unterst\xFCtzungswaffen mit einem Klick im Weltkarten-Men\xFC auf eine Basis kalibrieren", nl: "Alle support weapons met \xE9\xE9n klik vanuit het wereldkaart-menu op een base kalibreren" }, TargetBoard: { en: "In-game overview of alliance targets \u2014 who is watching and who is attacking", de: "In-Game-\xDCbersicht der Allianz-Ziele \u2014 wer schaut und wer greift an", nl: "In-game overzicht van alliance-targets \u2014 wie kijkt en wie valt aan" }, TargetWatcher: { en: "Tells the alliance which target you are looking at", de: "Zeigt der Allianz, welches Ziel du ansiehst", nl: "Laat de alliance zien welk target je bekijkt" }, TransferAll: { en: "Pull all tiberium and crystal into one base in one click", de: "Alles Tiberium und Kristall mit einem Klick in eine Basis holen", nl: "Alle tiberium en crystal met \xE9\xE9n klik naar \xE9\xE9n base halen" }, TunnelInfo: { en: "Tunnel level, required offense and influence range", de: "Tunnel-Level, ben\xF6tigte Offensive und Einflussbereich", nl: "Tunnel-level, benodigde offense en invloedsbereik" }, TunnelPoiAnalyzer: { en: "Who activates each tunnel exit, spawn-risk bases, worthless POIs", de: "Wer Tunnelausg\xE4nge aktiviert, Basen mit Spawn-Risiko, wertlose POIs", nl: "Wie tunnel exits activeert, bases met spawn-risico, waardeloze POI's" }, UpgradeCalc: { en: "Upgrade cost and saving time per building", de: "Upgrade-Kosten und Sparzeit pro Geb\xE4ude", nl: "Upgrade-kosten en spaartijd per gebouw" }, UpgradePriority: { en: "Which production building to upgrade first, per resource, over all bases", de: "Welches Produktionsgeb\xE4ude zuerst ausbauen, pro Ressource, \xFCber alle Basen", nl: "Welk productiegebouw eerst upgraden, per resource, over alle bases" }, WatchList: { en: "Claim Forgotten targets you intend to attack", de: "Forgotten-Ziele reservieren, die du angreifen willst", nl: "Forgotten-targets claimen die je wilt aanvallen" }, Wavy: { en: "Forgotten attack waves per base", de: "Forgotten-Angriffswellen pro Basis", nl: "Forgotten-aanvalsgolven per base" } };
 
   // <define:__ST_WHATS_NEW__>
-  var define_ST_WHATS_NEW_default = { en: "Shockr tells you when a new version is out: chat line with an update link and a dot on the shield icon", de: "Shockr meldet eine neue Version: Chatzeile mit Update-Link und ein Punkt auf dem Schildsymbol", nl: "Shockr meldt een nieuwe versie: chatregel met updatelink en een stipje op het schild-icoon" };
+  var define_ST_WHATS_NEW_default = { en: "Background scans (layouts, alliance bases) no longer run at the same time as a scan or simulation of another script; they wait and start by themselves", de: "Hintergrund-Scans (Layouts, Allianzbasen) laufen nicht mehr gleichzeitig mit einem Scan oder einer Simulation eines anderen Scripts; sie warten und starten von selbst", nl: "Achtergrondscans (layouts, alliantiebases) lopen niet meer tegelijk met een scan of simulatie van een ander script; ze wachten en starten vanzelf" };
 
   // lib/game-ready.js
   async function waitForGame({ maxAttempts = 200, intervalMs = 100 } = {}) {
@@ -5408,7 +5408,7 @@ var ShockrTools = (() => {
   }
 
   // plugins/kill-info.js
-  var PANEL_ID6 = "mehrstrom-killinfo-panel";
+  var PANEL_ID6 = "shockr-killinfo-panel";
   var RES_TIB = 2;
   var RES_CRY = 6;
   var PLAYER_FACTIONS = [1, 2];
@@ -6149,17 +6149,47 @@ var ShockrTools = (() => {
     }
     return _unitModuleCache.get(moduleId) || null;
   }
+  var PAGE_LOCK_KEY = "__taCityLock";
   var scanLockOwner = null;
   function acquireScanLock(owner) {
-    if (scanLockOwner && scanLockOwner !== owner) return false;
+    const blocker = scanBlocker();
+    if (blocker && blocker !== owner) return false;
     scanLockOwner = owner;
+    globalThis[PAGE_LOCK_KEY] = owner;
     return true;
   }
   function releaseScanLock(owner) {
     if (scanLockOwner === owner) scanLockOwner = null;
+    if (globalThis[PAGE_LOCK_KEY] === owner) globalThis[PAGE_LOCK_KEY] = null;
   }
   function scanLockHolder() {
-    return scanLockOwner;
+    return scanLockOwner || globalThis[PAGE_LOCK_KEY] || null;
+  }
+  function scanBlocker() {
+    const holder = scanLockHolder();
+    if (holder) return holder;
+    try {
+      return typeof globalThis.__taRunActive === "function" && globalThis.__taRunActive() ? "External optimizer" : null;
+    } catch {
+      return null;
+    }
+  }
+  var LOCK_WAIT_MS = 5e3;
+  var LOCK_WAIT_MAX = 120;
+  async function waitForScanLock(allowed) {
+    for (let i = 0; i < LOCK_WAIT_MAX && scanBlocker(); i++) {
+      await new Promise((r) => setTimeout(r, LOCK_WAIT_MS));
+      if (!allowed()) return false;
+    }
+    return !scanBlocker();
+  }
+  function restoreCity(originalCityId, lastLoadedId) {
+    if (!originalCityId || lastLoadedId === null) return;
+    try {
+      const cities2 = ClientLib.Data.MainData.GetInstance().get_Cities();
+      if (cities2.get_CurrentCityId() === lastLoadedId) cities2.set_CurrentCityId(originalCityId);
+    } catch {
+    }
   }
 
   // plugins/layout-scanner.js
@@ -6192,6 +6222,11 @@ var ShockrTools = (() => {
           chatMessage(`[ST] ${t("scanInProgress")}`);
           return;
         }
+        const holder = scanBlocker();
+        if (holder) {
+          chatMessage(`[ST] ${t("allianceScanLocked", { holder })}`);
+          return;
+        }
         chatMessage(`[ST] ${t("scanManualStarted")}`);
         this.scanAll({ manual: true });
       });
@@ -6221,8 +6256,10 @@ var ShockrTools = (() => {
       }
     }
     /** Automatic trigger: only when idle and not paused by the online status. */
-    _autoScan() {
-      if (!this.running || !this.idle.isIdle || this.online.isPaused) return;
+    async _autoScan() {
+      const allowed = () => this.running && this.idle.isIdle && !this.online.isPaused;
+      if (!allowed() || this._scanning) return;
+      if (scanBlocker() && !await waitForScanLock(allowed)) return;
       this.scanAll({ manual: false });
     }
     /** Scan all nearby FG objects. */
@@ -6239,6 +6276,7 @@ var ShockrTools = (() => {
       let loadMs = 0;
       let loadFailed = 0;
       let originalCityId = null;
+      let lastLoadedId = null;
       try {
         const cities2 = ClientLib.Data.MainData.GetInstance().get_Cities();
         originalCityId = cities2.get_CurrentCityId();
@@ -6267,6 +6305,7 @@ var ShockrTools = (() => {
           }
           const cities2 = ClientLib.Data.MainData.GetInstance().get_Cities();
           cities2.set_CurrentCityId(cityId);
+          lastLoadedId = cityId;
           const loadStart = Date.now();
           const city = await waitForCity(cityId);
           if (!city) {
@@ -6305,12 +6344,7 @@ var ShockrTools = (() => {
         console.error("[ST] LayoutScanner error:", e);
         chatMessage(`[ST] ${t("scanFailed", { error: e.message })}`);
       } finally {
-        if (originalCityId) {
-          try {
-            ClientLib.Data.MainData.GetInstance().get_Cities().set_CurrentCityId(originalCityId);
-          } catch {
-          }
-        }
+        restoreCity(originalCityId, lastLoadedId);
         this._scanning = false;
         releaseScanLock(this.name);
       }
@@ -6324,8 +6358,6 @@ var ShockrTools = (() => {
   var SCAN_INTERVAL_MS2 = 36e5;
   var PLAYER_INFO_DELAY_MS = 300;
   var PLAYER_INFO_TIMEOUT_MS = 1e4;
-  var LOCK_WAIT_MS = 5e3;
-  var LOCK_WAIT_MAX = 120;
   var scannedVersions2 = /* @__PURE__ */ new Map();
   var MAX_CACHED_VERSIONS2 = 500;
   var AllianceScanner = class {
@@ -6354,7 +6386,7 @@ var ShockrTools = (() => {
           chatMessage(`[ST] ${t("allianceScanInProgress")}`);
           return;
         }
-        const holder = scanLockHolder();
+        const holder = scanBlocker();
         if (holder) {
           chatMessage(`[ST] ${t("allianceScanLocked", { holder })}`);
           return;
@@ -6388,11 +6420,8 @@ var ShockrTools = (() => {
      */
     async _scanWhenFree() {
       const allowed = () => this.running && this.idle.isIdle && !this.online.isPaused;
-      if (!allowed()) return;
-      for (let i = 0; i < LOCK_WAIT_MAX && scanLockHolder(); i++) {
-        await sleep4(LOCK_WAIT_MS);
-        if (!allowed()) return;
-      }
+      if (!allowed() || this._scanning) return;
+      if (scanBlocker() && !await waitForScanLock(allowed)) return;
       this.scanAll({ manual: false });
     }
     /** Scan all bases of all alliance members. */
@@ -6409,6 +6438,7 @@ var ShockrTools = (() => {
       let loadMs = 0;
       let loadFailed = 0;
       let originalCityId = null;
+      let lastLoadedId = null;
       try {
         originalCityId = ClientLib.Data.MainData.GetInstance().get_Cities().get_CurrentCityId();
       } catch {
@@ -6430,6 +6460,7 @@ var ShockrTools = (() => {
           } catch {
           }
           cities2.set_CurrentCityId(cityId);
+          lastLoadedId = cityId;
           const loadStart = Date.now();
           const city = await waitForCity(cityId);
           if (!city) {
@@ -6468,12 +6499,7 @@ var ShockrTools = (() => {
         console.error("[ST] AllianceScanner error:", e);
         chatMessage(`[ST] ${t("allianceScanFailed", { error: e.message })}`);
       } finally {
-        if (originalCityId) {
-          try {
-            ClientLib.Data.MainData.GetInstance().get_Cities().set_CurrentCityId(originalCityId);
-          } catch {
-          }
-        }
+        restoreCity(originalCityId, lastLoadedId);
         this._scanning = false;
         releaseScanLock(this.name);
       }
@@ -18375,7 +18401,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.56.0";
+  var ST_VERSION = "5.56.1";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();

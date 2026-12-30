@@ -32,7 +32,7 @@
  *   - Moving onto an occupied cell swaps in the client, so placement runs in
  *     passes until every matched unit sits on its cell (max units + 2).
  * Fallback when a unit has no MoveBattleUnit: formation.MoveBattleUnit(id, x, y)
- * (the MehrStrom CY-Optimizer route) — not verified live in this script.
+ * (the route external optimizers use) — not verified live in this script.
  * Target id: get_CurrentForeignCityId(), else get_CurrentCity().get_Id()
  * (the reference uses the latter).
  */

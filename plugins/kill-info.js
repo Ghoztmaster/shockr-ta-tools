@@ -20,7 +20,7 @@
 import { chatMessage } from '../lib/main.js';
 import { t } from '../lib/i18n.js';
 
-const PANEL_ID = 'mehrstrom-killinfo-panel';
+const PANEL_ID = 'shockr-killinfo-panel';
 
 const RES_TIB = 2;
 const RES_CRY = 6;

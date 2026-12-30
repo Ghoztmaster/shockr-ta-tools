@@ -1,5 +1,22 @@
 # Changelog
 
+## [5.56.1] — 2026-12-29
+
+Userscript, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.
+
+### Scanslot gedeeld met andere scripts (`lib/scanner-util.js`)
+- LayoutScanner en AllianceScanner wisselden de huidige stad terwijl een ander script daarop aan het meten was. Het slot staat nu ook op de pagina (`window.__taCityLock`: naam van de houder, of null), zodat andere scripts het kunnen lezen en zetten; zonder zo'n script verandert er niets
+- Geen start zolang `window.__taRunActive()` waar is: een externe optimizer meldt daarmee een lopende simulatie
+- LayoutScanner wacht nu net als AllianceScanner tot 10 min op het slot, in plaats van de beurt een uur over te slaan; `/st scan` meldt wie er bezig is
+- Stad terugzetten alleen als de huidige stad nog de laatst gescande is (`restoreCity`): een keuze van de speler tijdens de scan blijft staan
+- TargetWatcher en WatchList slaan hun controle over zolang een ander script een doel laadt, zoals al bij de eigen scanners: dat doel bekijkt de speler niet zelf
+- Tests: `tests/scan-lock.test.mjs`
+
+### Neutrale namen
+- Id van het KillInfo-paneel is nu `shockr-killinfo-panel`; teksten en commentaar noemen andere scripts alleen nog in algemene zin
+- `dist/`: Basescanner AIO + Basic 1.11.1 (alleen logtekst en een interne functienaam)
+- `tests/neutral-names.test.mjs` bewaakt dit
+
 ## [5.56.0] — 2026-12-28
 
 Userscript + server + `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`. Daarnaast één keer het nginx-blok uit `docs/DEPLOY.md` §14.
@@ -100,13 +117,13 @@ Server (`server/attacks.py`, `server/static/loot.html`), `config/version.json` e
 Userscript, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.
 
 ### Globale `phe` (`lib/clientlib-patch.js`, `globalizePhe`)
-- Zoals de infernal wrapper: `window.phe = webfrontend.phe`. Sinds game 22.3 staat phe alleen nog onder `webfrontend`; scripts die een kale `phe.cnc.Util...` aanroepen (MehrStrom combat en CY optimizer, TAMap, en in het SoO-pack o.a. Attack Range, Auto Repair, BaseShare, CD Compass, PvP Quick Map, Chat Colorize, CityMoveInfoExtend) gooien zonder dat een ReferenceError
+- Zoals de infernal wrapper: `window.phe = webfrontend.phe`. Sinds game 22.3 staat phe alleen nog onder `webfrontend`; scripts die een kale `phe.cnc.Util...` aanroepen (externe optimizers, TAMap, en in het SoO-pack o.a. Attack Range, Auto Repair, BaseShare, CD Compass, PvP Quick Map, Chat Colorize, CityMoveInfoExtend) gooien zonder dat een ReferenceError
 - Start als eerste stap van de opstart, vóór het wachten op de game, zodat phe zo vroeg mogelijk globaal is: elke 100 ms kijken of `webfrontend.phe` er is
 - Max-retry: na 200 pogingen (20 s, dezelfde grens als het wachten op de game) stopt de poll. Is phe dan niet gezet, dan meldt de chat `[ST] ⚠ Patch failed: phe`. Is de game klaar maar phe er na 1 s nog niet, dan gaat de rest van de opstart gewoon door (de melding volgt)
 - Bestaat er al een globale `phe` (de game zelf, of de wrapper staat nog aan), dan blijft die staan
 
 ### `System = $I` / `SharedLib = $I`: bewust niet
-- Nagekeken in het SoO-pack, MehrStrom (`tampermonkey/`, `reference/`), TAMap, TABS en Shockr zelf: `System.` en `SharedLib.` komen alleen voor in commentaar (C#-signaturen als `System.Int32`) en in logtekst van de wrappers. Geen enkel script gebruikt ze in code, dus geen extra globals
+- Nagekeken in het SoO-pack, externe optimizers, TAMap, TABS en Shockr zelf: `System.` en `SharedLib.` komen alleen voor in commentaar (C#-signaturen als `System.Int32`) en in logtekst van de wrappers. Geen enkel script gebruikt ze in code, dus geen extra globals
 
 ### Tests
 - `tests/clientlib-patch.test.mjs`: phe wordt gezet, wacht tot `webfrontend.phe` verschijnt, bestaande `phe` blijft, stopt na `maxAttempts`
@@ -737,7 +754,7 @@ Userscript + statische info-pagina (geen API-wijziging). Deploy op de VPS volgen
   - **Totaal = research + tib + crystal + credits** (Maelstrom `Total`). Eerdere build telde research niet mee - dat was het enige echte verschil in de vergelijking (329.2k vs 218.4k). De vier losse waarden waren al gelijk: in het origineel staat het icoon vóór het getal en is de eerste kolom Research (110.8k), niet Tiberium
   - target = `get_Cities().get_CurrentCity()`; null tot het spel de selectie geladen heeft, en hij moet op de geselecteerde positie staan (anders is het nog het vorige target)
 - Lijsten lezen - **niet** via MHTools' key-zoektocht: in de huidige client staan de `{c, d}`-lijsten op het city-object zelf, en `get_CityBuildingsData()` bevat alleen een telling (`{c: 3, d: {2: 1, 5: 2, 29: 5}}`, live gemeten):
-  - verdediging: `get_CityUnitsData().get_DefenseUnits()` (publieke getter, live geverifieerd in MehrStrom), anders de gepatchte `$DefenseUnits`
+  - verdediging: `get_CityUnitsData().get_DefenseUnits()` (publieke getter, live geverifieerd), anders de gepatchte `$DefenseUnits`
   - gebouwen: `city.get_Buildings()` als die bestaat, anders MHTools' regel (eerste element heeft `get_UnitLevelRepairRequirements()` en geen `GetUnitGroupType`) op de velden van het city-object zelf, daarna op `get_CityBuildingsData()`
   - geen patch op `ClientLib.Data.City.prototype`
 - MHTools rekent opnieuw in `onCitiesChange` van het widget (overschrijft die methode); Shockr luistert naar hetzelfde Cities-`Change`-event, zonder het widget te patchen, en kijkt daarnaast elke 500 ms opnieuw (max 10 s) zolang er "Calculating resources..." staat
@@ -761,7 +778,7 @@ Geen server-wijziging. Deploy op de VPS volgens de nieuwe staande regel: `git pu
 - Niet live geverifieerd: het kindpad in de huidige client, de knop/vinkje-posities, en `GetResourceMaxStorage` (onleesbaar = geen begrenzing, de server beslist). Tests: `tests/transfer-all.test.mjs`
 
 ### Roadmap
-- `config/roadmap.json` vervangen door de huidige Shockr-roadmap (gepland v5.21.0-v5.23.0, ideeën: Resource overflow alarm en Loot efficiency dashboard; v5.20.0 zelf, Sector progress en POI Analyser / Real POI Bonus staan er niet in - die zijn geleverd). De twee oude items (MehrStrom-scanner, Alliance War Dashboard) zijn eruit
+- `config/roadmap.json` vervangen door de huidige Shockr-roadmap (gepland v5.21.0-v5.23.0, ideeën: Resource overflow alarm en Loot efficiency dashboard; v5.20.0 zelf, Sector progress en POI Analyser / Real POI Bonus staan er niet in - die zijn geleverd). De twee oude items (een externe scanner, Alliance War Dashboard) zijn eruit
 - `tests/test_siteinfo.py` vergelijkt de roadmap nu met het bestand zelf in plaats van een vast aantal items
 
 ### Deploy-regel
@@ -777,7 +794,7 @@ Puur client-side, geen server-wijziging.
   - Game-vensters (qx Window, klasse `webfrontend.*`): verplaatsbaar gemaakt als het spel dat uit had staan; positie na het slepen per vensterklasse onthouden en bij heropenen hersteld
   - Menu-overlays: slepen aan de kopstrook (bovenste 40 px, pas vanaf 4 px beweging, dus een klik op een knop in de kop blijft een klik); verschoven met een CSS-transform, waar de qx-layout niet aan komt. Offset per overlay-klasse onthouden
 - Geen game-code gepatcht: het origineel vervangt een geobfusceerde app-methode (regex op de broncode van `switchMenuOverlay`) en `MenuOverlayWidget.prototype.centerPosition`. Shockr scant elke seconde de root/desktop-kinderen en hangt alleen listeners op; uitschakelen haalt alles weg, zet de movable-vlag terug en zet overlays terug op hun plek
-- Nooit aangeraakt: wereldkaart, tooltips, hoofdmenu, en vensters van andere scripts (TABS, MehrStrom - klasse niet `webfrontend.*`)
+- Nooit aangeraakt: wereldkaart, tooltips, hoofdmenu, en vensters van andere scripts (zoals TABS - klasse niet `webfrontend.*`)
 - Posities in Shockr's config (localStorage, `MovableMenu.positions`, max 60), geklemd zodat een venster altijd bereikbaar blijft
 - Bij het eerste openen van een venster kan het tot 1 s op de standaardplek staan voordat het naar de onthouden plek springt (de scan); daarna direct
 - Na uitschakelen blijven vensters die het spel zelf al verplaatsbaar maakt gewoon verplaatsbaar (zo levert het spel ze)
@@ -854,7 +871,7 @@ Puur client-side, geen server-wijziging.
 
 ### Wavy (nieuw, `wavy`, standaard aan)
 - Vervangt TA Wavy. Onderaan het info-paneel van het geselecteerde object (dezelfde zes widgets als TA Wavy): "Forgotten bases within attack range: 34 (31) · 2 waves" + "Levels: 2×31, 2×30, 4×29, 1×28"
-- Telregel van TA Wavy zelf: alleen Forgotten-BASES (geen camps/outposts; een verslagen base is een ruïne en telt niet), euclidisch binnen `get_MaxAttackDistance()`; waves uit het aantal binnen het afgeronde bereik (tussen haakjes): ≤21 → 1, ≤31 → 2, ≤41 → 3, ≤51 → 4, anders 5 - gelijk aan de MehrStrom-drempels. Cache per positie 30 s
+- Telregel van TA Wavy zelf: alleen Forgotten-BASES (geen camps/outposts; een verslagen base is een ruïne en telt niet), euclidisch binnen `get_MaxAttackDistance()`; waves uit het aantal binnen het afgeronde bereik (tussen haakjes): ≤21 → 1, ≤31 → 2, ≤41 → 3, ≤51 → 4, anders 5 - live geverifieerde drempels. Cache per positie 30 s
 - Afstandslijnen: TA Wavy tekent die niet; eigen ontwerp - zolang een info-paneel open is op de wereldkaart een cyaan stippellijn van het geselecteerde object naar elke eigen base binnen 50 cellen, met de afstand
 - Niet overgenomen: TA Wavy's hook die verdedigingsrapporten als gelezen markeert (Shockr raakt de inbox niet aan) en de verplaats-modus-weergave
 - Tests: `tests/wavy.test.mjs`

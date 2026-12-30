@@ -124,7 +124,7 @@ window.addEventListener = function(a, b, c) {
 This silently breaks any other script or game code that registers an `unload` handler. The intent is to prevent a slow `_onNativeUnload` destroy cycle, but the implementation is a global side-effect.
 
 **Impact**
-Other userscripts (MaelstromTools, MehrStrom, etc.) that rely on `unload` for cleanup will silently lose their handler. Data-saving on tab close may fail.
+Other userscripts (MaelstromTools, external optimizers, etc.) that rely on `unload` for cleanup will silently lose their handler. Data-saving on tab close may fail.
 
 **Expected behavior**
 Patch only the specific qooxdoo `_onNativeUnload` handler, not the entire `addEventListener` API.

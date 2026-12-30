@@ -14,6 +14,7 @@
  * - 100 ms between base scans on the world map, 2 s in any other view
  *   (there set_CurrentCityId swaps the displayed base - avoids flicker)
  * - Skips if player is in a base/battle view
+ * - Waits while another scanner (AllianceScanner, another script) uses the current city
  *
  * Config keys:
  *   api.url  — server URL (e.g. https://packetlab.nl/shockr)
@@ -22,7 +23,7 @@
 import { chatMessage } from '../lib/main.js';
 import { t } from '../lib/i18n.js';
 import { getAllNearbyObjects, waitForCity } from '../lib/city-util.js';
-import { extractScan, scanDelayMs, acquireScanLock, releaseScanLock } from '../lib/scanner-util.js';
+import { extractScan, scanDelayMs, acquireScanLock, releaseScanLock, scanBlocker, waitForScanLock, restoreCity } from '../lib/scanner-util.js';
 
 const SCAN_INTERVAL_MS = 3600000; // re-scan every 60 minutes when idle
 
@@ -55,6 +56,11 @@ export class LayoutScanner {
             }
             if (this._scanning) {
                 chatMessage(`[ST] ${t('scanInProgress')}`);
+                return;
+            }
+            const holder = scanBlocker();
+            if (holder) {
+                chatMessage(`[ST] ${t('allianceScanLocked', { holder })}`);
                 return;
             }
             chatMessage(`[ST] ${t('scanManualStarted')}`);
@@ -94,8 +100,10 @@ export class LayoutScanner {
     }
 
     /** Automatic trigger: only when idle and not paused by the online status. */
-    _autoScan() {
-        if (!this.running || !this.idle.isIdle || this.online.isPaused) return;
+    async _autoScan() {
+        const allowed = () => this.running && this.idle.isIdle && !this.online.isPaused;
+        if (!allowed() || this._scanning) return;
+        if (scanBlocker() && !await waitForScanLock(allowed)) return;
         this.scanAll({ manual: false });
     }
 
@@ -117,6 +125,7 @@ export class LayoutScanner {
 
         // Remember current city so we can restore it after scanning
         let originalCityId = null;
+        let lastLoadedId = null;
         try {
             const cities = ClientLib.Data.MainData.GetInstance().get_Cities();
             originalCityId = cities.get_CurrentCityId();
@@ -156,6 +165,7 @@ export class LayoutScanner {
                 // Load city data
                 const cities = ClientLib.Data.MainData.GetInstance().get_Cities();
                 cities.set_CurrentCityId(cityId);
+                lastLoadedId = cityId;
 
                 const loadStart = Date.now();
                 const city = await waitForCity(cityId);
@@ -203,11 +213,7 @@ export class LayoutScanner {
             chatMessage(`[ST] ${t('scanFailed', { error: e.message })}`);
         } finally {
             // Restore original city view
-            if (originalCityId) {
-                try {
-                    ClientLib.Data.MainData.GetInstance().get_Cities().set_CurrentCityId(originalCityId);
-                } catch { /* ignore */ }
-            }
+            restoreCity(originalCityId, lastLoadedId);
             // window.__stScannerActive = false;
             this._scanning = false;
             releaseScanLock(this.name);

@@ -15,8 +15,8 @@
  *
  * Triggers:
  *   1. Units, right after an own attack: a pass-through observer on
- *      CommunicationManager.SendCommand / SendSimpleCommand (the same route
- *      MehrStrom's battle-intent logger uses) sees "InvokeBattle" and remembers
+ *      CommunicationManager.SendCommand / SendSimpleCommand (read only)
+ *      sees "InvokeBattle" and remembers
  *      the attacking base (`battleSetup.a`, else the current own base).
  *   2. Buildings, after an attack ON a base: every ALERT_POLL_MS the game's own
  *      under-attack flag `city.get_isAlerted()` (the flag PvpAlert reads; read
@@ -32,7 +32,7 @@
  *
  * Never:
  *   - while the attack screen is open (Vis.Mode.CombatSetup): a repair in the
- *     middle of a TABS / MehrStrom simulation would change its numbers;
+ *     middle of a TABS or other simulation would change its numbers;
  *   - on a base with get_IsLocked() (lockdown) or, for buildings, while it is
  *     still under attack (get_isAlerted()).
  *

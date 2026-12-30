@@ -26,8 +26,8 @@
  * adds listeners - all removed again on stop.
  *
  * Never touched: the world map, tooltips (qx PopUp, not a window), the main
- * menu bar, and windows of other scripts (class not webfrontend.*, e.g. TABS,
- * MehrStrom - they keep their own position logic).
+ * menu bar, and windows of other scripts (class not webfrontend.*, e.g. TABS
+ * - they keep their own position logic).
  * Positions live in Shockr's config (localStorage), key MovableMenu.positions.
  */
 import { t } from '../lib/i18n.js';

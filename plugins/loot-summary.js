@@ -128,7 +128,7 @@ export function possibleAttacks(available, cp) {
     return cp > 0 && Number.isFinite(available) ? Math.floor(available / cp) : null;
 }
 
-/** Defence units of a city: the public get_DefenseUnits() (MehrStrom-verified), else the patched $DefenseUnits. */
+/** Defence units of a city: the public get_DefenseUnits() (verified live), else the patched $DefenseUnits. */
 export function defenceUnits(city) {
     const ud = city.get_CityUnitsData();
     if (!ud) return null;

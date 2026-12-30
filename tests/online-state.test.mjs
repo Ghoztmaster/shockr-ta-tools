@@ -192,6 +192,9 @@ async function loadWithFakeScanUtils() {
                          export function acquireScanLock(o) { if (holder) return false; holder = o; return true; }
                          export function releaseScanLock(o) { if (holder === o) holder = null; }
                          export function scanLockHolder() { return holder; }
+                         export function scanBlocker() { return holder; }
+                         export async function waitForScanLock() { return !holder; }
+                         export function restoreCity() {}
                          export function scanDelayMs() { return 0; }`,
         main: 'export function chatMessage() {}',
     };

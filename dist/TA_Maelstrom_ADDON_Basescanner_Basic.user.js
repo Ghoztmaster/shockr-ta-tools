@@ -4,7 +4,7 @@
 // @updateURL   https://github.com/Ghoztmaster/shockr-ta-tools/raw/main/dist/TA_Maelstrom_ADDON_Basescanner_Basic.user.js
 // @downloadURL https://github.com/Ghoztmaster/shockr-ta-tools/raw/main/dist/TA_Maelstrom_ADDON_Basescanner_Basic.user.js
 // @match       https://*.alliances.commandandconquer.com/*/index.aspx*
-// @version     1.11.0
+// @version     1.11.1
 // @author      BlinDManX
 // @contributor leo7044 (https://github.com/leo7044)
 // @contributor AlkalyneD4 Patch 19.3 fix
@@ -19,7 +19,7 @@
   // lib/basescanner.js
   function runBasescanner(options) {
     options = options || {};
-    window.__msbs_version = "1.11.0" + (options.growthRate ? " AIO" : "");
+    window.__msbs_version = "1.11.1" + (options.growthRate ? " AIO" : "");
     function createMaelstromTools_Basescanner() {
       qx.Class.define("AIORowR", {
         extend: qx.ui.table.rowrenderer.Default,
@@ -4642,18 +4642,18 @@
       var state = msReadOnlineState();
       if (state === null && !msOnline.warned) {
         msOnline.warned = true;
-        console.warn("[mehrstrom-baselayout] online-status niet leesbaar - scanner niet gepauzeerd");
+        console.warn("[basescanner] online-status niet leesbaar - scanner niet gepauzeerd");
       }
       var paused = state === 1;
       var changed = paused !== msOnline.paused;
       if (changed) {
         msOnline.paused = paused;
         if (paused) {
-          console.log("[mehrstrom-baselayout] gepauzeerd (speler online)");
+          console.log("[basescanner] gepauzeerd (speler online)");
           if (msOnline.manual && Date.now() - msOnline.manualAt > MS_MANUAL_GRACE_MS) msOnline.manual = false;
         } else {
           var why = state === null ? "status onbekend" : "speler " + (MS_ONLINE_STATE_NAMES[state] || state);
-          console.log("[mehrstrom-baselayout] hervat (" + why + ")");
+          console.log("[basescanner] hervat (" + why + ")");
         }
       }
       var gui = msScannerGui();
@@ -4662,7 +4662,7 @@
       if (msOnline.manual && !gui.ZH && msButtonLabel(gui) !== "Pause") msOnline.manual = false;
       if (paused) {
         if (gui.ZH && !msOnline.manual) {
-          if (!changed) console.log("[mehrstrom-baselayout] scan gepauzeerd (speler online)");
+          if (!changed) console.log("[basescanner] scan gepauzeerd (speler online)");
           gui.ZH = false;
           msOnline.resumeScan = true;
         }
@@ -4673,7 +4673,7 @@
           try {
             gui.FE();
           } catch (e) {
-            console.debug("[mehrstrom-baselayout] hervatten mislukt: ", e);
+            console.debug("[basescanner] hervatten mislukt: ", e);
           }
         }
       }
@@ -4685,11 +4685,11 @@
         try {
           msOnlineCheck();
         } catch (e) {
-          console.debug("[mehrstrom-baselayout] online-check: ", e);
+          console.debug("[basescanner] online-check: ", e);
         }
       }, MS_ONLINE_POLL_MS);
     }
-    window.mehrstromBasescannerOnlineCheck = msOnlineCheck;
+    window.taBasescannerOnlineCheck = msOnlineCheck;
     function MaelstromTools_Basescanner_checkIfLoaded() {
       try {
         if (typeof qx != "undefined" && typeof MaelstromTools != "undefined") {
@@ -4697,7 +4697,7 @@
           try {
             msOnlineStart();
           } catch (e) {
-            console.debug("[mehrstrom-baselayout] online-watcher: ", e);
+            console.debug("[basescanner] online-watcher: ", e);
           }
         } else {
           window.setTimeout(MaelstromTools_Basescanner_checkIfLoaded, 1e3);
@@ -4716,7 +4716,7 @@
     try {
       var MaelstromScript_Basescanner = document.createElement("script");
       var bootstrap = function() {
-        window.__msbs_version = "1.11.0";
+        window.__msbs_version = "1.11.1";
         runBasescanner({ growthRate: false });
       };
       MaelstromScript_Basescanner.textContent = runBasescanner.toString() + "\n(" + bootstrap.toString() + ")();";

@@ -14,7 +14,7 @@
  *   resumes on Away/Offline. Manual /st scanalliance is never paused
  * - Restores original city view after scanning
  * - 100 ms between base scans on the world map, 2 s in any other view
- * - Shares a scan lock with LayoutScanner (both switch the city view)
+ * - Shares a scan lock with LayoutScanner and other scripts (all switch the city view)
  *
  * Member bases are fetched with the GetPublicPlayerInfo server command,
  * which returns the player's cities as data.c[] = { i: cityId, n, x, y }.
@@ -26,13 +26,11 @@
 import { chatMessage } from '../lib/main.js';
 import { t } from '../lib/i18n.js';
 import { waitForCity } from '../lib/city-util.js';
-import { extractScan, scanDelayMs, acquireScanLock, releaseScanLock, scanLockHolder } from '../lib/scanner-util.js';
+import { extractScan, scanDelayMs, acquireScanLock, releaseScanLock, scanBlocker, waitForScanLock, restoreCity } from '../lib/scanner-util.js';
 
 const SCAN_INTERVAL_MS = 3600000; // re-scan every 60 minutes when idle
 const PLAYER_INFO_DELAY_MS = 300; // pacing between GetPublicPlayerInfo calls
 const PLAYER_INFO_TIMEOUT_MS = 10000;
-const LOCK_WAIT_MS = 5000;        // idle scan: re-check a held scan lock every 5s
-const LOCK_WAIT_MAX = 120;        // ... for at most 10 minutes
 
 /** Local version cache to avoid re-scanning identical bases. */
 const scannedVersions = new Map();
@@ -65,7 +63,7 @@ export class AllianceScanner {
                 chatMessage(`[ST] ${t('allianceScanInProgress')}`);
                 return;
             }
-            const holder = scanLockHolder();
+            const holder = scanBlocker();
             if (holder) {
                 chatMessage(`[ST] ${t('allianceScanLocked', { holder })}`);
                 return;
@@ -105,11 +103,8 @@ export class AllianceScanner {
      */
     async _scanWhenFree() {
         const allowed = () => this.running && this.idle.isIdle && !this.online.isPaused;
-        if (!allowed()) return;
-        for (let i = 0; i < LOCK_WAIT_MAX && scanLockHolder(); i++) {
-            await sleep(LOCK_WAIT_MS);
-            if (!allowed()) return;
-        }
+        if (!allowed() || this._scanning) return;
+        if (scanBlocker() && !await waitForScanLock(allowed)) return;
         this.scanAll({ manual: false });
     }
 
@@ -130,6 +125,7 @@ export class AllianceScanner {
 
         // Remember current city so we can restore it after scanning
         let originalCityId = null;
+        let lastLoadedId = null;
         try {
             originalCityId = ClientLib.Data.MainData.GetInstance().get_Cities().get_CurrentCityId();
         } catch { /* ignore */ }
@@ -156,6 +152,7 @@ export class AllianceScanner {
 
                 // Load city data
                 cities.set_CurrentCityId(cityId);
+                lastLoadedId = cityId;
                 const loadStart = Date.now();
                 const city = await waitForCity(cityId);
                 if (!city) { loadFailed++; continue; }
@@ -202,11 +199,7 @@ export class AllianceScanner {
             chatMessage(`[ST] ${t('allianceScanFailed', { error: e.message })}`);
         } finally {
             // Restore original city view
-            if (originalCityId) {
-                try {
-                    ClientLib.Data.MainData.GetInstance().get_Cities().set_CurrentCityId(originalCityId);
-                } catch { /* ignore */ }
-            }
+            restoreCity(originalCityId, lastLoadedId);
             this._scanning = false;
             releaseScanLock(this.name);
         }

@@ -1,8 +1,29 @@
 {
-  "version": "5.56.0",
-  "date": "2026-12-28",
+  "version": "5.56.1",
+  "date": "2026-12-29",
   "important": false,
   "changelog": [
+    {
+      "version": "5.56.1",
+      "date": "2026-12-29",
+      "changes": {
+        "en": [
+          "Background scans (layouts, alliance bases) no longer run at the same time as a scan or simulation of another script; they wait and start by themselves",
+          "After a scan the base you selected in the meantime stays selected",
+          "/st scan tells you when another scan is still busy"
+        ],
+        "de": [
+          "Hintergrund-Scans (Layouts, Allianzbasen) laufen nicht mehr gleichzeitig mit einem Scan oder einer Simulation eines anderen Scripts; sie warten und starten von selbst",
+          "Nach einem Scan bleibt die Basis ausgewählt, die du inzwischen angeklickt hast",
+          "/st scan meldet, wenn noch ein anderer Scan läuft"
+        ],
+        "nl": [
+          "Achtergrondscans (layouts, alliantiebases) lopen niet meer tegelijk met een scan of simulatie van een ander script; ze wachten en starten vanzelf",
+          "Na een scan blijft de basis geselecteerd die je intussen aanklikte",
+          "/st scan meldt het als er nog een andere scan loopt"
+        ]
+      }
+    },
     {
       "version": "5.56.0",
       "date": "2026-12-28",
@@ -87,30 +108,6 @@
         "nl": [
           "Fix: aanvallen op Infected Camps worden nu echt gelogd - rapporten nummeren ze 10, niet 7 (in de game gecontroleerd)",
           "Nieuw: /st attacks backfill leest tot 500 rapporten terug en logt gemiste aanvallen van de afgelopen 7 dagen, zoals de Infected Camp-aanvallen van vóór deze update"
-        ]
-      }
-    },
-    {
-      "version": "5.53.2",
-      "date": "2026-12-18",
-      "changes": {
-        "en": [
-          "Attack Tracker now logs attacks on Infected Camps (target type infected); attacks from the last days are picked up after the update",
-          "Infected Camps can be claimed on the WatchList and show up in MapLabels",
-          "Loot and War page: Infected as its own type, with its own option in the Type filter",
-          "CampTracker: spawn alert names an Infected Camp correctly instead of Outpost"
-        ],
-        "de": [
-          "Attack Tracker meldet jetzt Angriffe auf Infizierte Camps (Zieltyp infected); Angriffe der letzten Tage kommen nach dem Update nach",
-          "Infizierte Camps lassen sich auf der WatchList reservieren und erscheinen in MapLabels",
-          "Loot- und War-Seite: Infiziert als eigener Typ, mit eigener Option im Typ-Filter",
-          "CampTracker: Spawn-Meldung nennt ein Infiziertes Camp korrekt statt Outpost"
-        ],
-        "nl": [
-          "Attack Tracker logt nu aanvallen op Infected Camps (targettype infected); aanvallen van de afgelopen dagen komen na de update alsnog binnen",
-          "Infected Camps zijn te claimen op de WatchList en verschijnen in MapLabels",
-          "Loot- en War-pagina: Geïnfecteerd als eigen type, met een eigen optie in het Type-filter",
-          "CampTracker: spawn-melding noemt een Infected Camp nu correct i.p.v. Outpost"
         ]
       }
     }

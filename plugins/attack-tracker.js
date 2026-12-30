@@ -7,8 +7,8 @@
  * On by default; needs api.url + `/st register` (same config as the scanner).
  * Off: `/st plugin disable attack-tracker`.
  *
- * Source: the player's own combat reports, read-only (same route as the
- * MehrStrom ReportLogger; GAME_CLIENT_API §12, verified live 2026-09-10):
+ * Source: the player's own combat reports, read-only (route
+ * verified live 2026-09-10):
  *   GetReportHeaderAll {type: 1}            — own attacks (EPlayerReportType.CombatOffense), newest first
  *     h.i report id · h.t time (ms) · h.tp EReportType (2 = NPCRaid = Forgotten, 1 = PvP)
  *     h.s won · h.ad.cr outcome (1 = target destroyed) · h.obi target city id · h.bi own base id
