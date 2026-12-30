@@ -218,9 +218,9 @@
       "nl": "Plunderpaneel voor de geselecteerde Forgotten-base"
     },
     "long": {
-      "en": "Type /st plunder to open a panel with the tiberium and crystal loot per defense unit of the selected Forgotten base, plus the total. Pure game-data calculation: no polling and no listeners on the game.",
-      "de": "Mit /st plunder öffnet sich ein Panel mit der Tiberium- und Kristall-Beute pro Verteidigungseinheit der gewählten Forgotten-Basis, plus Summe. Reine Spieldaten-Berechnung: kein Polling, keine Listener am Spiel.",
-      "nl": "Met /st plunder opent een paneel met de tiberium- en crystal-buit per verdedigingsunit van de geselecteerde Forgotten-base, plus het totaal. Pure berekening uit de gamedata: geen polling en geen listeners op de game."
+      "en": "Type /st plunder to open a panel with the loot per resource (tiberium, crystal, credits, research) per defense unit of the selected Forgotten base, plus the total. Pure game-data calculation: no polling and no listeners on the game.",
+      "de": "Mit /st plunder öffnet sich ein Panel mit der Beute pro Ressource (Tiberium, Kristall, Credits, Forschung) pro Verteidigungseinheit der gewählten Forgotten-Basis, plus Summe. Reine Spieldaten-Berechnung: kein Polling, keine Listener am Spiel.",
+      "nl": "Met /st plunder opent een paneel met de buit per resource (tiberium, crystal, credits, research) per verdedigingsunit van de geselecteerde Forgotten-base, plus het totaal. Pure berekening uit de gamedata: geen polling en geen listeners op de game."
     }
   },
   {
@@ -250,9 +250,9 @@
       "nl": "Plunderbare resources van een Forgotten-target in het infopaneel"
     },
     "long": {
-      "en": "Select a Forgotten camp, outpost or base on the world map and the info panel shows the lootable research, tiberium, crystal, credits and total, per CP and for the 2nd and 3rd run. Also the number of attacks possible from your current base.",
-      "de": "Wähle ein Forgotten-Camp, einen Außenposten oder eine Basis auf der Weltkarte und das Infofenster zeigt plünderbare Forschung, Tiberium, Kristall, Credits und Summe, pro KP und für den 2. und 3. Angriff. Dazu die Anzahl möglicher Angriffe von deiner aktuellen Basis.",
-      "nl": "Selecteer een Forgotten camp, outpost of base op de wereldkaart en het infopaneel toont de plunderbare research, tiberium, crystal, credits en het totaal, per CP en voor de 2e en 3e aanval. Ook het aantal mogelijke aanvallen vanaf je huidige base."
+      "en": "Select a Forgotten camp, outpost or base on the world map and the info panel shows the lootable tiberium, crystal, credits, research and total, per CP and for the 2nd and 3rd run. Also the number of attacks possible from your current base.",
+      "de": "Wähle ein Forgotten-Camp, einen Außenposten oder eine Basis auf der Weltkarte und das Infofenster zeigt plünderbares Tiberium, Kristall, Credits, Forschung und Summe, pro KP und für den 2. und 3. Angriff. Dazu die Anzahl möglicher Angriffe von deiner aktuellen Basis.",
+      "nl": "Selecteer een Forgotten camp, outpost of base op de wereldkaart en het infopaneel toont de plunderbare tiberium, crystal, credits, research en het totaal, per CP en voor de 2e en 3e aanval. Ook het aantal mogelijke aanvallen vanaf je huidige base."
     }
   },
   {

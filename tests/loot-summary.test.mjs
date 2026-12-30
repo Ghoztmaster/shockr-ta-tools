@@ -219,7 +219,7 @@ test('rankColor: neutral below 3 values, top third green, bottom third red', () 
 
 // ─── Panel ──────────────────────────────────────────────────────────
 
-test('table: identical to MHTools on screen - 110.8k under the tib icon, then crystal, credits, research, sum', async () => {
+test('table: every value under its own icon (5.56.2) - tib, crystal, credits, research, sum', async () => {
     const { instances: w, events } = fakeQx();
     fakeGame();
     const p = new mod.LootSummary({});
@@ -237,20 +237,20 @@ test('table: identical to MHTools on screen - 110.8k under the tib icon, then cr
     const iconPaths = r[1].filter(c => String(c.text).startsWith('/res/')).map(c => c.text.replace('/res/ui/common/', ''));
     assert.deepEqual(iconPaths, ['icn_res_tiberium.png', 'icn_res_chrystal.png', 'icn_res_dollar.png',
         'icn_res_research_mission.png', 'icn_build_slots.png'], 'Tib · Crystal · Credits · Research · Sum');
-    assert.deepEqual(values(r[1]), ['110,800', '97,981', '91,039', '29,341', '329,161']);
+    assert.deepEqual(values(r[1]), ['97,981', '91,039', '29,341', '110,800', '329,161']);
     assert.equal(r[2][0].text, 'per CP:');
     assert.equal(r[2][0].font, null, 'per CP is not bold at CP > 1 (Maelstrom)');
-    assert.deepEqual(values(r[2]), ['10,073', '8,907', '8,276', '2,667', '29,924']);
+    assert.deepEqual(values(r[2]), ['8,907', '8,276', '2,667', '10,073', '29,924']);
     assert.equal(r[3][0].text, '2nd run:');
-    assert.deepEqual(values(r[3]), ['5,036', '4,454', '4,138', '1,334', '14,962']);
+    assert.deepEqual(values(r[3]), ['4,454', '4,138', '1,334', '5,036', '14,962']);
     assert.equal(r[4][0].text, '3rd run:');
-    assert.deepEqual(values(r[4]), ['3,358', '2,969', '2,759', '889', '9,975']);
-    // Tib vs Crystal bar follows the on-screen icons: 110,800 (Tib icon) vs 97,981 (Crystal icon)
+    assert.deepEqual(values(r[4]), ['2,969', '2,759', '889', '3,358', '9,975']);
+    // Tib vs Crystal bar: 97,981 tiberium vs 91,039 crystal, research left out
     const bar = grid.kids.find(k => k.dom);
     assert.deepEqual(bar.pos, { row: 7, column: 2, colSpan: 9 }, 'bar under the loot rows');
     bar.fire('appear');
-    assert.match(bar.dom.style.background, /#8bc34a 0%, #8bc34a 53%, #4fc3f7 53%, #4fc3f7 100%/);
-    assert.deepEqual(r[6].map(c => [c.text, c.color]), [['T 53%', '#8bc34a'], ['C 47%', '#4fc3f7']]);
+    assert.match(bar.dom.style.background, /#8bc34a 0%, #8bc34a 52%, #4fc3f7 52%, #4fc3f7 100%/);
+    assert.deepEqual(r[6].map(c => [c.text, c.color]), [['T 52%', '#8bc34a'], ['C 48%', '#4fc3f7']]);
     assert.equal(r[7][0].text, '11 CP from Home');
     p.stop();
     assert.equal(w.RegionNPCCampStatusInfo.kids.length, 0, 'stop removes the section');

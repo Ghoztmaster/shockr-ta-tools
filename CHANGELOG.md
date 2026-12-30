@@ -1,5 +1,39 @@
 # Changelog
 
+## [5.57.0] — 2026-12-30
+
+Userscript, handleiding, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.
+
+Aanleiding: een Duitse speler liep vast op de serverkoppeling.
+
+### Registreren
+- `/st register` vraagt ook het serveradres als `api.url` niet is ingesteld, met de standaard-URL ingevuld (`lib/register-panel.js`); geldt ook voor "Ik heb mijn key nog". Het adres wordt alleen bewaard als de registratie lukt (`withServerUrl` in `lib/auto-enroll.js`), dus na een typefout vraagt het venster het opnieuw. Een `?code=` in het adres wordt niet opgeslagen
+- Chatregel na registratie: "Registriert ✓ – Schlüssel gespeichert" (en/nl vertaald), ook bij `?code=`
+- Venster, README en `docs/DEPLOY.md`: de code komt privé van de alliantieleider, niet uit de alliantiechat
+
+### Meldingen
+- LayoutScanner zonder koppeling: noemt koppelen en uitzetten, met link naar de gids in de taal van de speler (`lib/guide-link.js`). De oude tekst "kein Server eingerichtet" klopte niet: er is altijd een standaardserver, de persoonlijke sleutel ontbrak
+- AllianceScanner, TargetWatcher en WatchList: zelfde bewoording, zonder "zet eerst api.url"
+
+### Handleiding (`INSTALL_GUIDE.html`)
+- Stap 6: vier genummerde stappen met schermafbeelding (het echte venster, per taal) en wat `/st status` hoort te tonen; adres `#server`
+- Config-export: back-up voor jezelf, niet nodig om te koppelen, nooit versturen (de persoonlijke sleutel staat erin)
+- Verwijzingen naar "stap 5" wezen naar de checklist; nu stap 6
+- Tests: `tests/register-server.test.mjs`
+- NIET LIVE GEVERIFIEERD: venster en link in het spel
+
+## [5.56.2] — 2026-12-30
+
+Userscript, `config/version.json`, `config/announcements.json` en `config/plugins.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.
+
+### Loot per resource goed toegewezen
+- LootSummary (`plugins/loot-summary.js`): elke waarde onder zijn eigen icoon. De tabel nam sinds 5.21.0 het schermbeeld van MHTools over, dat één plek verschoven is: tib-icoon = RP, crystal = tib, credits = crystal, research = credits. Live bevestigd op een outpost (2026-12-29). Het totaal en de waarden zelf waren goed. MHTools ernaast toont nog wel de verschoven volgorde
+- Tib/Crystal-balk (sinds 5.53.1): vergelijkt nu `loot.tib` met `loot.cry`; dat was RP met tib
+- KillInfo (`/st plunder`): las `t` 2 als tiberium en 6 als crystal. Volgens `EResourceType` is 1 = tiberium, 2 = crystal, 3 = credits, 6 = research. Credits en research krijgen een kolom (en staan in de chatregel) als er iets van is, zodat de research die eerst onder Crystal stond zichtbaar blijft. Paneel 360 → 420 px
+- Nagelopen en al goed: STABS, AttackTracker, upgrade-berekening, resource- en productie-overzicht, Transfer All, de Loot-pagina en de Basescanners
+- Tests: `tests/loot-summary.test.mjs`, `tests/kill-info.test.mjs` (nieuw)
+- NIET LIVE GEVERIFIEERD: welke resources Forgotten-verdedigingsunits in `GAMEDATA` hebben (`rer`)
+
 ## [5.56.1] — 2026-12-29
 
 Userscript, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.

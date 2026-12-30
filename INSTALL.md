@@ -5,7 +5,7 @@
 ### Wat doet dit script?
 
 - **CampTracker** — genummerde markers bij nieuwe camps en outposts op de wereldkaart + chat-alert bij nieuwe spawns
-- **KillInfo** — plunder-paneel (Tib + Crystal per unit en totaal) bij het selecteren van een Forgotten base
+- **KillInfo** — plunder-paneel (tib, crystal, credits en research per unit en totaal) bij het selecteren van een Forgotten base
 - **PlayerStatus** — alliance-bases gekleurd op online-status: groen = online, geel = away, grijs = offline, rood = vijand
 
 ### Stap 1: Tampermonkey installeren
@@ -70,7 +70,7 @@ Bij die drie methodes wist Tampermonkey je instellingen én je API-key. Je moet 
 | Script laadt niet | Herlaad de game (F5). Check de console (F12) voor foutmeldingen |
 | Kleuren kloppen niet | PlayerStatus heeft 30 seconden nodig om te laden. Even wachten en de kaart verplaatsen |
 | Werkt niet na game-update | Meld het bij Ghozt — de game-client is geüpdatet en het script moet aangepast worden |
-| `[ST] no server configured` of key kwijt na een update | Je hebt het script via Tampermonkey → Importeren of door verwijderen en opnieuw installeren bijgewerkt. Daarbij wist Tampermonkey je instellingen en je API-key. Dit gebeurt niet bij de normale update (via het Tampermonkey-menu of door op de installatielink te klikken). **Oplossing:** `/st register`. Heb je een export-code van `/st config export`? Kies dan "Ik heb mijn key nog" en plak de key. Anders maak je een nieuwe key aan. **Voorkomen:** laat Tampermonkey zelf updaten, en doe na registratie één keer `/st config export` en bewaar de code. |
+| `[ST] ... nog niet gekoppeld aan de alliance-server` of key kwijt na een update | Je hebt het script via Tampermonkey → Importeren of door verwijderen en opnieuw installeren bijgewerkt. Daarbij wist Tampermonkey je instellingen en je API-key. Dit gebeurt niet bij de normale update (via het Tampermonkey-menu of door op de installatielink te klikken). **Oplossing:** `/st register`. Heb je een export-code van `/st config export`? Kies dan "Ik heb mijn key nog" en plak de key. Anders maak je een nieuwe key aan. **Voorkomen:** laat Tampermonkey zelf updaten, en doe na registratie één keer `/st config export` en bewaar de code. |
 
 ### Chat-commando's
 
@@ -94,7 +94,7 @@ Type in de in-game chat (alleen zichtbaar voor jou):
 ### Was macht dieses Script?
 
 - **CampTracker** — nummerierte Markierungen bei neuen Camps und Außenposten auf der Weltkarte + Chat-Alarm bei neuen Spawns
-- **KillInfo** — Plünder-Panel (Tib + Crystal pro Einheit und gesamt) beim Auswählen einer Forgotten-Basis
+- **KillInfo** — Plünder-Panel (Tib, Kristall, Credits und Forschung pro Einheit und gesamt) beim Auswählen einer Forgotten-Basis
 - **PlayerStatus** — Allianz-Basen farblich nach Online-Status: grün = online, gelb = abwesend, grau = offline, rot = Feind
 
 ### Schritt 1: Tampermonkey installieren
@@ -159,7 +159,7 @@ Bei diesen drei Wegen löscht Tampermonkey deine Einstellungen und deinen API-Ke
 | Script lädt nicht | Spiel neu laden (F5). Konsole prüfen (F12) auf Fehlermeldungen |
 | Farben stimmen nicht | PlayerStatus braucht 30 Sekunden zum Laden. Kurz warten und Karte verschieben |
 | Funktioniert nicht nach Game-Update | Melde es bei Ghozt — der Game-Client wurde aktualisiert und das Script muss angepasst werden |
-| `[ST] no server configured` oder Key weg nach einem Update | Du hast das Script über Tampermonkey → Importieren oder durch Löschen und Neuinstallieren aktualisiert. Dabei löscht Tampermonkey deine Einstellungen und deinen API-Key. Beim normalen Update (über das Tampermonkey-Menü oder den Installationslink) passiert das nicht. **Lösung:** `/st register`. Hast du einen Export-Code aus `/st config export`? Dann wähle "Ich habe meinen Key noch" und füge den Key ein. Sonst legst du einen neuen Key an. **Vorbeugen:** Tampermonkey selbst aktualisieren lassen und nach der Registrierung einmal `/st config export` machen und den Code aufbewahren. |
+| `[ST] ... noch nicht mit dem Allianz-Server verbunden` oder Key weg nach einem Update | Du hast das Script über Tampermonkey → Importieren oder durch Löschen und Neuinstallieren aktualisiert. Dabei löscht Tampermonkey deine Einstellungen und deinen API-Key. Beim normalen Update (über das Tampermonkey-Menü oder den Installationslink) passiert das nicht. **Lösung:** `/st register`. Hast du einen Export-Code aus `/st config export`? Dann wähle "Ich habe meinen Key noch" und füge den Key ein. Sonst legst du einen neuen Key an. **Vorbeugen:** Tampermonkey selbst aktualisieren lassen und nach der Registrierung einmal `/st config export` machen und den Code aufbewahren. |
 
 ### Chat-Befehle
 

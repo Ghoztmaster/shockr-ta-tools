@@ -96,7 +96,7 @@ Quick version:
 
 ### Connect to the alliance server
 
-The alliance plugins need the server and a personal key. Get the **enrollment code** from your alliance chat (it is never in the script or this repo) and type, in one go:
+The alliance plugins need the server and a personal key. Get the **enrollment code** privately from your alliance leader (never post it in the alliance chat; it is not in the script or this repo) and type, in one go:
 
 ```
 /st config set api.url https://packetlab.nl/shockr?code=YOUR_CODE
@@ -107,7 +107,7 @@ The code is split off the URL and used to register you right away; only the URL 
 Alternative, in two steps:
 
 1. `/st config set api.url https://packetlab.nl/shockr`
-2. `/st register` — a popup asks for the enrollment code
+2. `/st register` — a popup asks for the enrollment code (skipped step 1? It also asks for the server address, already filled in)
 
 **Lost the key but still have it from an export?** `/st register` → "I still have my key" → paste it. The key simply becomes active again in this browser. Registering again (e.g. new browser) gives you a new key and invalidates the old one. `/st status` shows whether you are registered.
 

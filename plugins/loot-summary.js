@@ -11,12 +11,12 @@
  * other widgets, so they never get the section), appended at the bottom like
  * Wavy and POI Analyser. Layout = MaelstromTools updateLoot /
  * createResourceLabels: a qx Grid(5, 5), white text, icon before each value,
- * columns Tiberium · Crystal · Credits · Research · Sum, values in MHTools'
- * on-screen assignment (see COLUMNS):
+ * columns Tiberium · Crystal · Credits · Research · Sum, each value under its
+ * own icon (see COLUMNS):
  *
  *   Possible attacks from this base (available CP): 14
- *   Lootable resources:  [T] 110.8k [C] 97,981 [$] 91,039 [R] 29,341 [Σ] 329.2k   (bold)
- *   per CP:              [T] 10,073 ...                                     (bold only at 1 CP)
+ *   Lootable resources:  [T] 97,981 [C] 91,039 [$] 29,341 [R] 110.8k [Σ] 329.2k   (bold)
+ *   per CP:              [T] 8,907 ...                                      (bold only at 1 CP)
  *   2nd run:             value / (2 × CP)
  *   3rd run:             value / (3 × CP)
  *   11 CP from <current base>                                               (Shockr extra)
@@ -48,8 +48,6 @@
  * Tib vs Crystal ratio bar: a horizontal gradient bar (green = Tib, blue =
  * Crystal) below the loot rows, with percentage labels "T 62%" / "C 38%".
  * Shows at a glance whether a target is Tib-heavy or Crystal-heavy.
- * Note: uses loot.rp (Tib icon) and loot.tib (Crystal icon) due to the
- * legacy MHTools COLUMNS icon mapping.
  *
  * KillInfo (/st plunder) is untouched: that is the per-unit breakdown in its
  * own panel; this is the summary in the game's info panel.
@@ -65,19 +63,17 @@ export const COLORS = { high: '#8bc34a', low: '#ef5350', mid: '#ffffff', muted: 
 /** MHTools' EResourceType translation (getLoots): 1 Tiberium, 2 Crystal, 3 Gold (credits), 6 ResearchPoints. */
 const LOOT_TYPES = { 1: 'tib', 2: 'cry', 3: 'cred', 6: 'rp' };
 /**
- * Columns as MHTools shows them in the game (work order: identical output to
- * MHTools, whatever the "correct" EResourceType mapping is): icons Tiberium ·
- * Crystal · Credits · Research, filled with MHTools' lootArray in its own
- * index order [RP, T, C, G] (calcResources: 0 = type 6, 1 = type 1, 2 = type 2,
- * 3 = type 3). So the tib icon shows MHTools' lootArray[0] (live: 110.8k on
- * the comparison camp, the value under MHTools' tib icon). key = loot field
- * shown, icon = column icon; total on the right.
+ * Columns: key = loot field shown, icon = column icon; total on the right.
+ * 5.56.2: every value under its own icon. Until 5.56.1 the table copied
+ * MHTools' screen, which fills the icons Tiberium · Crystal · Credits ·
+ * Research with [RP, T, C, G], one place off (confirmed live 2026-12-29 on an
+ * outpost: the tib icon showed the RP). MHTools itself still shows it that way.
  */
 export const COLUMNS = [
-    { key: 'rp', icon: 'ui/common/icn_res_tiberium.png' },
-    { key: 'tib', icon: 'ui/common/icn_res_chrystal.png' },
-    { key: 'cry', icon: 'ui/common/icn_res_dollar.png' },
-    { key: 'cred', icon: 'ui/common/icn_res_research_mission.png' },
+    { key: 'tib', icon: 'ui/common/icn_res_tiberium.png' },
+    { key: 'cry', icon: 'ui/common/icn_res_chrystal.png' },
+    { key: 'cred', icon: 'ui/common/icn_res_dollar.png' },
+    { key: 'rp', icon: 'ui/common/icn_res_research_mission.png' },
     { key: 'total', icon: 'ui/common/icn_build_slots.png' },
 ];
 
@@ -492,9 +488,8 @@ export class LootSummary {
             }
         }
         // ── Tib vs Crystal ratio bar ──────────────────────────────────
-        // NB: icon mapping is legacy (MHTools). Tib icon = loot.rp, Crystal icon = loot.tib
-        const tibVal = loot.rp || 0;   // value under the Tib icon
-        const cryVal = loot.tib || 0;  // value under the Crystal icon
+        const tibVal = loot.tib || 0;
+        const cryVal = loot.cry || 0;
         const tcTotal = tibVal + cryVal;
         if (tcTotal > 0) {
             row++;

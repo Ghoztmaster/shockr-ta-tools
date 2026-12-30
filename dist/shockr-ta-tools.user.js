@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.56.1
+// @version         5.57.0
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -105,7 +105,7 @@ var ShockrTools = (() => {
   var define_ST_PLUGIN_SHORT_default = { AllianceScanner: { en: "Scans the bases of your alliance members", de: "Scannt die Basen deiner Allianzmitglieder", nl: "Scant de bases van je alliance-leden" }, ArmyOverview: { en: "Base, defense, army and repair charges of every base in one panel", de: "Basis, Verteidigung, Armee und Reparaturladungen jeder Basis in einem Panel", nl: "Base, defense, leger en repair charges van elke base in \xE9\xE9n paneel" }, AttackRange: { en: "Attack range circle around your own bases", de: "Angriffsreichweite als Kreis um deine eigenen Basen", nl: "Aanvalsbereik als cirkel rond je eigen bases" }, AttackTracker: { en: "Logs your attacks on Forgotten targets", de: "Meldet deine Angriffe auf Forgotten-Ziele", nl: "Meldt je aanvallen op Forgotten-targets" }, AutoCollect: { en: "Collects the resource packages of all your bases automatically", de: "Sammelt die Ressourcenpakete aller deiner Basen automatisch ein", nl: "Verzamelt de resource-pakketten van al je bases automatisch" }, AutoRepair: { en: "Repairs damaged units right after every attack", de: "Repariert besch\xE4digte Einheiten direkt nach jedem Angriff", nl: "Repareert beschadigde units direct na elke aanval" }, BaseInfo: { en: "Offense/defense level and number at player bases", de: "Offensiv-/Defensivlevel und Nummer an Spielerbasen", nl: "Offense-/defense-level en nummer bij spelerbases" }, BaseStatus: { en: "One panel with cooldown, protection, alert and support weapon of every base", de: "Ein Panel mit Cooldown, Schutz, Alarm und Unterst\xFCtzungswaffe jeder Basis", nl: "E\xE9n paneel met cooldown, protection, alert en support weapon van elke base" }, CampTracker: { en: "FG base markers on the world map", de: "FG-Basen-Markierungen auf der Weltkarte", nl: "FG-base markers op de wereldkaart" }, ChatHelper: { en: "Clickable coordinates, BB-code shortcuts and contacts in chat", de: "Anklickbare Koordinaten, BB-Code-K\xFCrzel und Kontakte im Chat", nl: "Klikbare co\xF6rdinaten, BB-code-sneltoetsen en contacten in de chat" }, ChatManager: { en: "Chat: close at start, longer history, your name highlighted, links clickable", de: "Chat: beim Start schlie\xDFen, l\xE4ngerer Verlauf, dein Name hervorgehoben, Links anklickbar", nl: "Chat: dichtklappen bij opstarten, langere geschiedenis, je naam gemarkeerd, links klikbaar" }, FormationSaver: { en: "Save attack formations by name and load them back", de: "Angriffsformationen unter einem Namen speichern und laden", nl: "Aanvalsformaties op naam opslaan en terugladen" }, GhoztWatch: { en: "Follow enemy players over time, with chat alerts", de: "Feindliche Spieler \xFCber Zeit verfolgen, mit Chat-Meldungen", nl: "Vijandelijke spelers over tijd volgen, met chatmeldingen" }, KillInfo: { en: "Plunder panel for the selected Forgotten base", de: "Pl\xFCnder-Panel f\xFCr die gew\xE4hlte Forgotten-Basis", nl: "Plunderpaneel voor de geselecteerde Forgotten-base" }, LayoutScanner: { en: "Scans nearby Forgotten base layouts for the alliance", de: "Scannt Layouts naher Forgotten-Basen f\xFCr die Allianz", nl: "Scant layouts van Forgotten-bases in de buurt voor de alliance" }, LootSummary: { en: "Lootable resources of a Forgotten target in the info panel", de: "Pl\xFCnderbare Ressourcen eines Forgotten-Ziels im Infofenster", nl: "Plunderbare resources van een Forgotten-target in het infopaneel" }, MapLabels: { en: "Who views, claimed or attacked a Forgotten target", de: "Wer ein Forgotten-Ziel ansieht, reserviert oder angegriffen hat", nl: "Wie een Forgotten-target bekijkt, claimde of aanviel" }, MarkerNav: { en: "List of your map markers, click to jump to one", de: "Liste deiner Kartenmarkierungen, Klick springt hin", nl: "Lijst van je kaartmarkers, klik om erheen te springen" }, McvTimer: { en: "Progress to the next MCV in a small movable panel", de: "Fortschritt zum n\xE4chsten MBF in einem kleinen verschiebbaren Panel", nl: "Voortgang naar de volgende MCV in een klein verplaatsbaar paneel" }, MissionHider: { en: "Hide the mission tracker on the left", de: "Das Missionsfenster links ausblenden", nl: "De mission tracker links verbergen" }, MovableMenu: { en: "Drag game windows and menus to another spot", de: "Spielfenster und Men\xFCs an eine andere Stelle ziehen", nl: "Game-vensters en menu's naar een andere plek slepen" }, PlayerStatus: { en: "Alliance base colors by online status", de: "Allianz-Basisfarben nach Online-Status", nl: "Alliance-basekleuren op online-status" }, PoiAnalyser: { en: "Alliance POI bonuses on the map and in the info panel", de: "Allianz-POI-Boni auf der Karte und im Infofenster", nl: "Alliance-POI-bonussen op de kaart en in het infopaneel" }, ProductionOverview: { en: "Production per base per hour in one panel", de: "Produktion pro Basis pro Stunde in einem Panel", nl: "Productie per base per uur in \xE9\xE9n paneel" }, PvpAlert: { en: "Alarm when your base is attacked while the game is in the background", de: "Alarm, wenn deine Basis angegriffen wird, w\xE4hrend das Spiel im Hintergrund ist", nl: "Alarm als je base wordt aangevallen terwijl de game op de achtergrond staat" }, RepairGuard: { en: "Blocks the Repair All buttons", de: "Blockiert die Repair-All-Buttons", nl: "Blokkeert de Repair All-knoppen" }, ResourceOverview: { en: "Storage per base: how full, and when it is full", de: "Lager pro Basis: wie voll, und wann es voll ist", nl: "Opslag per base: hoe vol, en wanneer hij vol is" }, SectorHud: { en: "Sector HUD with view coordinates and POIs per sector", de: "Sektor-HUD mit Ansichtskoordinaten und POIs pro Sektor", nl: "Sector-HUD met kijkco\xF6rdinaten en POI's per sector" }, SpamBlock: { en: "Hide in-game mail from players you block", de: "Ingame-Mails blockierter Spieler ausblenden", nl: "In-game mail van geblokkeerde spelers verbergen" }, SupportCalibrate: { en: "Calibrate all support weapons on a base in one click from the world-map menu", de: "Alle Unterst\xFCtzungswaffen mit einem Klick im Weltkarten-Men\xFC auf eine Basis kalibrieren", nl: "Alle support weapons met \xE9\xE9n klik vanuit het wereldkaart-menu op een base kalibreren" }, TargetBoard: { en: "In-game overview of alliance targets \u2014 who is watching and who is attacking", de: "In-Game-\xDCbersicht der Allianz-Ziele \u2014 wer schaut und wer greift an", nl: "In-game overzicht van alliance-targets \u2014 wie kijkt en wie valt aan" }, TargetWatcher: { en: "Tells the alliance which target you are looking at", de: "Zeigt der Allianz, welches Ziel du ansiehst", nl: "Laat de alliance zien welk target je bekijkt" }, TransferAll: { en: "Pull all tiberium and crystal into one base in one click", de: "Alles Tiberium und Kristall mit einem Klick in eine Basis holen", nl: "Alle tiberium en crystal met \xE9\xE9n klik naar \xE9\xE9n base halen" }, TunnelInfo: { en: "Tunnel level, required offense and influence range", de: "Tunnel-Level, ben\xF6tigte Offensive und Einflussbereich", nl: "Tunnel-level, benodigde offense en invloedsbereik" }, TunnelPoiAnalyzer: { en: "Who activates each tunnel exit, spawn-risk bases, worthless POIs", de: "Wer Tunnelausg\xE4nge aktiviert, Basen mit Spawn-Risiko, wertlose POIs", nl: "Wie tunnel exits activeert, bases met spawn-risico, waardeloze POI's" }, UpgradeCalc: { en: "Upgrade cost and saving time per building", de: "Upgrade-Kosten und Sparzeit pro Geb\xE4ude", nl: "Upgrade-kosten en spaartijd per gebouw" }, UpgradePriority: { en: "Which production building to upgrade first, per resource, over all bases", de: "Welches Produktionsgeb\xE4ude zuerst ausbauen, pro Ressource, \xFCber alle Basen", nl: "Welk productiegebouw eerst upgraden, per resource, over alle bases" }, WatchList: { en: "Claim Forgotten targets you intend to attack", de: "Forgotten-Ziele reservieren, die du angreifen willst", nl: "Forgotten-targets claimen die je wilt aanvallen" }, Wavy: { en: "Forgotten attack waves per base", de: "Forgotten-Angriffswellen pro Basis", nl: "Forgotten-aanvalsgolven per base" } };
 
   // <define:__ST_WHATS_NEW__>
-  var define_ST_WHATS_NEW_default = { en: "Background scans (layouts, alliance bases) no longer run at the same time as a scan or simulation of another script; they wait and start by themselves", de: "Hintergrund-Scans (Layouts, Allianzbasen) laufen nicht mehr gleichzeitig mit einem Scan oder einer Simulation eines anderen Scripts; sie warten und starten von selbst", nl: "Achtergrondscans (layouts, alliantiebases) lopen niet meer tegelijk met een scan of simulatie van een ander script; ze wachten en starten vanzelf" };
+  var define_ST_WHATS_NEW_default = { en: "Connecting to the alliance server is easier: /st register now also asks for the server address, already filled in", de: "Das Verbinden mit dem Allianz-Server ist einfacher: /st register fragt jetzt auch nach der Serveradresse, sie ist schon ausgef\xFCllt", nl: "Koppelen met de alliance-server is makkelijker: /st register vraagt nu ook het serveradres, dat al is ingevuld" };
 
   // lib/game-ready.js
   async function waitForGame({ maxAttempts = 200, intervalMs = 100 } = {}) {
@@ -897,7 +897,9 @@ var ShockrTools = (() => {
       notRegistered: "\u26A0\uFE0F Not registered \u2014 type /st register",
       playerKeyRejected: "\u26A0\uFE0F Personal key rejected \u2014 type /st register to get a new one",
       registerTitle: "Register with the alliance server",
-      registerIntro: "Enter the enrollment code from the alliance chat. Your personal key is stored automatically.",
+      registerIntro: "Enter the enrollment code you got from your alliance leader. Never post it in the alliance chat. Your personal key is stored automatically.",
+      registerServer: "Server address",
+      registerBadUrl: "\u274C That is not a server address",
       registerCode: "Enrollment code",
       registerButton: "Register",
       registerBusy: "Registering...",
@@ -906,7 +908,7 @@ var ShockrTools = (() => {
       copy: "Copy",
       copied: "\u2705 Copied",
       copyFailed: "Copy failed \u2014 select the key and press Ctrl+C",
-      registerSuccessChat: "\u2705 Registered successfully",
+      registerSuccessChat: "Registered \u2713 \u2013 key saved",
       registerAutoAlready: "Already registered \u2014 the enrollment code was not used",
       registerAutoElsewhere: "Already registered in another browser \u2014 type /st register to restore or replace your key",
       registerAutoKeyHint: "Your personal key (website login): /st config get api.playerkey \u2014 backup: /st config export",
@@ -949,23 +951,25 @@ var ShockrTools = (() => {
       markerTitle: "Object #{id}",
       // ── KillInfo ──
       plunderSelectFirst: "Select a Forgotten base first",
-      plunderChat: "Plunder: {name} Lvl {level} \u2014 Tib {tib}, Crystal {cry}",
+      plunderChat: "Plunder: {name} Lvl {level} \u2014 {loot}",
       plunderTitle: "Plunder",
       plunderUnit: "Unit",
       plunderLevel: "Lv",
       plunderTib: "Tib",
       plunderCrystal: "Crystal",
+      plunderCredits: "Credits",
+      plunderResearch: "Research",
       plunderTotal: "Total",
       // ── LayoutScanner ──
-      scanNotConfigured: "Scanner not configured. Set api.url first, then /st register.",
+      scanNotConfigured: "Scanner not linked to the alliance server yet \u2014 type /st register.",
       scanInProgress: "Scan already in progress...",
       scanManualStarted: "Manual scan started...",
-      scanNoServer: "LayoutScanner enabled but no server configured. Set api.url first, then /st register.",
+      scanNoServer: "LayoutScanner is on, but not linked to the alliance server yet. Two options: 1) link it: type /st register and enter the code from your alliance leader; 2) don't need the scanner: type /st plugin disable LayoutScanner. Step by step: {guide}",
       scanConsent: "\u26A0 LayoutScanner sends base layouts to an external server ({url}). This includes base positions, units, and buildings of FG camps/outposts/bases near you. Disable with /st plugin disable LayoutScanner",
       scanComplete: "Scan complete: {scanned} base(s) sent, {skipped} skipped ({duration}s)",
       scanFailed: "\u26A0 Scan failed: {error}",
       // ── AllianceScanner ──
-      allianceScanNotConfigured: "Alliance scan not configured. Set api.url first, then /st register.",
+      allianceScanNotConfigured: "Alliance scan not linked to the alliance server yet \u2014 type /st register.",
       allianceScanInProgress: "Alliance scan already in progress...",
       allianceScanLocked: "{holder} is scanning \u2014 try again when it is done.",
       allianceScanStarted: "Alliance scan started...",
@@ -1010,7 +1014,7 @@ var ShockrTools = (() => {
       upgradeCalcStatusOpen: "in the Shockr toolbar, panel open",
       upgradeCalcOwnBaseOnly: "Upgrade Calculator: open one of your own bases first",
       // ── TargetWatcher ──
-      targetWatcherNoServer: "TargetWatcher enabled but no server configured. Set api.url first, then /st register.",
+      targetWatcherNoServer: "TargetWatcher is on, but not linked to the alliance server yet \u2014 type /st register.",
       targetWatcherWarning: "\u26A0\uFE0F {player} is also viewing {target}{since}",
       targetWatcherWarningMulti: "\u26A0\uFE0F {players} are also viewing {target}",
       targetWatcherSinceNow: " (just now)",
@@ -1117,7 +1121,7 @@ var ShockrTools = (() => {
       pvpAlertStatusWatching: "watching your bases (siren {sound})",
       pvpAlertSoundOn: "on",
       pvpAlertSoundOff: "off",
-      descLootSummary: "Loot Summary in the info panel of a Forgotten camp/outpost/base: lootable research, tiberium, crystal, credits and total, per CP and for the 2nd/3rd run, and the possible attacks from your current base",
+      descLootSummary: "Loot Summary in the info panel of a Forgotten camp/outpost/base: lootable tiberium, crystal, credits, research and total, per CP and for the 2nd/3rd run, and the possible attacks from your current base",
       lootPossibleAttacks: "Possible attacks from this base (available CP)",
       lootLootable: "Lootable resources",
       lootPerCpRow: "per CP",
@@ -1176,7 +1180,7 @@ var ShockrTools = (() => {
       watchDefeated: "{type} @ {x}:{y} defeated \u2014 claim removed",
       watchSelectFirst: "select a Forgotten camp, outpost or base first (world map or base view)",
       watchOnlyForgotten: "only Forgotten targets (camp, outpost, base) can be claimed",
-      watchNoServer: "no server configured \u2014 set api.url, then /st register",
+      watchNoServer: "not linked to the alliance server yet \u2014 type /st register",
       watchFailed: "request failed \u2014 see the console (F12)",
       watchStatus: "{own} own claim(s), {total} in the alliance",
       watchStatusNoServer: "no server configured (api.url / /st register)",
@@ -1607,7 +1611,9 @@ var ShockrTools = (() => {
       notRegistered: "\u26A0\uFE0F Nicht registriert \u2014 tippe /st register",
       playerKeyRejected: "\u26A0\uFE0F Pers\xF6nlicher Key abgelehnt \u2014 tippe /st register f\xFCr einen neuen",
       registerTitle: "Beim Allianz-Server registrieren",
-      registerIntro: "Gib den Registrierungscode aus dem Allianz-Chat ein. Dein pers\xF6nlicher Key wird automatisch gespeichert.",
+      registerIntro: "Gib den Registrierungscode ein, den du von deinem Allianzleiter bekommen hast. Schreibe ihn nie in den Allianz-Chat. Dein pers\xF6nlicher Schl\xFCssel wird automatisch gespeichert.",
+      registerServer: "Serveradresse",
+      registerBadUrl: "\u274C Das ist keine Serveradresse",
       registerCode: "Registrierungscode",
       registerButton: "Registrieren",
       registerBusy: "Registriere...",
@@ -1616,7 +1622,7 @@ var ShockrTools = (() => {
       copy: "Kopieren",
       copied: "\u2705 Kopiert",
       copyFailed: "Kopieren fehlgeschlagen \u2014 markiere den Key und dr\xFCcke Strg+C",
-      registerSuccessChat: "\u2705 Erfolgreich registriert",
+      registerSuccessChat: "Registriert \u2713 \u2013 Schl\xFCssel gespeichert",
       registerAutoAlready: "Bereits registriert \u2014 der Registrierungscode wurde nicht verwendet",
       registerAutoElsewhere: "Bereits in einem anderen Browser registriert \u2014 tippe /st register, um deinen Key wiederherzustellen oder zu ersetzen",
       registerAutoKeyHint: "Dein pers\xF6nlicher Key (Website-Login): /st config get api.playerkey \u2014 Sicherung: /st config export",
@@ -1656,21 +1662,23 @@ var ShockrTools = (() => {
       campTypeInfected: "Infiziertes Camp",
       markerTitle: "Objekt #{id}",
       plunderSelectFirst: "W\xE4hle zuerst eine Forgotten-Basis",
-      plunderChat: "Beute: {name} Lvl {level} \u2014 Tib {tib}, Kristall {cry}",
+      plunderChat: "Beute: {name} Lvl {level} \u2014 {loot}",
       plunderTitle: "Beute",
       plunderUnit: "Einheit",
       plunderLevel: "Lv",
       plunderTib: "Tib",
       plunderCrystal: "Kristall",
+      plunderCredits: "Credits",
+      plunderResearch: "Forschung",
       plunderTotal: "Gesamt",
-      scanNotConfigured: "Scanner nicht eingerichtet. Setze zuerst api.url, dann /st register.",
+      scanNotConfigured: "Scanner noch nicht mit dem Allianz-Server verbunden \u2014 tippe /st register.",
       scanInProgress: "Scan l\xE4uft bereits...",
       scanManualStarted: "Manueller Scan gestartet...",
-      scanNoServer: "LayoutScanner aktiv, aber kein Server eingerichtet. Setze zuerst api.url, dann /st register.",
+      scanNoServer: "LayoutScanner ist aktiv, aber noch nicht mit dem Allianz-Server verbunden. Zwei M\xF6glichkeiten: 1) verbinden: tippe /st register und gib den Code von deinem Allianzleiter ein; 2) Scanner nicht n\xF6tig: tippe /st plugin disable LayoutScanner. Schritt f\xFCr Schritt: {guide}",
       scanConsent: "\u26A0 LayoutScanner sendet Basis-Layouts an einen externen Server ({url}). Das umfasst Positionen, Einheiten und Geb\xE4ude von FG-Camps/-Outposts/-Basen in deiner N\xE4he. Deaktivieren mit /st plugin disable LayoutScanner",
       scanComplete: "Scan fertig: {scanned} Basis/Basen gesendet, {skipped} \xFCbersprungen ({duration}s)",
       scanFailed: "\u26A0 Scan fehlgeschlagen: {error}",
-      allianceScanNotConfigured: "Allianz-Scan nicht eingerichtet. Setze zuerst api.url, dann /st register.",
+      allianceScanNotConfigured: "Allianz-Scan noch nicht mit dem Allianz-Server verbunden \u2014 tippe /st register.",
       allianceScanInProgress: "Allianz-Scan l\xE4uft bereits...",
       allianceScanLocked: "{holder} scannt gerade \u2014 versuche es danach erneut.",
       allianceScanStarted: "Allianz-Scan gestartet...",
@@ -1712,7 +1720,7 @@ var ShockrTools = (() => {
       upgradeCalcStatusButton: "in der Shockr-Leiste (eigene Basis)",
       upgradeCalcStatusOpen: "in der Shockr-Leiste, Panel offen",
       upgradeCalcOwnBaseOnly: "Upgrade Calculator: \xF6ffne zuerst eine deiner eigenen Basen",
-      targetWatcherNoServer: "TargetWatcher aktiv, aber kein Server eingerichtet. Setze zuerst api.url, dann /st register.",
+      targetWatcherNoServer: "TargetWatcher ist aktiv, aber noch nicht mit dem Allianz-Server verbunden \u2014 tippe /st register.",
       targetWatcherWarning: "\u26A0\uFE0F {player} schaut sich auch {target} an{since}",
       targetWatcherWarningMulti: "\u26A0\uFE0F {players} schauen sich auch {target} an",
       targetWatcherSinceNow: " (gerade eben)",
@@ -1818,7 +1826,7 @@ var ShockrTools = (() => {
       pvpAlertStatusWatching: "\xFCberwacht deine Basen (Sirene {sound})",
       pvpAlertSoundOn: "an",
       pvpAlertSoundOff: "aus",
-      descLootSummary: "Beute-\xDCbersicht im Infofenster eines Forgotten-Camps/-Au\xDFenpostens/-Basis: pl\xFCnderbare Forschung, Tiberium, Kristall, Credits und Summe, pro KP und f\xFCr den 2./3. Angriff, und die m\xF6glichen Angriffe von deiner aktuellen Basis",
+      descLootSummary: "Beute-\xDCbersicht im Infofenster eines Forgotten-Camps/-Au\xDFenpostens/-Basis: pl\xFCnderbares Tiberium, Kristall, Credits, Forschung und Summe, pro KP und f\xFCr den 2./3. Angriff, und die m\xF6glichen Angriffe von deiner aktuellen Basis",
       lootPossibleAttacks: "M\xF6gliche Angriffe (verf\xFCgbare KP)",
       lootLootable: "Pl\xFCnderbare Ressourcen",
       lootPerCpRow: "pro KP",
@@ -1877,7 +1885,7 @@ var ShockrTools = (() => {
       watchDefeated: "{type} @ {x}:{y} besiegt \u2014 Reservierung entfernt",
       watchSelectFirst: "w\xE4hle zuerst ein Forgotten-Camp, -Outpost oder -Base aus (Weltkarte oder Basisansicht)",
       watchOnlyForgotten: "nur Forgotten-Ziele (Camp, Outpost, Base) k\xF6nnen reserviert werden",
-      watchNoServer: "kein Server eingerichtet \u2014 setze api.url, dann /st register",
+      watchNoServer: "noch nicht mit dem Allianz-Server verbunden \u2014 tippe /st register",
       watchFailed: "Anfrage fehlgeschlagen \u2014 siehe Konsole (F12)",
       watchStatus: "{own} eigene Reservierung(en), {total} in der Allianz",
       watchStatusNoServer: "kein Server eingerichtet (api.url / /st register)",
@@ -2308,7 +2316,9 @@ var ShockrTools = (() => {
       notRegistered: "\u26A0\uFE0F Niet geregistreerd \u2014 typ /st register",
       playerKeyRejected: "\u26A0\uFE0F Persoonlijke key geweigerd \u2014 typ /st register voor een nieuwe",
       registerTitle: "Registreren bij de alliance-server",
-      registerIntro: "Vul de enrollment-code uit de alliance-chat in. Je persoonlijke key wordt automatisch opgeslagen.",
+      registerIntro: "Vul de enrollment-code in die je van je alliantieleider kreeg. Zet hem nooit in de alliantiechat. Je persoonlijke sleutel wordt automatisch opgeslagen.",
+      registerServer: "Serveradres",
+      registerBadUrl: "\u274C Dat is geen serveradres",
       registerCode: "Enrollment-code",
       registerButton: "Registreren",
       registerBusy: "Bezig met registreren...",
@@ -2317,7 +2327,7 @@ var ShockrTools = (() => {
       copy: "Kopi\xEBren",
       copied: "\u2705 Gekopieerd",
       copyFailed: "Kopi\xEBren mislukt \u2014 selecteer de key en druk Ctrl+C",
-      registerSuccessChat: "\u2705 Succesvol geregistreerd",
+      registerSuccessChat: "Geregistreerd \u2713 \u2013 sleutel opgeslagen",
       registerAutoAlready: "Al geregistreerd \u2014 de enrollment-code is niet gebruikt",
       registerAutoElsewhere: "Al geregistreerd in een andere browser \u2014 typ /st register om je key terug te zetten of te vervangen",
       registerAutoKeyHint: "Je persoonlijke key (website-login): /st config get api.playerkey \u2014 back-up: /st config export",
@@ -2357,21 +2367,23 @@ var ShockrTools = (() => {
       campTypeInfected: "Ge\xEFnfecteerd camp",
       markerTitle: "Object #{id}",
       plunderSelectFirst: "Selecteer eerst een Forgotten-base",
-      plunderChat: "Buit: {name} Lvl {level} \u2014 Tib {tib}, Crystal {cry}",
+      plunderChat: "Buit: {name} Lvl {level} \u2014 {loot}",
       plunderTitle: "Buit",
       plunderUnit: "Unit",
       plunderLevel: "Lv",
       plunderTib: "Tib",
       plunderCrystal: "Crystal",
+      plunderCredits: "Credits",
+      plunderResearch: "Research",
       plunderTotal: "Totaal",
-      scanNotConfigured: "Scanner niet ingesteld. Zet eerst api.url en doe dan /st register.",
+      scanNotConfigured: "Scanner nog niet gekoppeld aan de alliance-server \u2014 typ /st register.",
       scanInProgress: "Scan loopt al...",
       scanManualStarted: "Handmatige scan gestart...",
-      scanNoServer: "LayoutScanner aan, maar geen server ingesteld. Zet eerst api.url en doe dan /st register.",
+      scanNoServer: "LayoutScanner staat aan, maar is nog niet gekoppeld aan de alliance-server. Twee opties: 1) koppelen: typ /st register en vul de code van je alliantieleider in; 2) scanner niet nodig: typ /st plugin disable LayoutScanner. Stap voor stap: {guide}",
       scanConsent: "\u26A0 LayoutScanner stuurt base-layouts naar een externe server ({url}). Dit omvat posities, units en gebouwen van FG-camps/-outposts/-bases bij jou in de buurt. Uitzetten met /st plugin disable LayoutScanner",
       scanComplete: "Scan klaar: {scanned} base(s) verstuurd, {skipped} overgeslagen ({duration}s)",
       scanFailed: "\u26A0 Scan mislukt: {error}",
-      allianceScanNotConfigured: "Alliance-scan niet ingesteld. Zet eerst api.url en doe dan /st register.",
+      allianceScanNotConfigured: "Alliance-scan nog niet gekoppeld aan de alliance-server \u2014 typ /st register.",
       allianceScanInProgress: "Alliance-scan loopt al...",
       allianceScanLocked: "{holder} is aan het scannen \u2014 probeer het daarna opnieuw.",
       allianceScanStarted: "Alliance-scan gestart...",
@@ -2413,7 +2425,7 @@ var ShockrTools = (() => {
       upgradeCalcStatusButton: "in de Shockr-knop (eigen basis)",
       upgradeCalcStatusOpen: "in de Shockr-knop, paneel open",
       upgradeCalcOwnBaseOnly: "Upgrade Calculator: open eerst een van je eigen bases",
-      targetWatcherNoServer: "TargetWatcher aan, maar geen server ingesteld. Zet eerst api.url en doe dan /st register.",
+      targetWatcherNoServer: "TargetWatcher staat aan, maar is nog niet gekoppeld aan de alliance-server \u2014 typ /st register.",
       targetWatcherWarning: "\u26A0\uFE0F {player} kijkt ook naar {target}{since}",
       targetWatcherWarningMulti: "\u26A0\uFE0F {players} kijken ook naar {target}",
       targetWatcherSinceNow: " (net)",
@@ -2519,7 +2531,7 @@ var ShockrTools = (() => {
       pvpAlertStatusWatching: "bewaakt je bases (sirene {sound})",
       pvpAlertSoundOn: "aan",
       pvpAlertSoundOff: "uit",
-      descLootSummary: "Loot-overzicht in het infopaneel van een Forgotten camp/outpost/base: plunderbare research, tiberium, crystal, credits en totaal, per CP en voor de 2e/3e aanval, en de mogelijke aanvallen vanaf je huidige base",
+      descLootSummary: "Loot-overzicht in het infopaneel van een Forgotten camp/outpost/base: plunderbare tiberium, crystal, credits, research en totaal, per CP en voor de 2e/3e aanval, en de mogelijke aanvallen vanaf je huidige base",
       lootPossibleAttacks: "Mogelijke aanvallen vanaf deze base (beschikbare CP)",
       lootLootable: "Plunderbare resources",
       lootPerCpRow: "per CP",
@@ -2578,7 +2590,7 @@ var ShockrTools = (() => {
       watchDefeated: "{type} @ {x}:{y} verslagen \u2014 claim verwijderd",
       watchSelectFirst: "selecteer eerst een Forgotten camp, outpost of base (wereldkaart of base-view)",
       watchOnlyForgotten: "alleen Forgotten-targets (camp, outpost, base) kun je claimen",
-      watchNoServer: "geen server ingesteld \u2014 zet api.url en doe dan /st register",
+      watchNoServer: "nog niet gekoppeld aan de alliance-server \u2014 typ /st register",
       watchFailed: "verzoek mislukt \u2014 zie de console (F12)",
       watchStatus: "{own} eigen claim(s), {total} in de alliance",
       watchStatusNoServer: "geen server ingesteld (api.url / /st register)",
@@ -2761,16 +2773,18 @@ var ShockrTools = (() => {
   var MONO_FIELD = "flex:1;min-width:0;box-sizing:border-box;padding:5px 6px;background:#111;color:#fd8;border:1px solid #555;border-radius:3px;font-family:Consolas,monospace;font-size:12px;";
   var RegisterPanel = class {
     /**
-     * @param {(code: string, replace: boolean) => Promise<{ok: boolean, message: string, vars?: object, confirm?: boolean, playerKey?: string}>} onSubmit
+     * @param {(code: string, replace: boolean, url?: string) => Promise<{ok: boolean, message: string, vars?: object, confirm?: boolean, playerKey?: string}>} onSubmit
      *        — performs the enrollment; message is an i18n key, confirm = ask before replacing a key
-     * @param {{onRestore?: (key: string) => Promise<{ok: boolean, message: string, vars?: object}>, getExport?: () => string}} [hooks]
+     * @param {{onRestore?: (key: string, url?: string) => Promise<{ok: boolean, message: string, vars?: object}>, getExport?: () => string, askServerUrl?: () => string}} [hooks]
      *        — onRestore: check + store an existing key (absent = no restore option);
-     *          getExport: the /st config export text, shown after a success (absent = no export block)
+     *          getExport: the /st config export text, shown after a success (absent = no export block);
+     *          askServerUrl: address to fill in the server field, '' = don't ask
      */
     constructor(onSubmit, hooks = {}) {
       this.onSubmit = onSubmit;
       this.onRestore = typeof hooks.onRestore === "function" ? hooks.onRestore : null;
       this.getExport = typeof hooks.getExport === "function" ? hooks.getExport : null;
+      this.askServerUrl = typeof hooks.askServerUrl === "function" ? hooks.askServerUrl : null;
       this._panel = null;
     }
     isOpen() {
@@ -2787,6 +2801,7 @@ var ShockrTools = (() => {
       if (this._panel) this._panel.remove();
       this._panel = null;
       this._input = null;
+      this._urlInput = null;
       this._restoreInput = null;
       this._restoreBlock = null;
       this._confirm = null;
@@ -2797,11 +2812,12 @@ var ShockrTools = (() => {
         this._input.focus();
         return;
       }
+      if (this._urlMissing()) return;
       button.disabled = true;
       this._input.disabled = true;
       this._showStatus(status, t("registerBusy"), "#ccc");
       const panel = this._panel;
-      const result = await this.onSubmit(code, replace);
+      const result = await this.onSubmit(code, replace, this._serverUrl());
       if (panel !== this._panel) return;
       if (result.confirm) {
         this._showStatus(status, t(result.message, result.vars), "#fb5");
@@ -2816,6 +2832,15 @@ var ShockrTools = (() => {
         this._input.focus();
       }
     }
+    /** The typed server address; undefined when the panel did not ask for one. */
+    _serverUrl() {
+      return this._urlInput ? this._urlInput.value.trim() : void 0;
+    }
+    _urlMissing() {
+      if (this._serverUrl() !== "") return false;
+      this._urlInput.focus();
+      return true;
+    }
     /** "I still have my key" → check it with the server and store it. */
     async _submitRestore(form, button, status) {
       const key = this._restoreInput.value.trim();
@@ -2823,11 +2848,12 @@ var ShockrTools = (() => {
         this._restoreInput.focus();
         return;
       }
+      if (this._urlMissing()) return;
       button.disabled = true;
       this._restoreInput.disabled = true;
       this._showStatus(status, t("registerRestoreBusy"), "#ccc");
       const panel = this._panel;
-      const result = await this.onRestore(key);
+      const result = await this.onRestore(key, this._serverUrl());
       if (panel !== this._panel) return;
       if (result.ok) {
         this._finish(panel, form, status, result, null);
@@ -2999,6 +3025,22 @@ var ShockrTools = (() => {
       this._restoreInput = input;
       return block;
     }
+    /** Label + field for the server address, filled in. */
+    _buildUrlField(value) {
+      const label = document.createElement("label");
+      label.textContent = t("registerServer");
+      label.style.cssText = "display:block;margin-bottom:4px;";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.maxLength = 200;
+      input.value = value;
+      input.style.cssText = FIELD + "margin-bottom:10px;";
+      label.htmlFor = input.id = `${PANEL_ID}-server`;
+      this._urlInput = input;
+      return [label, input];
+    }
     _showStatus(el2, text, color) {
       el2.textContent = text;
       el2.style.color = color;
@@ -3066,7 +3108,10 @@ var ShockrTools = (() => {
       button.style.cssText = BTN_PRIMARY + "margin-top:10px;";
       const status = document.createElement("div");
       status.style.cssText = "display:none;margin-top:10px;font-weight:bold;";
-      form.append(intro, label, input, button);
+      const prefill = this.askServerUrl ? this.askServerUrl() : "";
+      form.append(intro);
+      if (prefill) form.append(...this._buildUrlField(prefill));
+      form.append(label, input, button);
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         this._submit(form, button, status);
@@ -4319,6 +4364,29 @@ var ShockrTools = (() => {
     parsed.searchParams.delete("code");
     return { url: parsed.toString(), code };
   }
+  function normalizeServerUrl(text) {
+    const raw = String(text || "").trim();
+    if (!raw || /\s/.test(raw)) return "";
+    try {
+      const parsed = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(raw) ? raw : `https://${raw}`);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+      parsed.searchParams.delete("code");
+      parsed.hash = "";
+      return parsed.toString();
+    } catch {
+      return "";
+    }
+  }
+  async function withServerUrl(config, url, action) {
+    if (url === void 0) return action();
+    const clean = normalizeServerUrl(url);
+    if (!clean) return { ok: false, message: "registerBadUrl" };
+    const before = config.get("api.url");
+    config.set("api.url", clean);
+    const result = await action();
+    if (!result.ok) config.set("api.url", before);
+    return result;
+  }
   async function setApiUrl(config, api, value, say4) {
     const { url, code } = splitEnrollCode(value);
     config.set("api.url", url);
@@ -5409,8 +5477,12 @@ var ShockrTools = (() => {
 
   // plugins/kill-info.js
   var PANEL_ID6 = "shockr-killinfo-panel";
-  var RES_TIB = 2;
-  var RES_CRY = 6;
+  var RESOURCES = [
+    { type: 1, key: "tib", label: "plunderTib", color: "#8bc34a", always: true },
+    { type: 2, key: "cry", label: "plunderCrystal", color: "#42a5f5", always: true },
+    { type: 3, key: "cred", label: "plunderCredits", color: "#ffd54f" },
+    { type: 6, key: "rp", label: "plunderResearch", color: "#ce93d8" }
+  ];
   var PLAYER_FACTIONS = [1, 2];
   var plunderCache = /* @__PURE__ */ new Map();
   var KillInfo = class {
@@ -5454,8 +5526,9 @@ var ShockrTools = (() => {
       this._ensurePanel();
       this._content.innerHTML = renderPanel(city, units);
       this._panel.style.display = "block";
-      const { tib, cry } = getTotals(city, units);
-      chatMessage(`[ST] ${t("plunderChat", { name: city.get_Name(), level: Math.floor(city.get_LvlBase()), tib: fmt(tib), cry: fmt(cry) })}`);
+      const totals3 = getTotals(city, units);
+      const loot = shownResources(totals3).map((r) => `${t(r.label)} ${fmt(totals3[r.key])}`).join(", ");
+      chatMessage(`[ST] ${t("plunderChat", { name: city.get_Name(), level: Math.floor(city.get_LvlBase()), loot })}`);
     }
     _isOpen() {
       return !!this._panel && this._panel.style.display !== "none";
@@ -5473,7 +5546,7 @@ var ShockrTools = (() => {
             right: 0px;
             bottom: 40px;
             z-index: 9999;
-            width: 360px;
+            width: 420px;
             box-sizing: border-box;
             background: rgba(20, 20, 20, 0.88);
             color: #ddd;
@@ -5517,16 +5590,27 @@ var ShockrTools = (() => {
         const useLvl = eligible.length ? eligible[eligible.length - 1] : keys[keys.length - 1];
         const entry = gd.r[useLvl];
         const costs = forgotten ? entry.rer || entry.rr : entry.rr || entry.rer;
-        let tib = 0, cry = 0;
+        result = noLoot();
         for (const c of costs || []) {
-          if (c.t === RES_TIB) tib += c.c;
-          else if (c.t === RES_CRY) cry += c.c;
+          const res = RESOURCES.find((r) => r.type === c.t);
+          if (res) result[res.key] += c.c;
         }
-        result = { tib, cry };
       }
     }
     plunderCache.set(cacheKey, result);
     return result;
+  }
+  function noLoot() {
+    return Object.fromEntries(RESOURCES.map((r) => [r.key, 0]));
+  }
+  function addLoot(sum2, loot) {
+    for (const r of RESOURCES) sum2[r.key] += loot[r.key];
+  }
+  function sumLoot(loot) {
+    return RESOURCES.reduce((s, r) => s + loot[r.key], 0);
+  }
+  function shownResources(totals3) {
+    return RESOURCES.filter((r) => r.always || totals3[r.key] > 0);
   }
   function getSelectedForgottenCity() {
     const md = ClientLib.Data.MainData.GetInstance();
@@ -5556,7 +5640,7 @@ var ShockrTools = (() => {
   function renderPanel(city, units) {
     const forgotten = !PLAYER_FACTIONS.includes(city.get_CityFaction());
     const rows = /* @__PURE__ */ new Map();
-    let totalTib = 0, totalCry = 0;
+    const totals3 = noLoot();
     for (const unit of units) {
       const id = unit.get_MdbUnitId();
       const level2 = unit.get_CurrentLevel();
@@ -5566,38 +5650,35 @@ var ShockrTools = (() => {
       let row = rows.get(key);
       if (!row) {
         const gd = GAMEDATA.units[id];
-        row = { name: gd ? gd.dn : `Unit ${id}`, level: level2, count: 0, tib: 0, cry: 0 };
+        row = { name: gd ? gd.dn : `Unit ${id}`, level: level2, count: 0, ...noLoot() };
         rows.set(key, row);
       }
       row.count++;
-      row.tib += plunder.tib;
-      row.cry += plunder.cry;
-      totalTib += plunder.tib;
-      totalCry += plunder.cry;
+      addLoot(row, plunder);
+      addLoot(totals3, plunder);
     }
-    const sorted = [...rows.values()].sort((a, b) => b.tib + b.cry - (a.tib + a.cry));
+    const sorted = [...rows.values()].sort((a, b) => sumLoot(b) - sumLoot(a));
+    const shown = shownResources(totals3);
     const td = "padding:1px 4px;";
     const num4 = td + "text-align:right;";
     let html = `<div style="font-weight:bold;margin-bottom:6px;color:#fff;">\u2694 ${t("plunderTitle")} \u2014 ${escapeHtml2(city.get_Name())}</div>`;
     html += '<table style="width:100%;border-collapse:collapse;">';
-    html += `<tr style="color:#999;"><th style="${td}text-align:left;">${t("plunderUnit")}</th><th style="${num4}">${t("plunderLevel")}</th><th style="${num4}">#</th><th style="${num4}color:#8bc34a;">${t("plunderTib")}</th><th style="${num4}color:#42a5f5;">${t("plunderCrystal")}</th></tr>`;
+    html += `<tr style="color:#999;"><th style="${td}text-align:left;">${t("plunderUnit")}</th><th style="${num4}">${t("plunderLevel")}</th><th style="${num4}">#</th>${shown.map((r) => `<th style="${num4}color:${r.color};">${t(r.label)}</th>`).join("")}</tr>`;
     for (const r of sorted) {
-      html += `<tr><td style="${td}">${escapeHtml2(r.name)}</td><td style="${num4}">${r.level}</td><td style="${num4}">${r.count}</td><td style="${num4}">${fmt(r.tib)}</td><td style="${num4}">${fmt(r.cry)}</td></tr>`;
+      html += `<tr><td style="${td}">${escapeHtml2(r.name)}</td><td style="${num4}">${r.level}</td><td style="${num4}">${r.count}</td>${shown.map((res) => `<td style="${num4}">${fmt(r[res.key])}</td>`).join("")}</tr>`;
     }
-    html += `<tr style="border-top:1px solid #555;font-weight:bold;"><td style="${td}" colspan="3">${t("plunderTotal")}</td><td style="${num4}color:#8bc34a;">${fmt(totalTib)}</td><td style="${num4}color:#42a5f5;">${fmt(totalCry)}</td></tr>`;
+    html += `<tr style="border-top:1px solid #555;font-weight:bold;"><td style="${td}" colspan="3">${t("plunderTotal")}</td>${shown.map((r) => `<td style="${num4}color:${r.color};">${fmt(totals3[r.key])}</td>`).join("")}</tr>`;
     html += "</table>";
     return html;
   }
   function getTotals(city, units) {
     const forgotten = !PLAYER_FACTIONS.includes(city.get_CityFaction());
-    let tib = 0, cry = 0;
+    const totals3 = noLoot();
     for (const unit of units) {
       const plunder = getPlunder(unit.get_MdbUnitId(), unit.get_CurrentLevel(), forgotten);
-      if (!plunder) continue;
-      tib += plunder.tib;
-      cry += plunder.cry;
+      if (plunder) addLoot(totals3, plunder);
     }
-    return { tib, cry };
+    return totals3;
   }
   function fmt(n) {
     return Math.round(n).toLocaleString("de-DE");
@@ -5790,6 +5871,16 @@ var ShockrTools = (() => {
       return null;
     }
   };
+
+  // lib/guide-link.js
+  var GUIDE = "https://packetlab.nl/shockr/install";
+  function guideUrl() {
+    return `${GUIDE}?lang=${encodeURIComponent(getLanguage())}#server`;
+  }
+  function textWithGuide(key, vars) {
+    const link = `<a href="${escapeHtml(guideUrl())}" target="_blank" rel="noopener" style="color:#ffb74d;text-decoration:underline;cursor:pointer;">${GUIDE.replace("https://", "")}</a>`;
+    return escapeHtml(t(key, vars)).replace("{guide}", () => link);
+  }
 
   // lib/packer.js
   var BASE62_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -6232,7 +6323,7 @@ var ShockrTools = (() => {
       });
       if (!this.api.isConfigured) {
         console.log("[ST] LayoutScanner: no API configured \u2014 scanner inactive");
-        chatMessage(`[ST] ${t("scanNoServer")}`);
+        chatMessage(`[ST] ${textWithGuide("scanNoServer")}`);
         this.running = true;
         return;
       }
@@ -7037,7 +7128,7 @@ var ShockrTools = (() => {
   // plugins/upgrade-calc.js
   var PANEL_ID7 = "st-upgradecalc-panel";
   var TOOLBAR_ID = "upgradecalc";
-  var RES_TIB2 = 1;
+  var RES_TIB = 1;
   var RES_POWER = 5;
   var VIEW_CHECK_INTERVAL_MS = 1e3;
   var REFRESH_INTERVAL_MS = 3e4;
@@ -7191,9 +7282,9 @@ var ShockrTools = (() => {
     }
   }
   function getUpgradeRows(city) {
-    const stock = { tib: city.GetResourceCount(RES_TIB2), power: city.GetResourceCount(RES_POWER) };
+    const stock = { tib: city.GetResourceCount(RES_TIB), power: city.GetResourceCount(RES_POWER) };
     const rate2 = {
-      tib: city.GetResourceGrowPerHour(RES_TIB2, true, true),
+      tib: city.GetResourceGrowPerHour(RES_TIB, true, true),
       power: city.GetResourceGrowPerHour(RES_POWER, true, true)
     };
     const rows = [];
@@ -7252,7 +7343,7 @@ var ShockrTools = (() => {
     if (!reqs || !reqs.length) return null;
     let tib = 0, power = 0;
     for (const r of reqs) {
-      if (r.Type === RES_TIB2) tib += r.Count;
+      if (r.Type === RES_TIB) tib += r.Count;
       else if (r.Type === RES_POWER) power += r.Count;
     }
     return { tib, power };
@@ -11142,10 +11233,10 @@ var ShockrTools = (() => {
   var COLORS2 = { high: "#8bc34a", low: "#ef5350", mid: "#ffffff", muted: "#bdbdbd", tib: "#8bc34a", cry: "#4fc3f7" };
   var LOOT_TYPES = { 1: "tib", 2: "cry", 3: "cred", 6: "rp" };
   var COLUMNS2 = [
-    { key: "rp", icon: "ui/common/icn_res_tiberium.png" },
-    { key: "tib", icon: "ui/common/icn_res_chrystal.png" },
-    { key: "cry", icon: "ui/common/icn_res_dollar.png" },
-    { key: "cred", icon: "ui/common/icn_res_research_mission.png" },
+    { key: "tib", icon: "ui/common/icn_res_tiberium.png" },
+    { key: "cry", icon: "ui/common/icn_res_chrystal.png" },
+    { key: "cred", icon: "ui/common/icn_res_dollar.png" },
+    { key: "rp", icon: "ui/common/icn_res_research_mission.png" },
     { key: "total", icon: "ui/common/icn_build_slots.png" }
   ];
   function getLoots(ul, r = {}) {
@@ -11540,8 +11631,8 @@ var ShockrTools = (() => {
           this._label(grid, row, col++, compact(loot[c.key] / div), { width: 50, align: "right", bold, color });
         }
       }
-      const tibVal = loot.rp || 0;
-      const cryVal = loot.tib || 0;
+      const tibVal = loot.tib || 0;
+      const cryVal = loot.cry || 0;
       const tcTotal = tibVal + cryVal;
       if (tcTotal > 0) {
         row++;
@@ -13907,7 +13998,7 @@ var ShockrTools = (() => {
 
   // plugins/production-overview.js
   var TOOLBAR_ID6 = "production";
-  var RESOURCES = ["tib", "cry", "power", "credits"];
+  var RESOURCES2 = ["tib", "cry", "power", "credits"];
   var PARTS = ["cont", "bonus", "poi", "total"];
   var RES_KEY = { tib: "resTiberium", cry: "resCrystal", power: "resPower", credits: "resCredits" };
   var PART_KEY = { cont: "prodColContinuous", bonus: "prodColBonus", poi: "prodColPoi", total: "prodColTotal" };
@@ -13941,12 +14032,12 @@ var ShockrTools = (() => {
   }
   function flatten(prod) {
     const v = {};
-    for (const r of RESOURCES) for (const p of PARTS) v[`${r}_${p}`] = prod[r][p];
+    for (const r of RESOURCES2) for (const p of PARTS) v[`${r}_${p}`] = prod[r][p];
     return v;
   }
   function totals(rows) {
     const v = {};
-    for (const r of RESOURCES) for (const p of PARTS) {
+    for (const r of RESOURCES2) for (const p of PARTS) {
       const k = `${r}_${p}`;
       v[k] = sum(rows.map((row) => row.values[k]));
     }
@@ -13954,7 +14045,7 @@ var ShockrTools = (() => {
   }
   function columns() {
     const cols = [];
-    for (const r of RESOURCES) {
+    for (const r of RESOURCES2) {
       for (const p of PARTS) {
         if (r === "credits" && p === "poi") continue;
         cols.push({
@@ -14029,7 +14120,7 @@ var ShockrTools = (() => {
 
   // plugins/resource-overview.js
   var TOOLBAR_ID7 = "resources";
-  var RESOURCES2 = ["tib", "cry", "power"];
+  var RESOURCES3 = ["tib", "cry", "power"];
   var RES_KEY2 = { tib: "resTiberium", cry: "resCrystal", power: "resPower" };
   var WARN_PCT = 75;
   var RED = "color:#ff5252;font-weight:bold;";
@@ -14084,7 +14175,7 @@ var ShockrTools = (() => {
   }
   function totals2(rows) {
     const v = {};
-    for (const r of RESOURCES2) {
+    for (const r of RESOURCES3) {
       let cur = null;
       let max = null;
       for (const row of rows) {
@@ -14104,7 +14195,7 @@ var ShockrTools = (() => {
   }
   function columns2(now) {
     const cols = [];
-    for (const r of RESOURCES2) {
+    for (const r of RESOURCES3) {
       const group = t(RES_KEY2[r]);
       const rowPct = (row) => row.values[`${r}_pct`];
       cols.push({ key: `${r}_cur`, group, label: t("resColCurrent"), style: (v, row) => levelStyle(rowPct(row)) });
@@ -14176,7 +14267,7 @@ var ShockrTools = (() => {
         values: readCity2(city, now)
       }));
       if (!rows.length) return null;
-      for (const row of rows) for (const r of RESOURCES2) {
+      for (const row of rows) for (const r of RESOURCES3) {
         const k = `${r}_cur`;
         if (row.values[k] !== null) row.values[k] = Math.floor(row.values[k]);
       }
@@ -18401,7 +18492,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.56.1";
+  var ST_VERSION = "5.57.0";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();
@@ -18539,17 +18630,19 @@ var ShockrTools = (() => {
       const pause = { paused: "scannerPausePaused", active: "scannerPauseActive", unknown: "scannerPauseUnknown", stopped: "scannerPauseStopped" };
       chatMessage(`[ST] ${t(pause[online.describe()])}`);
     });
-    const registerPanel = new RegisterPanel(async (code, replace) => {
-      const result = await api.enroll(code, replace);
+    const registerPanel = new RegisterPanel(async (code, replace, url) => {
+      const result = await withServerUrl(config, url, () => api.enroll(code, replace));
       if (result.ok) chatMessage(`[ST] ${t("registerSuccessChat")}`);
       return result;
     }, {
-      onRestore: async (key) => {
-        const result = await api.restoreKey(key);
+      onRestore: async (key, url) => {
+        const result = await withServerUrl(config, url, () => api.restoreKey(key));
         if (result.ok) chatMessage(`[ST] ${t("registerRestoredChat")}`);
         return result;
       },
-      getExport: () => exportConfig(config.data)
+      getExport: () => exportConfig(config.data),
+      // 5.57.0: api.url not set -> the popup asks for it, with the default filled in
+      askServerUrl: () => config.get("api.url", "") ? "" : DEFAULT_API_URL
     });
     cli.register("register", () => registerPanel.open());
     cli.onConfigSet("api.url", (value) => {

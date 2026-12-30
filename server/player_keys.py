@@ -2,7 +2,7 @@
 Per-player API keys with self-enrollment (replaces the shared X-Alliance-Key).
 
 Enrollment (POST /api/enroll): the player sends their in-game identity plus the
-enrollment code, which is shared only in the alliance chat. The code and the
+enrollment code, which players get privately from the alliance leader. The code and the
 whitelisted in-game alliance ids live in config/enrollment.json, edited by hand
 on the VPS and re-read automatically when the file changes:
 

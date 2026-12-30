@@ -132,12 +132,12 @@ nano /opt/shockr-alliance/config/enrollment.json
 
 | Field | Meaning |
 |-------|---------|
-| `code` | Enrollment code — share it only in the alliance chat |
+| `code` | Enrollment code — send it privately to each player, never in the alliance chat |
 | `allianceIds` | In-game alliance ids allowed to enroll |
 | `scope` | Optional. Storage scope for player-key requests — use the alliance name from `config/keys.json` so they share data with shared-key users. Default: that name if `keys.json` has exactly one alliance |
 | `allianceKeyUntil` | Optional. Last day (UTC) the shared `X-Alliance-Key` is accepted. Leave out during the transition; set a past date to switch the shared key off |
 
-The server re-reads the file on the next request after it changes — no restart. To rotate the code, edit `code` and post the new one in the alliance chat (existing personal keys stay valid).
+The server re-reads the file on the next request after it changes — no restart. To rotate the code, edit `code` and send the new one privately (existing personal keys stay valid).
 
 ### Proxy: enroll endpoint
 

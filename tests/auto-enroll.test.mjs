@@ -57,7 +57,7 @@ test('setApiUrl: with code -> URL stored without code, enrolled, success in chat
     assert.ok(!JSON.stringify(config.data).includes('ABC123'));
     assert.deepEqual(api.calls, ['ABC123']);
     assert.match(lines[1], /Registering\.\.\./);
-    assert.match(lines[2], /Registered successfully/);
+    assert.match(lines[2], /Registered ✓ – key saved/);
 });
 
 test('setApiUrl: without code -> stored, no enrollment', async () => {

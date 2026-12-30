@@ -22,6 +22,7 @@
  */
 import { chatMessage } from '../lib/main.js';
 import { t } from '../lib/i18n.js';
+import { textWithGuide } from '../lib/guide-link.js';
 import { getAllNearbyObjects, waitForCity } from '../lib/city-util.js';
 import { extractScan, scanDelayMs, acquireScanLock, releaseScanLock, scanBlocker, waitForScanLock, restoreCity } from '../lib/scanner-util.js';
 
@@ -69,7 +70,7 @@ export class LayoutScanner {
 
         if (!this.api.isConfigured) {
             console.log('[ST] LayoutScanner: no API configured — scanner inactive');
-            chatMessage(`[ST] ${t('scanNoServer')}`);
+            chatMessage(`[ST] ${textWithGuide('scanNoServer')}`);
             this.running = true;
             return;
         }

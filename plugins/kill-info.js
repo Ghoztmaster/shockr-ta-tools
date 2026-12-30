@@ -4,7 +4,7 @@
 /**
  * kill-info.js — plunder panel for the selected Forgotten base.
  *
- * Toggled with `/st plunder`: shows tiberium + crystal loot per defense
+ * Toggled with `/st plunder`: shows the loot per resource for each defense
  * unit of the selected Forgotten base in a fixed panel (bottom right).
  * The panel stays until closed via ✕ or another `/st plunder`.
  *
@@ -15,15 +15,22 @@
  *   gd     = GAMEDATA.units[unit.get_MdbUnitId()]
  *   useLvl = highest non-null key in gd.r <= unit level (else max key)
  *   costs  = gd.r[useLvl].rer (Forgotten) || gd.r[useLvl].rr (GDI/Nod)
- *   t:2 = Tiberium, t:6 = Crystal
+ *   t = EResourceType: 1 = Tiberium, 2 = Crystal, 3 = Credits, 6 = Research
+ *   (until 5.56.1 crystal was shown as Tib and research as Crystal)
+ * Credits and research get a column when the units give any.
  */
 import { chatMessage } from '../lib/main.js';
 import { t } from '../lib/i18n.js';
 
 const PANEL_ID = 'shockr-killinfo-panel';
 
-const RES_TIB = 2;
-const RES_CRY = 6;
+/** Loot per resource, by EResourceType; `always` = shown even when it is 0. */
+const RESOURCES = [
+    { type: 1, key: 'tib', label: 'plunderTib', color: '#8bc34a', always: true },
+    { type: 2, key: 'cry', label: 'plunderCrystal', color: '#42a5f5', always: true },
+    { type: 3, key: 'cred', label: 'plunderCredits', color: '#ffd54f' },
+    { type: 6, key: 'rp', label: 'plunderResearch', color: '#ce93d8' },
+];
 
 /** Player factions; everything else is a Forgotten variant. */
 const PLAYER_FACTIONS = [1, 2];
@@ -77,8 +84,9 @@ export class KillInfo {
         this._content.innerHTML = renderPanel(city, units);
         this._panel.style.display = 'block';
 
-        const { tib, cry } = getTotals(city, units);
-        chatMessage(`[ST] ${t('plunderChat', { name: city.get_Name(), level: Math.floor(city.get_LvlBase()), tib: fmt(tib), cry: fmt(cry) })}`);
+        const totals = getTotals(city, units);
+        const loot = shownResources(totals).map(r => `${t(r.label)} ${fmt(totals[r.key])}`).join(', ');
+        chatMessage(`[ST] ${t('plunderChat', { name: city.get_Name(), level: Math.floor(city.get_LvlBase()), loot })}`);
     }
 
     _isOpen() {
@@ -100,7 +108,7 @@ export class KillInfo {
             right: 0px;
             bottom: 40px;
             z-index: 9999;
-            width: 360px;
+            width: 420px;
             box-sizing: border-box;
             background: rgba(20, 20, 20, 0.88);
             color: #ddd;
@@ -134,7 +142,7 @@ export class KillInfo {
 
 /**
  * Compute plunder for one unit from GAMEDATA. Cached per (unitId, level).
- * @returns {{ tib: number, cry: number }|null}
+ * @returns {{ tib: number, cry: number, cred: number, rp: number }|null}
  */
 export function getPlunder(unitId, level, forgotten = true) {
     const cacheKey = `${unitId}:${level}:${forgotten ? 1 : 0}`;
@@ -154,17 +162,33 @@ export function getPlunder(unitId, level, forgotten = true) {
             const entry = gd.r[useLvl];
             const costs = forgotten ? (entry.rer || entry.rr) : (entry.rr || entry.rer);
 
-            let tib = 0, cry = 0;
+            result = noLoot();
             for (const c of costs || []) {
-                if (c.t === RES_TIB) tib += c.c;
-                else if (c.t === RES_CRY) cry += c.c;
+                const res = RESOURCES.find(r => r.type === c.t);
+                if (res) result[res.key] += c.c;
             }
-            result = { tib, cry };
         }
     }
 
     plunderCache.set(cacheKey, result);
     return result;
+}
+
+function noLoot() {
+    return Object.fromEntries(RESOURCES.map(r => [r.key, 0]));
+}
+
+function addLoot(sum, loot) {
+    for (const r of RESOURCES) sum[r.key] += loot[r.key];
+}
+
+function sumLoot(loot) {
+    return RESOURCES.reduce((s, r) => s + loot[r.key], 0);
+}
+
+/** Tib and crystal always, credits and research when there are any. */
+function shownResources(totals) {
+    return RESOURCES.filter(r => r.always || totals[r.key] > 0);
 }
 
 /** Resolve the currently selected world object to a loaded Forgotten city. */
@@ -199,7 +223,7 @@ function getDefenseUnits(city) {
 function renderPanel(city, units) {
     const forgotten = !PLAYER_FACTIONS.includes(city.get_CityFaction());
     const rows = new Map();
-    let totalTib = 0, totalCry = 0;
+    const totals = noLoot();
 
     for (const unit of units) {
         const id = unit.get_MdbUnitId();
@@ -211,30 +235,29 @@ function renderPanel(city, units) {
         let row = rows.get(key);
         if (!row) {
             const gd = GAMEDATA.units[id];
-            row = { name: gd ? gd.dn : `Unit ${id}`, level, count: 0, tib: 0, cry: 0 };
+            row = { name: gd ? gd.dn : `Unit ${id}`, level, count: 0, ...noLoot() };
             rows.set(key, row);
         }
         row.count++;
-        row.tib += plunder.tib;
-        row.cry += plunder.cry;
-        totalTib += plunder.tib;
-        totalCry += plunder.cry;
+        addLoot(row, plunder);
+        addLoot(totals, plunder);
     }
 
-    const sorted = [...rows.values()].sort((a, b) => (b.tib + b.cry) - (a.tib + a.cry));
+    const sorted = [...rows.values()].sort((a, b) => sumLoot(b) - sumLoot(a));
+    const shown = shownResources(totals);
     const td = 'padding:1px 4px;';
     const num = td + 'text-align:right;';
 
     let html = `<div style="font-weight:bold;margin-bottom:6px;color:#fff;">⚔ ${t('plunderTitle')} — ${escapeHtml(city.get_Name())}</div>`;
     html += '<table style="width:100%;border-collapse:collapse;">';
     html += `<tr style="color:#999;"><th style="${td}text-align:left;">${t('plunderUnit')}</th><th style="${num}">${t('plunderLevel')}</th>`
-        + `<th style="${num}">#</th><th style="${num}color:#8bc34a;">${t('plunderTib')}</th><th style="${num}color:#42a5f5;">${t('plunderCrystal')}</th></tr>`;
+        + `<th style="${num}">#</th>${shown.map(r => `<th style="${num}color:${r.color};">${t(r.label)}</th>`).join('')}</tr>`;
     for (const r of sorted) {
         html += `<tr><td style="${td}">${escapeHtml(r.name)}</td><td style="${num}">${r.level}</td>`
-            + `<td style="${num}">${r.count}</td><td style="${num}">${fmt(r.tib)}</td><td style="${num}">${fmt(r.cry)}</td></tr>`;
+            + `<td style="${num}">${r.count}</td>${shown.map(res => `<td style="${num}">${fmt(r[res.key])}</td>`).join('')}</tr>`;
     }
     html += `<tr style="border-top:1px solid #555;font-weight:bold;"><td style="${td}" colspan="3">${t('plunderTotal')}</td>`
-        + `<td style="${num}color:#8bc34a;">${fmt(totalTib)}</td><td style="${num}color:#42a5f5;">${fmt(totalCry)}</td></tr>`;
+        + `${shown.map(r => `<td style="${num}color:${r.color};">${fmt(totals[r.key])}</td>`).join('')}</tr>`;
     html += '</table>';
     return html;
 }
@@ -242,14 +265,12 @@ function renderPanel(city, units) {
 /** Total plunder over all defense units of a city. */
 function getTotals(city, units) {
     const forgotten = !PLAYER_FACTIONS.includes(city.get_CityFaction());
-    let tib = 0, cry = 0;
+    const totals = noLoot();
     for (const unit of units) {
         const plunder = getPlunder(unit.get_MdbUnitId(), unit.get_CurrentLevel(), forgotten);
-        if (!plunder) continue;
-        tib += plunder.tib;
-        cry += plunder.cry;
+        if (plunder) addLoot(totals, plunder);
     }
-    return { tib, cry };
+    return totals;
 }
 
 function fmt(n) {

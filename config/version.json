@@ -1,8 +1,56 @@
 {
-  "version": "5.56.1",
-  "date": "2026-12-29",
+  "version": "5.57.0",
+  "date": "2026-12-30",
   "important": false,
   "changelog": [
+    {
+      "version": "5.57.0",
+      "date": "2026-12-30",
+      "changes": {
+        "en": [
+          "Connecting to the alliance server is easier: /st register now also asks for the server address, already filled in",
+          "Not linked yet? The LayoutScanner message now gives both options, linking or turning the scanner off, with a link to the guide in your language",
+          "After registering, the chat says \"Registered ✓ – key saved\"",
+          "Install guide: numbered steps with a screenshot, and what a config export is for (a backup for yourself, never send it to anyone)"
+        ],
+        "de": [
+          "Das Verbinden mit dem Allianz-Server ist einfacher: /st register fragt jetzt auch nach der Serveradresse, sie ist schon ausgefüllt",
+          "Noch nicht verbunden? Die LayoutScanner-Meldung nennt jetzt beide Möglichkeiten, verbinden oder Scanner ausschalten, mit einem Link zur Anleitung in deiner Sprache",
+          "Nach der Registrierung steht im Chat \"Registriert ✓ – Schlüssel gespeichert\"",
+          "Installationsanleitung: nummerierte Schritte mit Screenshot, und wofür der Config-Export da ist (eine Sicherung für dich, nie jemandem schicken)"
+        ],
+        "nl": [
+          "Koppelen met de alliance-server is makkelijker: /st register vraagt nu ook het serveradres, dat al is ingevuld",
+          "Nog niet gekoppeld? De LayoutScanner-melding noemt nu beide opties, koppelen of de scanner uitzetten, met een link naar de gids in je eigen taal",
+          "Na het registreren staat in de chat \"Geregistreerd ✓ – sleutel opgeslagen\"",
+          "Installatiegids: genummerde stappen met een schermafbeelding, en waar een config-export voor is (een back-up voor jezelf, nooit naar iemand sturen)"
+        ]
+      }
+    },
+    {
+      "version": "5.56.2",
+      "date": "2026-12-30",
+      "changes": {
+        "en": [
+          "Loot Summary: every value now stands under its own icon; until now the tiberium icon showed research, crystal showed tiberium, credits showed crystal and research showed credits",
+          "The Tib/Crystal bar now compares tiberium with crystal (it compared research with tiberium)",
+          "/st plunder: crystal was shown as Tib and research as Crystal; all resources now have their own name, credits and research get a column when there are any",
+          "The total in the Loot Summary was always right"
+        ],
+        "de": [
+          "Beute-Übersicht: jeder Wert steht jetzt unter seinem eigenen Symbol; bisher zeigte das Tiberium-Symbol Forschung, Kristall zeigte Tiberium, Credits zeigte Kristall und Forschung zeigte Credits",
+          "Der Tib/Kristall-Balken vergleicht jetzt Tiberium mit Kristall (bisher Forschung mit Tiberium)",
+          "/st plunder: Kristall stand als Tib da und Forschung als Kristall; jede Ressource hat jetzt ihren richtigen Namen, Credits und Forschung bekommen eine Spalte, wenn es welche gibt",
+          "Die Beute-Summe in der Übersicht war immer richtig"
+        ],
+        "nl": [
+          "Loot-overzicht: elke waarde staat nu onder zijn eigen icoon; tot nu toe toonde het tiberium-icoon research, crystal toonde tiberium, credits toonde crystal en research toonde credits",
+          "De Tib/Crystal-balk vergelijkt nu tiberium met crystal (dat was research met tiberium)",
+          "/st plunder: crystal stond er als Tib en research als Crystal; elke resource heeft nu zijn juiste naam, credits en research krijgen een kolom als ze er zijn",
+          "Het totaal in het loot-overzicht klopte altijd al"
+        ]
+      }
+    },
     {
       "version": "5.56.1",
       "date": "2026-12-29",
@@ -72,42 +120,6 @@
           "\"st config\" zonder slash getypt? Een lokale hint zegt dat commando's met /st beginnen",
           "/st-commando's werken ook met spaties ervoor; /st verderop in een bericht blijft gewone chat",
           "Installatiehandleiding: nieuwe stap over taal kiezen en commando's typen"
-        ]
-      }
-    },
-    {
-      "version": "5.54.0",
-      "date": "2026-12-26",
-      "changes": {
-        "en": [
-          "Layouts page: Growth follows the resource you sort by - Tiberium shows Growth (Tib), Crystal shows Growth (Cry), the other tabs show both together",
-          "Sorting on the Growth column uses the value you see; the layout cards show the same variant"
-        ],
-        "de": [
-          "Layouts-Seite: Growth folgt der Ressource, nach der du sortierst - Tiberium zeigt Growth (Tib), Kristall zeigt Growth (Krist), die anderen Tabs beides zusammen",
-          "Sortieren nach der Growth-Spalte nutzt den angezeigten Wert; die Layout-Karten zeigen dieselbe Variante"
-        ],
-        "nl": [
-          "Layouts-pagina: Growth volgt de resource waarop je sorteert - Tiberium toont Growth (Tib), Crystal toont Growth (Cry), de andere tabs beide samen",
-          "Sorteren op de Growth-kolom gebruikt de waarde die je ziet; de layout-kaarten tonen dezelfde variant"
-        ]
-      }
-    },
-    {
-      "version": "5.53.3",
-      "date": "2026-12-20",
-      "changes": {
-        "en": [
-          "Fix: attacks on Infected Camps are now really logged - reports number them 10, not 7 (verified in the game)",
-          "New: /st attacks backfill reads up to 500 reports back and logs missed attacks of the last 7 days, e.g. the Infected Camp attacks from before this update"
-        ],
-        "de": [
-          "Fix: Angriffe auf Infizierte Camps werden jetzt wirklich gemeldet - Berichte nummerieren sie mit 10, nicht 7 (im Spiel geprüft)",
-          "Neu: /st attacks backfill liest bis zu 500 Berichte zurück und meldet verpasste Angriffe der letzten 7 Tage, z. B. die Angriffe auf Infizierte Camps von vor diesem Update"
-        ],
-        "nl": [
-          "Fix: aanvallen op Infected Camps worden nu echt gelogd - rapporten nummeren ze 10, niet 7 (in de game gecontroleerd)",
-          "Nieuw: /st attacks backfill leest tot 500 rapporten terug en logt gemiste aanvallen van de afgelopen 7 dagen, zoals de Infected Camp-aanvallen van vóór deze update"
         ]
       }
     }
