@@ -1,5 +1,29 @@
 # Changelog
 
+## [5.58.0] — 2026-12-31
+
+Userscript, server, handleiding en `config/*.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`. Geen nginx-wijziging.
+
+### McvTimer: verwachte datum
+- Extra regel, bijv. "85d productie · ~25d met loot · ~24d gemeten", met daaronder de datums; de compacte weergave toont alleen de laatste twee. De traagste van credits/RP bepaalt de datum (RP heeft geen productie). Tooltip op het paneel: de gebruikte gemiddelden per dag en welke de traagste is
+- Met loot: productie + credits/RP uit de eigen gewonnen aanvallen van de laatste 3 dagen, uit dezelfde serverrecords als de Loot-pagina. Vereist de persoonlijke sleutel en AttackTracker; ververst elke 10 minuten
+- Gemeten: werkelijke stijging over de laatste 3 dagen, dus met alle uitgaven. Elk uur een stand in localStorage (`st-mcv-history-<wereld>-<speler>`), alleen terwijl de plugin draait; zichtbaar vanaf 24 uur aan metingen. De aankoop van een MCV zelf telt niet als uitgave
+- Server: `GET /api/attacks/alliance?worldId=&own=3` geeft alleen de eigen totalen `{days, attacks, credits, rp}`; met de gedeelde alliance-sleutel `null`. Zonder `own` is het antwoord ongewijzigd (geen loot)
+- Tests: `tests/mcv-timer.test.mjs`, `tests/test_attacks.py`
+- NIET LIVE GEVERIFIEERD: het paneel in het spel
+
+## [5.57.1] — 2026-12-31
+
+Userscript, handleiding, `config/version.json`, `config/announcements.json` en `config/plugins.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.
+
+### Wavy: grenzen en weergave
+- Grenzen gecorrigeerd: t/m 19 bases → 1 wave, 20-29 → 2, 30-39 → 3, 40-49 → 4, 50+ → 5. Dit was ≤21/≤31/≤41/≤51, overgenomen uit de aangepaste TA Wavy 0.6.2. Petui's originele Wavy (0.5.4, ook 0.5.8.1) rekent `floor(bases / 10)`, begrensd op 1-5; de forumgids over Forgotten-aanvallen en alliantieleden noemen dezelfde grenzen
+- Radius was al goed: de waves komen uit het KLEINSTE getal, de Forgotten-bases binnen 10 velden (`floor(get_MaxAttackDistance())`; vast 10 in petui's Wavy) die de plek kunnen aanvallen. Dat stond tussen haakjes; het getal ervoor is wat een base op die plek zelf kan aanvallen (10,5)
+- Weergave: twee regels in plaats van "34 (31)": "Forgotten-bases die deze plek kunnen aanvallen: 31 · 3 waves" en "Forgotten-bases binnen jouw aanvalsbereik vanaf hier: 34", elk met tooltip. De levels horen bij het tweede getal
+- Plugin-info: de afstandslijnen lopen naar je eigen bases, niet naar de Forgotten-bases
+- Tests: `tests/wavy.test.mjs`
+- NIET LIVE GEVERIFIEERD: de grenzen in het spel (vooral of precies 50 bases al 5 waves geeft) en de tooltips in het info-paneel
+
 ## [5.57.0] — 2026-12-30
 
 Userscript, handleiding, `config/version.json` en `config/announcements.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.
@@ -905,7 +929,7 @@ Puur client-side, geen server-wijziging.
 
 ### Wavy (nieuw, `wavy`, standaard aan)
 - Vervangt TA Wavy. Onderaan het info-paneel van het geselecteerde object (dezelfde zes widgets als TA Wavy): "Forgotten bases within attack range: 34 (31) · 2 waves" + "Levels: 2×31, 2×30, 4×29, 1×28"
-- Telregel van TA Wavy zelf: alleen Forgotten-BASES (geen camps/outposts; een verslagen base is een ruïne en telt niet), euclidisch binnen `get_MaxAttackDistance()`; waves uit het aantal binnen het afgeronde bereik (tussen haakjes): ≤21 → 1, ≤31 → 2, ≤41 → 3, ≤51 → 4, anders 5 - live geverifieerde drempels. Cache per positie 30 s
+- Telregel van TA Wavy zelf: alleen Forgotten-BASES (geen camps/outposts; een verslagen base is een ruïne en telt niet), euclidisch binnen `get_MaxAttackDistance()`; waves uit het aantal binnen het afgeronde bereik (tussen haakjes): ≤21 → 1, ≤31 → 2, ≤41 → 3, ≤51 → 4, anders 5 (grenzen onjuist, gecorrigeerd in 5.57.1). Cache per positie 30 s
 - Afstandslijnen: TA Wavy tekent die niet; eigen ontwerp - zolang een info-paneel open is op de wereldkaart een cyaan stippellijn van het geselecteerde object naar elke eigen base binnen 50 cellen, met de afstand
 - Niet overgenomen: TA Wavy's hook die verdedigingsrapporten als gelezen markeert (Shockr raakt de inbox niet aan) en de verplaats-modus-weergave
 - Tests: `tests/wavy.test.mjs`

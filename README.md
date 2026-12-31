@@ -57,7 +57,7 @@ One line per plugin. The full description of every plugin, with all its settings
 - **UpgradeCalc** (`upgrade-calc`) — upgrade cost and saving time per building of the current base. Off by default
 - **AutoCollect** (`auto-collect`) — collects the resource packages of all your bases every few minutes. Off by default
 - **TransferAll** (`transfer-all`) — pull all tiberium or crystal into one base in one click
-- **McvTimer** (`mcv-timer`) — progress to the next MCV in a small movable panel — `/st mcv`. Off by default
+- **McvTimer** (`mcv-timer`) — progress to the next MCV in a small movable panel, with expected dates from your loot and from the measured rise — `/st mcv`. Off by default
 
 ### QoL
 

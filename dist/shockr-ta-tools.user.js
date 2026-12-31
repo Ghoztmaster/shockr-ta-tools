@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.57.0
+// @version         5.58.0
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -105,7 +105,7 @@ var ShockrTools = (() => {
   var define_ST_PLUGIN_SHORT_default = { AllianceScanner: { en: "Scans the bases of your alliance members", de: "Scannt die Basen deiner Allianzmitglieder", nl: "Scant de bases van je alliance-leden" }, ArmyOverview: { en: "Base, defense, army and repair charges of every base in one panel", de: "Basis, Verteidigung, Armee und Reparaturladungen jeder Basis in einem Panel", nl: "Base, defense, leger en repair charges van elke base in \xE9\xE9n paneel" }, AttackRange: { en: "Attack range circle around your own bases", de: "Angriffsreichweite als Kreis um deine eigenen Basen", nl: "Aanvalsbereik als cirkel rond je eigen bases" }, AttackTracker: { en: "Logs your attacks on Forgotten targets", de: "Meldet deine Angriffe auf Forgotten-Ziele", nl: "Meldt je aanvallen op Forgotten-targets" }, AutoCollect: { en: "Collects the resource packages of all your bases automatically", de: "Sammelt die Ressourcenpakete aller deiner Basen automatisch ein", nl: "Verzamelt de resource-pakketten van al je bases automatisch" }, AutoRepair: { en: "Repairs damaged units right after every attack", de: "Repariert besch\xE4digte Einheiten direkt nach jedem Angriff", nl: "Repareert beschadigde units direct na elke aanval" }, BaseInfo: { en: "Offense/defense level and number at player bases", de: "Offensiv-/Defensivlevel und Nummer an Spielerbasen", nl: "Offense-/defense-level en nummer bij spelerbases" }, BaseStatus: { en: "One panel with cooldown, protection, alert and support weapon of every base", de: "Ein Panel mit Cooldown, Schutz, Alarm und Unterst\xFCtzungswaffe jeder Basis", nl: "E\xE9n paneel met cooldown, protection, alert en support weapon van elke base" }, CampTracker: { en: "FG base markers on the world map", de: "FG-Basen-Markierungen auf der Weltkarte", nl: "FG-base markers op de wereldkaart" }, ChatHelper: { en: "Clickable coordinates, BB-code shortcuts and contacts in chat", de: "Anklickbare Koordinaten, BB-Code-K\xFCrzel und Kontakte im Chat", nl: "Klikbare co\xF6rdinaten, BB-code-sneltoetsen en contacten in de chat" }, ChatManager: { en: "Chat: close at start, longer history, your name highlighted, links clickable", de: "Chat: beim Start schlie\xDFen, l\xE4ngerer Verlauf, dein Name hervorgehoben, Links anklickbar", nl: "Chat: dichtklappen bij opstarten, langere geschiedenis, je naam gemarkeerd, links klikbaar" }, FormationSaver: { en: "Save attack formations by name and load them back", de: "Angriffsformationen unter einem Namen speichern und laden", nl: "Aanvalsformaties op naam opslaan en terugladen" }, GhoztWatch: { en: "Follow enemy players over time, with chat alerts", de: "Feindliche Spieler \xFCber Zeit verfolgen, mit Chat-Meldungen", nl: "Vijandelijke spelers over tijd volgen, met chatmeldingen" }, KillInfo: { en: "Plunder panel for the selected Forgotten base", de: "Pl\xFCnder-Panel f\xFCr die gew\xE4hlte Forgotten-Basis", nl: "Plunderpaneel voor de geselecteerde Forgotten-base" }, LayoutScanner: { en: "Scans nearby Forgotten base layouts for the alliance", de: "Scannt Layouts naher Forgotten-Basen f\xFCr die Allianz", nl: "Scant layouts van Forgotten-bases in de buurt voor de alliance" }, LootSummary: { en: "Lootable resources of a Forgotten target in the info panel", de: "Pl\xFCnderbare Ressourcen eines Forgotten-Ziels im Infofenster", nl: "Plunderbare resources van een Forgotten-target in het infopaneel" }, MapLabels: { en: "Who views, claimed or attacked a Forgotten target", de: "Wer ein Forgotten-Ziel ansieht, reserviert oder angegriffen hat", nl: "Wie een Forgotten-target bekijkt, claimde of aanviel" }, MarkerNav: { en: "List of your map markers, click to jump to one", de: "Liste deiner Kartenmarkierungen, Klick springt hin", nl: "Lijst van je kaartmarkers, klik om erheen te springen" }, McvTimer: { en: "Progress to the next MCV in a small movable panel", de: "Fortschritt zum n\xE4chsten MBF in einem kleinen verschiebbaren Panel", nl: "Voortgang naar de volgende MCV in een klein verplaatsbaar paneel" }, MissionHider: { en: "Hide the mission tracker on the left", de: "Das Missionsfenster links ausblenden", nl: "De mission tracker links verbergen" }, MovableMenu: { en: "Drag game windows and menus to another spot", de: "Spielfenster und Men\xFCs an eine andere Stelle ziehen", nl: "Game-vensters en menu's naar een andere plek slepen" }, PlayerStatus: { en: "Alliance base colors by online status", de: "Allianz-Basisfarben nach Online-Status", nl: "Alliance-basekleuren op online-status" }, PoiAnalyser: { en: "Alliance POI bonuses on the map and in the info panel", de: "Allianz-POI-Boni auf der Karte und im Infofenster", nl: "Alliance-POI-bonussen op de kaart en in het infopaneel" }, ProductionOverview: { en: "Production per base per hour in one panel", de: "Produktion pro Basis pro Stunde in einem Panel", nl: "Productie per base per uur in \xE9\xE9n paneel" }, PvpAlert: { en: "Alarm when your base is attacked while the game is in the background", de: "Alarm, wenn deine Basis angegriffen wird, w\xE4hrend das Spiel im Hintergrund ist", nl: "Alarm als je base wordt aangevallen terwijl de game op de achtergrond staat" }, RepairGuard: { en: "Blocks the Repair All buttons", de: "Blockiert die Repair-All-Buttons", nl: "Blokkeert de Repair All-knoppen" }, ResourceOverview: { en: "Storage per base: how full, and when it is full", de: "Lager pro Basis: wie voll, und wann es voll ist", nl: "Opslag per base: hoe vol, en wanneer hij vol is" }, SectorHud: { en: "Sector HUD with view coordinates and POIs per sector", de: "Sektor-HUD mit Ansichtskoordinaten und POIs pro Sektor", nl: "Sector-HUD met kijkco\xF6rdinaten en POI's per sector" }, SpamBlock: { en: "Hide in-game mail from players you block", de: "Ingame-Mails blockierter Spieler ausblenden", nl: "In-game mail van geblokkeerde spelers verbergen" }, SupportCalibrate: { en: "Calibrate all support weapons on a base in one click from the world-map menu", de: "Alle Unterst\xFCtzungswaffen mit einem Klick im Weltkarten-Men\xFC auf eine Basis kalibrieren", nl: "Alle support weapons met \xE9\xE9n klik vanuit het wereldkaart-menu op een base kalibreren" }, TargetBoard: { en: "In-game overview of alliance targets \u2014 who is watching and who is attacking", de: "In-Game-\xDCbersicht der Allianz-Ziele \u2014 wer schaut und wer greift an", nl: "In-game overzicht van alliance-targets \u2014 wie kijkt en wie valt aan" }, TargetWatcher: { en: "Tells the alliance which target you are looking at", de: "Zeigt der Allianz, welches Ziel du ansiehst", nl: "Laat de alliance zien welk target je bekijkt" }, TransferAll: { en: "Pull all tiberium and crystal into one base in one click", de: "Alles Tiberium und Kristall mit einem Klick in eine Basis holen", nl: "Alle tiberium en crystal met \xE9\xE9n klik naar \xE9\xE9n base halen" }, TunnelInfo: { en: "Tunnel level, required offense and influence range", de: "Tunnel-Level, ben\xF6tigte Offensive und Einflussbereich", nl: "Tunnel-level, benodigde offense en invloedsbereik" }, TunnelPoiAnalyzer: { en: "Who activates each tunnel exit, spawn-risk bases, worthless POIs", de: "Wer Tunnelausg\xE4nge aktiviert, Basen mit Spawn-Risiko, wertlose POIs", nl: "Wie tunnel exits activeert, bases met spawn-risico, waardeloze POI's" }, UpgradeCalc: { en: "Upgrade cost and saving time per building", de: "Upgrade-Kosten und Sparzeit pro Geb\xE4ude", nl: "Upgrade-kosten en spaartijd per gebouw" }, UpgradePriority: { en: "Which production building to upgrade first, per resource, over all bases", de: "Welches Produktionsgeb\xE4ude zuerst ausbauen, pro Ressource, \xFCber alle Basen", nl: "Welk productiegebouw eerst upgraden, per resource, over alle bases" }, WatchList: { en: "Claim Forgotten targets you intend to attack", de: "Forgotten-Ziele reservieren, die du angreifen willst", nl: "Forgotten-targets claimen die je wilt aanvallen" }, Wavy: { en: "Forgotten attack waves per base", de: "Forgotten-Angriffswellen pro Basis", nl: "Forgotten-aanvalsgolven per base" } };
 
   // <define:__ST_WHATS_NEW__>
-  var define_ST_WHATS_NEW_default = { en: "Connecting to the alliance server is easier: /st register now also asks for the server address, already filled in", de: "Das Verbinden mit dem Allianz-Server ist einfacher: /st register fragt jetzt auch nach der Serveradresse, sie ist schon ausgef\xFCllt", nl: "Koppelen met de alliance-server is makkelijker: /st register vraagt nu ook het serveradres, dat al is ingevuld" };
+  var define_ST_WHATS_NEW_default = { en: 'McvTimer: two expected dates next to the production time, e.g. "85d production \xB7 ~25d with loot \xB7 ~24d measured"', de: 'McvTimer: zwei erwartete Termine neben der Produktionszeit, z. B. "85d Produktion \xB7 ~25d mit Beute \xB7 ~24d gemessen"', nl: 'McvTimer: twee verwachte datums naast de productietijd, bijv. "85d productie \xB7 ~25d met loot \xB7 ~24d gemeten"' };
 
   // lib/game-ready.js
   async function waitForGame({ maxAttempts = 200, intervalMs = 100 } = {}) {
@@ -796,6 +796,18 @@ var ShockrTools = (() => {
       mcvTimeLabel: "Time C$:",
       mcvTimerReady: "ready",
       mcvNoGrowth: "no growth",
+      mcvProduction: "{time} production",
+      mcvWithLoot: "{time} with loot",
+      mcvMeasured: "{time} measured",
+      mcvExpected: "Expected:",
+      mcvTipProduction: "Production: {credits} credits per day (RP is not produced)",
+      mcvTipLoot: "With loot: your {n} won attacks of the last {days} days gave {credits} credits and {rp} RP per day",
+      mcvTipLootNone: "With loot: no won attacks logged in the last {days} days",
+      mcvTipLootNoServer: "With loot: no data; needs /st register and the AttackTracker plugin",
+      mcvTipMeasured: "Measured: real rise over the last {days} days, spending included",
+      mcvTipMeasuredWait: "Measured: available after about {hours} more hours of readings",
+      mcvTipRates: "Total per day: {credits} credits, {rp} RP.",
+      mcvTipSlowest: "Slowest: {what}",
       mcvCredits: "Credits",
       mcvRp: "RP",
       mcvOk: "OK!",
@@ -1163,8 +1175,11 @@ var ShockrTools = (() => {
       sectorHudJumpPrompt: "Jump to coordinates (x:y):",
       sectorHudStatus: "{n} POI(s) seen this session",
       wavyTitle: "Wavy",
-      wavyCount: "Forgotten bases within attack range: {count} ({countW}) \xB7 {waves} waves",
-      wavyCountOne: "Forgotten bases within attack range: {count} ({countW}) \xB7 1 wave",
+      wavyReach: "Forgotten bases that can attack this spot: {countW} \xB7 {waves} waves",
+      wavyReachOne: "Forgotten bases that can attack this spot: {countW} \xB7 1 wave",
+      wavyRange: "Forgotten bases in your attack range from here: {count}",
+      wavyReachTip: "Forgotten bases within {radius} fields: they have a smaller attack range than you. This number sets the waves: up to 19 = 1, 20-29 = 2, 30-39 = 3, 40-49 = 4, 50 or more = 5.",
+      wavyRangeTip: "Forgotten bases a base on this spot can attack: within {range} fields. This number does not count for the waves. The levels below belong to these bases.",
       wavyLevels: "Levels: {levels}",
       helpCmdWatch: "Claim the selected FG target (force: claim anyway)",
       helpCmdAttacksBackfill: "Log missed attacks: read up to 500 reports back (last 7 days)",
@@ -1511,6 +1526,18 @@ var ShockrTools = (() => {
       mcvTimeLabel: "Zeit C$:",
       mcvTimerReady: "bereit",
       mcvNoGrowth: "kein Wachstum",
+      mcvProduction: "{time} Produktion",
+      mcvWithLoot: "{time} mit Beute",
+      mcvMeasured: "{time} gemessen",
+      mcvExpected: "Erwartet:",
+      mcvTipProduction: "Produktion: {credits} Credits pro Tag (FP werden nicht produziert)",
+      mcvTipLoot: "Mit Beute: deine {n} gewonnenen Angriffe der letzten {days} Tage brachten {credits} Credits und {rp} FP pro Tag",
+      mcvTipLootNone: "Mit Beute: keine gewonnenen Angriffe in den letzten {days} Tagen erfasst",
+      mcvTipLootNoServer: "Mit Beute: keine Daten; braucht /st register und das Plugin AttackTracker",
+      mcvTipMeasured: "Gemessen: echter Anstieg der letzten {days} Tage, Ausgaben eingerechnet",
+      mcvTipMeasuredWait: "Gemessen: verf\xFCgbar nach etwa {hours} weiteren Stunden Messung",
+      mcvTipRates: "Gesamt pro Tag: {credits} Credits, {rp} FP.",
+      mcvTipSlowest: "Am langsamsten: {what}",
       mcvCredits: "Credits",
       mcvRp: "FP",
       mcvOk: "OK!",
@@ -1868,8 +1895,11 @@ var ShockrTools = (() => {
       sectorHudJumpPrompt: "Zu Koordinaten springen (x:y):",
       sectorHudStatus: "{n} POI(s) in dieser Sitzung gesehen",
       wavyTitle: "Wavy",
-      wavyCount: "Forgotten-Basen in Angriffsreichweite: {count} ({countW}) \xB7 {waves} Wellen",
-      wavyCountOne: "Forgotten-Basen in Angriffsreichweite: {count} ({countW}) \xB7 1 Welle",
+      wavyReach: "Forgotten-Basen, die diesen Ort angreifen k\xF6nnen: {countW} \xB7 {waves} Wellen",
+      wavyReachOne: "Forgotten-Basen, die diesen Ort angreifen k\xF6nnen: {countW} \xB7 1 Welle",
+      wavyRange: "Forgotten-Basen in deiner Angriffsreichweite von hier: {count}",
+      wavyReachTip: "Forgotten-Basen innerhalb von {radius} Feldern: ihre Angriffsreichweite ist kleiner als deine. Diese Zahl bestimmt die Wellen: bis 19 = 1, 20-29 = 2, 30-39 = 3, 40-49 = 4, ab 50 = 5.",
+      wavyRangeTip: "Forgotten-Basen, die eine Basis an diesem Ort angreifen kann: innerhalb von {range} Feldern. Diese Zahl z\xE4hlt nicht f\xFCr die Wellen. Die Level darunter geh\xF6ren zu diesen Basen.",
       wavyLevels: "Level: {levels}",
       helpCmdWatch: "Ausgew\xE4hltes FG-Ziel reservieren (force: trotzdem reservieren)",
       helpCmdAttacksBackfill: "Verpasste Angriffe melden: bis zu 500 Berichte zur\xFCcklesen (letzte 7 Tage)",
@@ -2216,6 +2246,18 @@ var ShockrTools = (() => {
       mcvTimeLabel: "Tijd C$:",
       mcvTimerReady: "klaar",
       mcvNoGrowth: "geen groei",
+      mcvProduction: "{time} productie",
+      mcvWithLoot: "{time} met loot",
+      mcvMeasured: "{time} gemeten",
+      mcvExpected: "Verwacht:",
+      mcvTipProduction: "Productie: {credits} credits per dag (RP wordt niet geproduceerd)",
+      mcvTipLoot: "Met loot: je {n} gewonnen aanvallen van de laatste {days} dagen gaven {credits} credits en {rp} RP per dag",
+      mcvTipLootNone: "Met loot: geen gewonnen aanvallen gelogd in de laatste {days} dagen",
+      mcvTipLootNoServer: "Met loot: geen gegevens; vereist /st register en de plugin AttackTracker",
+      mcvTipMeasured: "Gemeten: werkelijke stijging over de laatste {days} dagen, uitgaven meegeteld",
+      mcvTipMeasuredWait: "Gemeten: beschikbaar na nog ongeveer {hours} uur meten",
+      mcvTipRates: "Totaal per dag: {credits} credits, {rp} RP.",
+      mcvTipSlowest: "Traagste: {what}",
       mcvCredits: "Credits",
       mcvRp: "RP",
       mcvOk: "OK!",
@@ -2573,8 +2615,11 @@ var ShockrTools = (() => {
       sectorHudJumpPrompt: "Spring naar co\xF6rdinaten (x:y):",
       sectorHudStatus: "{n} POI(s) gezien deze sessie",
       wavyTitle: "Wavy",
-      wavyCount: "Forgotten-bases binnen aanvalsbereik: {count} ({countW}) \xB7 {waves} waves",
-      wavyCountOne: "Forgotten-bases binnen aanvalsbereik: {count} ({countW}) \xB7 1 wave",
+      wavyReach: "Forgotten-bases die deze plek kunnen aanvallen: {countW} \xB7 {waves} waves",
+      wavyReachOne: "Forgotten-bases die deze plek kunnen aanvallen: {countW} \xB7 1 wave",
+      wavyRange: "Forgotten-bases binnen jouw aanvalsbereik vanaf hier: {count}",
+      wavyReachTip: "Forgotten-bases binnen {radius} velden: hun aanvalsbereik is kleiner dan het jouwe. Dit getal bepaalt de waves: t/m 19 = 1, 20-29 = 2, 30-39 = 3, 40-49 = 4, 50 of meer = 5.",
+      wavyRangeTip: "Forgotten-bases die een base op deze plek kan aanvallen: binnen {range} velden. Dit getal telt niet voor de waves. De levels hieronder horen bij deze bases.",
       wavyLevels: "Levels: {levels}",
       helpCmdWatch: "Geselecteerd FG-target claimen (force: toch claimen)",
       helpCmdAttacksBackfill: "Gemiste aanvallen melden: leest tot 500 rapporten terug (laatste 7 dagen)",
@@ -9907,8 +9952,11 @@ var ShockrTools = (() => {
   var SVG_NS = "http://www.w3.org/2000/svg";
   var FALLBACK = {
     wavyTitle: "Wavy",
-    wavyCount: "Forgotten bases within attack range: {count} ({countW}) \xB7 {waves} waves",
-    wavyCountOne: "Forgotten bases within attack range: {count} ({countW}) \xB7 1 wave",
+    wavyReach: "Forgotten bases that can attack this spot: {countW} \xB7 {waves} waves",
+    wavyReachOne: "Forgotten bases that can attack this spot: {countW} \xB7 1 wave",
+    wavyRange: "Forgotten bases in your attack range from here: {count}",
+    wavyReachTip: "Forgotten bases within {radius} fields: they have a smaller attack range than you. This number sets the waves: up to 19 = 1, 20-29 = 2, 30-39 = 3, 40-49 = 4, 50 or more = 5.",
+    wavyRangeTip: "Forgotten bases a base on this spot can attack: within {range} fields. This number does not count for the waves. The levels below belong to these bases.",
     wavyLevels: "Levels: {levels}"
   };
   function tr(key, vars) {
@@ -9924,12 +9972,8 @@ var ShockrTools = (() => {
     "RegionNPCCampStatusInfo",
     "RegionRuinStatusInfo"
   ];
-  function wavesFor(count) {
-    if (count <= 21) return 1;
-    if (count <= 31) return 2;
-    if (count <= 41) return 3;
-    if (count <= 51) return 4;
-    return 5;
+  function wavesFor(countW) {
+    return Math.min(5, Math.max(1, Math.floor(countW / 10)));
   }
   function formatLevels(levels) {
     const keys = Object.keys(levels).map(Number).sort((a, b) => b - a);
@@ -9976,7 +10020,7 @@ var ShockrTools = (() => {
         if (level2 !== null && Number.isFinite(level2)) levels[level2] = (levels[level2] || 0) + 1;
       }
     }
-    return { count, countW, waves: wavesFor(countW), levels };
+    return { count, countW, waves: wavesFor(countW), levels, range, radius: floored };
   }
   function ownBases2() {
     const out = [];
@@ -10109,10 +10153,10 @@ var ShockrTools = (() => {
         if (!panel) return;
         const r = this.info(pos.x, pos.y);
         panel.title.setValue(tr("wavyTitle"));
-        panel.count.setValue(tr(
-          r.waves === 1 ? "wavyCountOne" : "wavyCount",
-          { count: r.count, countW: r.countW, waves: r.waves }
-        ));
+        panel.reach.setValue(tr(r.waves === 1 ? "wavyReachOne" : "wavyReach", { countW: r.countW, waves: r.waves }));
+        panel.reach.setToolTipText(tr("wavyReachTip", { radius: r.radius }));
+        panel.range.setValue(tr("wavyRange", { count: r.count }));
+        panel.range.setToolTipText(tr("wavyRangeTip", { range: r.range }));
         panel.levels.setValue(tr("wavyLevels", { levels: formatLevels(r.levels) }));
         widget.add(panel.container);
         this._selected = pos;
@@ -10137,12 +10181,14 @@ var ShockrTools = (() => {
           textColor: "text-region-tooltip"
         });
         const title = new qx.ui.basic.Label("Wavy").set({ font: "font_size_14", textColor: "text-region-value" });
-        const count = new qx.ui.basic.Label("");
+        const reach = new qx.ui.basic.Label("");
+        const range = new qx.ui.basic.Label("");
         const levels = new qx.ui.basic.Label("").set({ textColor: "text-region-value" });
         box.add(title);
-        box.add(count);
+        box.add(reach);
+        box.add(range);
         box.add(levels);
-        this._panel = { container: box, title, count, levels };
+        this._panel = { container: box, title, reach, range, levels };
       } catch (e) {
         this._warn("could not build the panel", e);
       }
@@ -14515,9 +14561,16 @@ var ShockrTools = (() => {
   // plugins/mcv-timer.js
   var PANEL_ID12 = "st-mcv-panel";
   var REFRESH_MS6 = 10 * 1e3;
-  var PANEL_WIDTH6 = 230;
+  var PANEL_WIDTH6 = 310;
   var GREEN = "#92ff7f";
   var RED3 = "#ff8a7f";
+  var HOUR_MS = 3600 * 1e3;
+  var DAY_MS = 24 * HOUR_MS;
+  var WINDOW_DAYS = 3;
+  var SAMPLE_MS = HOUR_MS;
+  var MIN_SPAN_MS = DAY_MS;
+  var LOOT_REFRESH_MS = 10 * 60 * 1e3;
+  var HISTORY_KEY_PREFIX = "st-mcv-history-";
   function fmt5(n) {
     try {
       const f = webfrontend.phe.cnc.gui.util.Numbers.formatNumbersCompact;
@@ -14562,6 +14615,103 @@ var ShockrTools = (() => {
       creditsPerHour: ((Number(cr.Delta) || 0) + (Number(cr.ExtraBonusDelta) || 0)) * md.get_Time().get_StepsPerHour()
     };
   }
+  function estimate(m, creditsPerDay, rpPerDay) {
+    const days = (have, need, rate2) => have >= need ? 0 : rate2 > 0 ? (need - have) / rate2 : Infinity;
+    const c = days(m.credits, m.creditsNeeded, creditsPerDay);
+    const r = days(m.rp, m.rpNeeded, rpPerDay);
+    const max = Math.max(c, r);
+    return { days: Number.isFinite(max) ? max : null, slowest: r > c ? "rp" : "credits", creditsPerDay, rpPerDay };
+  }
+  function addSample(history, m, now) {
+    const need = [m.creditsNeeded, m.rpNeeded];
+    if (!(m.credits > 0 || m.rp > 0) || !(need[0] > 0)) return history;
+    let s = history.s.filter(([time]) => time <= now);
+    const old = history.need;
+    const bought = !!old && s.length > 0 && (old[0] !== need[0] || old[1] !== need[1]);
+    if (bought) s = s.map(([time, c, r]) => [time, c - old[0], r - old[1]]);
+    const last = s[s.length - 1];
+    if (last && !bought && now - last[0] < SAMPLE_MS) return history;
+    s.push([now, Math.round(m.credits), Math.round(m.rp)]);
+    const cutoff = now - WINDOW_DAYS * DAY_MS;
+    while (s.length > 1 && s[1][0] <= cutoff) s.shift();
+    return { need, s };
+  }
+  function measure(history, m, now) {
+    const s = history.s.filter(([time]) => time <= now);
+    if (!s.length) return { waitMs: MIN_SPAN_MS };
+    const cutoff = now - WINDOW_DAYS * DAY_MS;
+    let base = s[0];
+    if (base[0] < cutoff) {
+      const next = s[1] || [now, m.credits, m.rp];
+      const f = (cutoff - base[0]) / (next[0] - base[0]);
+      base = [cutoff, base[1] + (next[1] - base[1]) * f, base[2] + (next[2] - base[2]) * f];
+    }
+    const span2 = now - base[0];
+    if (span2 < MIN_SPAN_MS) return { waitMs: MIN_SPAN_MS - span2 };
+    const days = span2 / DAY_MS;
+    return { creditsPerDay: (m.credits - base[1]) / days, rpPerDay: (m.rp - base[2]) / days, spanDays: days };
+  }
+  function loadHistory(key) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || "null");
+      if (v && Array.isArray(v.need) && Array.isArray(v.s) && v.s.every((x) => Array.isArray(x) && x.every(Number.isFinite))) return v;
+    } catch {
+    }
+    return { need: null, s: [] };
+  }
+  function whoAmI() {
+    try {
+      const md = ClientLib.Data.MainData.GetInstance();
+      const worldId3 = Number(md.get_Server().get_WorldId());
+      const playerId = Number(md.get_Player().get_Id());
+      return worldId3 > 0 && playerId > 0 ? { worldId: worldId3, playerId } : null;
+    } catch {
+      return null;
+    }
+  }
+  function shortDays(days) {
+    return days >= 1 ? `~${Math.round(days)}d` : `~${Math.max(1, Math.round(days * 24))}h`;
+  }
+  function dateText(days, now) {
+    const opts = { day: "numeric", month: "short" };
+    if (days > 300) opts.year = "numeric";
+    return new Date(now + days * DAY_MS).toLocaleDateString(getLanguage(), opts);
+  }
+  function expected(m, loot, measured, now) {
+    const p = progress(m);
+    if (p.credits.ok && p.rp.ok) return null;
+    const prodPerDay = m.creditsPerHour * 24;
+    const est = { loot: null, measured: null };
+    if (loot && loot.attacks > 0) est.loot = estimate(m, prodPerDay + loot.credits / loot.days, loot.rp / loot.days);
+    if (measured && measured.waitMs === void 0) est.measured = estimate(m, measured.creditsPerDay, measured.rpPerDay);
+    const part = (e, key, none) => t(key, { time: !e ? none : e.days === null ? t("mcvNoGrowth") : shortDays(e.days) });
+    const parts = [
+      part(est.loot, "mcvWithLoot", "\u2013"),
+      part(est.measured, "mcvMeasured", "\u2013")
+    ];
+    const line = p.credits.hoursLeft === null ? parts : [t("mcvProduction", { time: `${Math.floor(p.credits.hoursLeft / 24)}d` }), ...parts];
+    const dates = [["mcvWithLoot", est.loot], ["mcvMeasured", est.measured]].filter(([, e]) => e && e.days !== null).map(([key, e]) => t(key, { time: dateText(e.days, now) }));
+    const rates = (e) => t("mcvTipRates", { credits: fmt5(e.creditsPerDay), rp: fmt5(e.rpPerDay) }) + (e.days === null || e.days > 0 ? ` ${t("mcvTipSlowest", { what: t(e.slowest === "rp" ? "mcvRp" : "mcvCredits") })}` : "");
+    const tip = [t("mcvTipProduction", { credits: fmt5(prodPerDay) })];
+    if (est.loot) {
+      tip.push(t("mcvTipLoot", { days: loot.days, n: loot.attacks, credits: fmt5(loot.credits / loot.days), rp: fmt5(loot.rp / loot.days) }));
+      tip.push(`  ${rates(est.loot)}`);
+    } else {
+      tip.push(t(loot ? "mcvTipLootNone" : "mcvTipLootNoServer", { days: WINDOW_DAYS }));
+    }
+    if (est.measured) {
+      tip.push(t("mcvTipMeasured", { days: Math.round(measured.spanDays * 10) / 10 }));
+      tip.push(`  ${rates(est.measured)}`);
+    } else {
+      tip.push(t("mcvTipMeasuredWait", { hours: Math.ceil((measured ? measured.waitMs : MIN_SPAN_MS) / HOUR_MS) }));
+    }
+    return { line: line.join(" \xB7 "), short: parts.join(" \xB7 "), dates: dates.join(" \xB7 "), tip: tip.join("\n") };
+  }
+  function renderExpected(x, compact4) {
+    if (!x) return "";
+    if (compact4) return `<div>${escapeHtml(x.short)}</div>`;
+    return `<div>${escapeHtml(x.line)}</div>` + (x.dates ? `<div style="color:#aaa;">${escapeHtml(t("mcvExpected"))} ${escapeHtml(x.dates)}</div>` : "");
+  }
   var span = (color, text) => `<span style="color:${color};">${escapeHtml(text)}</span>`;
   function renderExtended(p) {
     const c = p.credits;
@@ -14582,11 +14732,12 @@ var ShockrTools = (() => {
     get description() {
       return t("descMcvTimer");
     }
-    constructor(config, cli) {
+    constructor(config, cli, api = null) {
       this.name = "McvTimer";
       this.defaultEnabled = false;
       this.config = config;
       this.cli = cli;
+      this.api = api;
       this.running = false;
       this._panel = null;
       this._body = null;
@@ -14595,6 +14746,8 @@ var ShockrTools = (() => {
       this._timer = null;
       this._hidden = false;
       this._last = void 0;
+      this._loot = null;
+      this._lootBusy = false;
     }
     async start() {
       this.running = true;
@@ -14631,6 +14784,41 @@ var ShockrTools = (() => {
       this.config.set("mcvtimer.compact", !this.isCompact());
       this.refresh();
     }
+    /** Own loot totals (last answer), asked again every LOOT_REFRESH_MS; null = no personal key or no answer yet. */
+    _ownLoot(who, now) {
+      if (!who || !this.api || !this.api.isConfigured || this.api.registration !== "player") return null;
+      const key = `${who.worldId}-${who.playerId}`;
+      if (!this._loot || this._loot.key !== key) this._loot = { key, at: 0, data: null };
+      const slot = this._loot;
+      if (!this._lootBusy && now - slot.at >= LOOT_REFRESH_MS) {
+        this._lootBusy = true;
+        slot.at = now;
+        this.api.request("GET", `/api/attacks/alliance?worldId=${who.worldId}&own=${WINDOW_DAYS}`).then((res) => {
+          if (!res || !res.own || !(res.own.days > 0)) return;
+          slot.data = res.own;
+          this._lootBusy = false;
+          this.refresh();
+        }).catch(() => {
+        }).finally(() => {
+          this._lootBusy = false;
+        });
+      }
+      return slot.data;
+    }
+    /** Store this reading (hourly) and return the measured rise per day. */
+    _measured(who, now) {
+      if (!who) return null;
+      const key = `${HISTORY_KEY_PREFIX}${who.worldId}-${who.playerId}`;
+      const before = loadHistory(key);
+      const history = addSample(before, this._last, now);
+      if (history !== before) {
+        try {
+          localStorage.setItem(key, JSON.stringify(history));
+        } catch {
+        }
+      }
+      return measure(history, this._last, now);
+    }
     refresh() {
       if (!this.running || !this._panel) return;
       try {
@@ -14640,6 +14828,7 @@ var ShockrTools = (() => {
         console.warn("[ST] McvTimer: read failed", err && err.message);
       }
       const compact4 = this.isCompact();
+      let tip = "";
       this._title.textContent = t("mcvTitle");
       this._toggle.textContent = compact4 ? "\u25B8" : "\u25BE";
       this._toggle.title = t(compact4 ? "mcvExpand" : "mcvCollapse");
@@ -14649,8 +14838,13 @@ var ShockrTools = (() => {
         this._body.innerHTML = `<div style="color:#aaa;">${escapeHtml(t("mcvNoData"))}</div>`;
       } else {
         const p = progress(this._last);
-        this._body.innerHTML = compact4 ? renderCompact(p) : renderExtended(p);
+        const now = Date.now();
+        const who = whoAmI();
+        const x = expected(this._last, this._ownLoot(who, now), this._measured(who, now), now);
+        this._body.innerHTML = (compact4 ? renderCompact(p) : renderExtended(p)) + renderExpected(x, compact4);
+        if (x) tip = x.tip;
       }
+      if (this._body.title !== tip) this._body.title = tip;
     }
     _ensurePanel() {
       if (this._panel && document.body.contains(this._panel)) return;
@@ -18492,7 +18686,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.57.0";
+  var ST_VERSION = "5.58.0";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();
@@ -18561,7 +18755,7 @@ var ShockrTools = (() => {
       new ProductionOverview(config, toolbar, cli),
       new ResourceOverview(config, toolbar, cli),
       new ArmyOverview(config, toolbar, cli),
-      new McvTimer(config, cli),
+      new McvTimer(config, cli, api),
       new SupportCalibrate(config, cli),
       new BaseStatus(config, toolbar, cli),
       new UpgradePriority(config, toolbar, cli),

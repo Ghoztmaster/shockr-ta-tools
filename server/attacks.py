@@ -240,6 +240,21 @@ class AttackStore:
         rows.sort(key=lambda r: r["timestamp"], reverse=True)
         return [{k: r[k] for k in ALLIANCE_FIELDS} for r in rows]
 
+    def own_loot(self, world_id: int, player_id: int, days: int) -> dict:
+        """
+        Userscript (McvTimer, 5.58.0): totals of one player's own won attacks
+        over the last `days` days - the same records as the Loot page.
+        """
+        since_ms = int(self.clock() * 1000) - days * 86400 * 1000
+        rows = [r for r in self._load(world_id) if r.get("playerId") == player_id
+                and r.get("timestamp", 0) >= since_ms and r.get("won", True)]
+        return {
+            "days": days,
+            "attacks": len(rows),
+            "credits": sum(r.get("lootCredits") or 0 for r in rows),
+            "rp": sum(r.get("rpGained") or 0 for r in rows),
+        }
+
     # ─── Internals ───────────────────────────────────────────────────
 
     def rows(self, world_id: int, since_ms: int = 0, scope: str | None = None) -> list[dict]:

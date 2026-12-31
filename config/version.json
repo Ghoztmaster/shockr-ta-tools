@@ -1,8 +1,53 @@
 {
-  "version": "5.57.0",
-  "date": "2026-12-30",
+  "version": "5.58.0",
+  "date": "2026-12-31",
   "important": false,
   "changelog": [
+    {
+      "version": "5.58.0",
+      "date": "2026-12-31",
+      "changes": {
+        "en": [
+          "McvTimer: two expected dates next to the production time, e.g. \"85d production · ~25d with loot · ~24d measured\"",
+          "With loot: production plus the average credits and RP of your own won attacks of the last 3 days (same records as the Loot page)",
+          "Measured: the real rise of your credits and RP over the last 3 days, so spending such as transport counts; the first result comes after a day",
+          "The slowest of credits and RP decides; the tooltip shows the averages used"
+        ],
+        "de": [
+          "McvTimer: zwei erwartete Termine neben der Produktionszeit, z. B. \"85d Produktion · ~25d mit Beute · ~24d gemessen\"",
+          "Mit Beute: Produktion plus durchschnittliche Credits und FP deiner eigenen gewonnenen Angriffe der letzten 3 Tage (gleiche Daten wie die Loot-Seite)",
+          "Gemessen: der echte Anstieg deiner Credits und FP in den letzten 3 Tagen, Ausgaben wie Transport zählen also mit; das erste Ergebnis kommt nach einem Tag",
+          "Der langsamere Wert von Credits und FP entscheidet; der Tooltip zeigt die verwendeten Durchschnitte"
+        ],
+        "nl": [
+          "McvTimer: twee verwachte datums naast de productietijd, bijv. \"85d productie · ~25d met loot · ~24d gemeten\"",
+          "Met loot: productie plus de gemiddelde credits en RP uit je eigen gewonnen aanvallen van de laatste 3 dagen (zelfde gegevens als de Loot-pagina)",
+          "Gemeten: de werkelijke stijging van je credits en RP over de laatste 3 dagen, dus uitgaven zoals transport tellen mee; het eerste resultaat komt na een dag",
+          "De traagste van credits en RP bepaalt de datum; de tooltip toont de gebruikte gemiddelden"
+        ]
+      }
+    },
+    {
+      "version": "5.57.1",
+      "date": "2026-12-31",
+      "changes": {
+        "en": [
+          "Wavy: the number of Forgotten waves is right: up to 19 bases = 1 wave, 20-29 = 2, 30-39 = 3, 40-49 = 4, 50 or more = 5 (it was 21/31/41/51, so often one wave too few)",
+          "Only Forgotten bases that can attack the spot count (within 10 fields); that was the number in brackets",
+          "Both numbers now have their own line, and a tooltip says what each one means"
+        ],
+        "de": [
+          "Wavy: die Anzahl der Forgotten-Wellen stimmt jetzt: bis 19 Basen = 1 Welle, 20-29 = 2, 30-39 = 3, 40-49 = 4, ab 50 = 5 (vorher 21/31/41/51, also oft eine Welle zu wenig)",
+          "Es zählen nur Forgotten-Basen, die den Ort angreifen können (innerhalb von 10 Feldern); das war die Zahl in Klammern",
+          "Beide Zahlen haben jetzt eine eigene Zeile, und ein Tooltip erklärt, wofür sie stehen"
+        ],
+        "nl": [
+          "Wavy: het aantal Forgotten-waves klopt nu: t/m 19 bases = 1 wave, 20-29 = 2, 30-39 = 3, 40-49 = 4, 50 of meer = 5 (dat was 21/31/41/51, dus vaak een wave te weinig)",
+          "Alleen Forgotten-bases die de plek kunnen aanvallen tellen (binnen 10 velden); dat was het getal tussen haakjes",
+          "Beide getallen hebben nu een eigen regel, en een tooltip zegt waar ze voor staan"
+        ]
+      }
+    },
     {
       "version": "5.57.0",
       "date": "2026-12-30",
@@ -69,57 +114,6 @@
           "Achtergrondscans (layouts, alliantiebases) lopen niet meer tegelijk met een scan of simulatie van een ander script; ze wachten en starten vanzelf",
           "Na een scan blijft de basis geselecteerd die je intussen aanklikte",
           "/st scan meldt het als er nog een andere scan loopt"
-        ]
-      }
-    },
-    {
-      "version": "5.56.0",
-      "date": "2026-12-28",
-      "changes": {
-        "en": [
-          "Shockr tells you when a new version is out: chat line with an update link and a dot on the shield icon",
-          "Checked when the game loads and every hour, without a key too; each version is announced once",
-          "Important updates also show a popup with what is new, with Update now and Later",
-          "After an update one chat line tells you what is new"
-        ],
-        "de": [
-          "Shockr meldet eine neue Version: Chatzeile mit Update-Link und ein Punkt auf dem Schildsymbol",
-          "Prüfung beim Laden des Spiels und jede Stunde, auch ohne Key; jede Version wird einmal gemeldet",
-          "Wichtige Updates zeigen zusätzlich ein Popup mit den Neuerungen, mit Jetzt aktualisieren und Später",
-          "Nach einem Update sagt eine Chatzeile, was neu ist"
-        ],
-        "nl": [
-          "Shockr meldt een nieuwe versie: chatregel met updatelink en een stipje op het schild-icoon",
-          "Controle bij het laden van het spel en elk uur, ook zonder key; elke versie wordt één keer gemeld",
-          "Belangrijke updates tonen ook een pop-up met wat er nieuw is, met Nu bijwerken en Later",
-          "Na een update zegt één chatregel wat er nieuw is"
-        ]
-      }
-    },
-    {
-      "version": "5.55.0",
-      "date": "2026-12-28",
-      "changes": {
-        "en": [
-          "Language list (English, Deutsch, Nederlands) in the Config panel: shield icon → Config, applies at once",
-          "Import window: a pasted /st command now gets a clear message - commands go in the normal chat box",
-          "Typed \"st config\" without the slash? A local hint tells you that commands start with /st",
-          "/st commands also work with spaces in front; /st further on in a message stays ordinary chat",
-          "Install guide: new step about choosing your language and typing commands"
-        ],
-        "de": [
-          "Sprachauswahl (English, Deutsch, Nederlands) im Config-Panel: Schildsymbol → Config, gilt sofort",
-          "Import-Fenster: ein eingefügter /st-Befehl bekommt jetzt eine klare Meldung - Befehle gehören ins normale Chatfeld",
-          "\"st config\" ohne Schrägstrich getippt? Ein lokaler Hinweis sagt dir, dass Befehle mit /st beginnen",
-          "/st-Befehle funktionieren auch mit Leerzeichen davor; /st weiter hinten in einer Nachricht bleibt normaler Chat",
-          "Installationsanleitung: neuer Schritt zu Sprachwahl und Befehlseingabe"
-        ],
-        "nl": [
-          "Taalkeuzelijst (English, Deutsch, Nederlands) in het Config-paneel: schildje → Config, werkt meteen",
-          "Importvenster: een geplakt /st-commando krijgt nu een duidelijke melding - commando's horen in het gewone chatvak",
-          "\"st config\" zonder slash getypt? Een lokale hint zegt dat commando's met /st beginnen",
-          "/st-commando's werken ook met spaties ervoor; /st verderop in een bericht blijft gewone chat",
-          "Installatiehandleiding: nieuwe stap over taal kiezen en commando's typen"
         ]
       }
     }

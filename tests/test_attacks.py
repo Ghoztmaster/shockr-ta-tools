@@ -346,3 +346,20 @@ def test_alliance_endpoint_player_key_24h_no_loot(env):
     assert set(data[0]) == {"playerName", "targetType", "targetLevel", "targetX", "targetY", "timestamp"}
     assert "loot" not in r.text.lower()
     assert c.get("/api/attacks/alliance", params={"worldId": 478}, headers=gh).json() == {"attacks": []}
+
+
+def test_alliance_endpoint_own_loot_totals_for_mcv_timer(env):
+    c = env["client"]
+    gh = headers(164, "GhoztMasters", env["key"])
+    day = 24 * 3600 * 1000
+    c.post("/api/attack", json=[
+        attack(lootCredits=1000, rpGained=50),
+        attack(targetX=85, lootCredits=2000, timestamp=NOW_MS - 2 * day),              # no RP sent: counts as 0
+        attack(targetX=86, lootCredits=9999, rpGained=9, timestamp=NOW_MS - 4 * day),  # too old
+        attack(targetX=87, lootCredits=9999, rpGained=9, won=False),                   # lost: not on the Loot page
+    ], headers=gh)
+    c.post("/api/attack", json=attack(targetX=88, lootCredits=9999), headers=headers(200, "OzookerO", env["other"]))
+    r = c.get("/api/attacks/alliance", params={"worldId": 477, "own": 3}, headers=gh)
+    assert r.json() == {"own": {"days": 3, "attacks": 2, "credits": 3000, "rp": 50}}
+    assert c.get("/api/attacks/alliance", params={"worldId": 478, "own": 3}, headers=gh).json()["own"]["attacks"] == 0
+    assert c.get("/api/attacks/alliance", params={"worldId": 477, "own": 3}).status_code == 403

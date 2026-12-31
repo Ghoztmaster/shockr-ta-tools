@@ -60,6 +60,7 @@ function fakeQx() {
         constructor(value = '') { this.value = value; this.kids = []; this.parent = null; this.disposed = false; }
         set() { return this; }
         setValue(v) { this.value = v; }
+        setToolTipText(v) { this.tip = v; }
         add(w) {
             if (w.parent) w.parent.remove(w);
             w.parent = this; this.kids.push(w);
@@ -140,8 +141,8 @@ const npc = (level) => ({ Type: 2, $Level: level });
 
 // ─── Pure helpers ───────────────────────────────────────────────────
 
-test('wavesFor: TA Wavy thresholds 21/31/41/51', () => {
-    assert.deepEqual([0, 21, 22, 31, 32, 41, 42, 51, 52, 99].map(mod.wavesFor), [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+test('wavesFor: up to 19 bases 1 wave, then one per full ten, at most 5', () => {
+    assert.deepEqual([0, 9, 19, 20, 29, 30, 39, 40, 49, 50, 99].map(mod.wavesFor), [1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
 });
 
 test('formatLevels: highest level first, count×level, "-" when empty', () => {
@@ -180,6 +181,15 @@ test('scanWaves: waves from the count within floor(range)', () => {
     assert.equal(r.count, 26);
     assert.equal(r.countW, 25);
     assert.equal(r.waves, 2);
+    assert.deepEqual([r.range, r.radius], [10.5, 10]);
+});
+
+test('scanWaves: the smaller number sets the waves (19 can attack, 20 in own range → 1 wave)', () => {
+    const objects = { '60:53': npc(19) };   // 10.4 away
+    for (let i = 0; i < 19; i++) objects[`${45 + (i % 5)}:${45 + Math.floor(i / 5)}`] = npc(20);
+    fakeGame({ objects });
+    const r = mod.scanWaves(ClientLib.Data.MainData.GetInstance().get_World(), 50, 50, 10.5);
+    assert.deepEqual([r.count, r.countW, r.waves], [20, 19, 1]);
 });
 
 test('lineTargets: own bases within range, not the selected base itself', () => {
@@ -192,7 +202,7 @@ test('lineTargets: own bases within range, not the selected base itself', () => 
 test('panel: appear fills the info widget, lines drawn on the world map, all removed on stop()', async () => {
     const parent = fakeDom();
     const widgets = fakeQx();
-    fakeGame({ objects: { '53:54': npc(31), '55:50': npc(30) } });
+    fakeGame({ range: 10.5, objects: { '53:54': npc(31), '55:50': npc(30), '60:53': npc(29) } });
     const p = new mod.Wavy({ get: (k, d) => d });
     await p.start();
 
@@ -200,9 +210,11 @@ test('panel: appear fills the info widget, lines drawn on the world map, all rem
     w.fire('appear');
     assert.equal(w.kids.length, 1);
     const box = w.kids[0];
-    assert.match(box.kids[1].value, /2 \(2\)/);
-    assert.match(box.kids[1].value, /1 wave/);
-    assert.match(box.kids[2].value, /1×31, 1×30/);
+    assert.match(box.kids[1].value, /can attack this spot: 2 · 1 wave$/);
+    assert.match(box.kids[1].tip, /within 10 fields.*up to 19 = 1/);
+    assert.match(box.kids[2].value, /your attack range from here: 3$/);
+    assert.match(box.kids[2].tip, /within 10\.5 fields/);
+    assert.match(box.kids[3].value, /1×31, 1×30, 1×29/);
 
     // distance line to the other own base (60:50 → 10.0)
     assert.equal(parent.children.length, 1);

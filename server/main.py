@@ -714,12 +714,28 @@ def _attack_period(world_id: int | None, days: int, since: int | None) -> tuple[
     return worlds, world, now_ms, max(since_ms, floor_ms)
 
 @app.get("/api/attacks/alliance")
-async def get_alliance_attacks(worldId: int, alliance_id: str = Depends(verify_member)):
+async def get_alliance_attacks(
+    worldId: int,
+    request: Request,
+    own: int | None = None,
+    alliance_id: str = Depends(verify_member),
+    x_player_key: str = Header("", alias="X-Player-Key"),
+):
     """
     Userscript (X-Player-Key, Map Labels ⚔): the won attacks of the caller's
     own alliance in one world over the last 24 h - player name, target and
     time only. Loot stays behind the website login (GET /api/attacks).
+
+    5.58.0 (McvTimer): `own`=N returns {"own": {days, attacks, credits, rp}}
+    instead: totals of the caller's OWN won attacks of the last N days. Only
+    with a personal key - the shared alliance key does not prove who asks.
+    On this path because nginx has a CORS block for it already.
     """
+    if own is not None:
+        if not x_player_key:
+            return {"own": None}
+        days = max(1, min(own, ATTACK_RETENTION_DAYS))
+        return {"own": attack_store.own_loot(worldId, request.state.player_id, days)}
     since_ms = int(time.time() * 1000) - ATTACK_ALLIANCE_WINDOW_MS
     return {"attacks": attack_store.alliance_recent(worldId, alliance_id, since_ms)}
 

@@ -9,18 +9,23 @@
  * extends, added at the same spot: appended at the bottom of that widget):
  *
  *   Wavy
- *   Forgotten bases within attack range: 34 (31) · 2 waves
+ *   Forgotten bases that can attack this spot: 31 · 3 waves
+ *   Forgotten bases in your attack range from here: 34
  *   Levels: 2×31, 2×30, 4×29, 1×28
  *
- * Rules, exactly as TA Wavy:
+ * Rules:
  *   - only Forgotten BASES count (world object Type NPCBase) - camps and
  *     outposts never send attack waves, so TA Wavy leaves them out too; a
  *     destroyed base is a ruin (another Type), so it never counts
- *   - range = server get_MaxAttackDistance(), Euclidean, inclusive
- *   - the number in brackets = bases within floor(range); THAT number sets
- *     the waves: <= 21 → 1, <= 31 → 2, <= 41 → 3, <= 51 → 4, else 5
- *     (thresholds verified live)
- *   - levels = the base's level ($Level, patched in clientlib-patch.js)
+ *   - count = bases a player base on this spot can attack: within the server's
+ *     get_MaxAttackDistance() (10.5), Euclidean, inclusive
+ *   - countW = bases that can attack this spot: Forgotten reach less far, the
+ *     range rounded down (10; petui's original Wavy has a fixed 10 since 0.5.0)
+ *   - countW, the smaller number, sets the waves: <= 19 → 1, 20-29 → 2,
+ *     30-39 → 3, 40-49 → 4, 50+ → 5. That is petui's floor(bases / 10) (Wavy
+ *     0.5.4 and 0.5.8.1) and what players see. Until 5.57.0 this was 21/31/41/51,
+ *     from the modified Wavy 0.6.2. Players are not fully sure of exactly 50.
+ *   - levels = level of the bases in count ($Level, patched in clientlib-patch.js)
  * Results are cached per position for CACHE_MS.
  *
  * Distance lines (TA Wavy has none; the work order asks for them): while the
@@ -46,8 +51,11 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 /** English fallback for the panel texts (used when a key is missing from i18n.js). */
 const FALLBACK = {
     wavyTitle: 'Wavy',
-    wavyCount: 'Forgotten bases within attack range: {count} ({countW}) · {waves} waves',
-    wavyCountOne: 'Forgotten bases within attack range: {count} ({countW}) · 1 wave',
+    wavyReach: 'Forgotten bases that can attack this spot: {countW} · {waves} waves',
+    wavyReachOne: 'Forgotten bases that can attack this spot: {countW} · 1 wave',
+    wavyRange: 'Forgotten bases in your attack range from here: {count}',
+    wavyReachTip: 'Forgotten bases within {radius} fields: they have a smaller attack range than you. This number sets the waves: up to 19 = 1, 20-29 = 2, 30-39 = 3, 40-49 = 4, 50 or more = 5.',
+    wavyRangeTip: 'Forgotten bases a base on this spot can attack: within {range} fields. This number does not count for the waves. The levels below belong to these bases.',
     wavyLevels: 'Levels: {levels}',
 };
 
@@ -68,13 +76,9 @@ const STATUS_INFOS = [
     'RegionRuinStatusInfo',
 ];
 
-/** Waves from the number of Forgotten bases within floor(range) (TA Wavy's table). */
-export function wavesFor(count) {
-    if (count <= 21) return 1;
-    if (count <= 31) return 2;
-    if (count <= 41) return 3;
-    if (count <= 51) return 4;
-    return 5;
+/** Waves (1-5) from the number of Forgotten bases that can attack the spot: one per full ten. */
+export function wavesFor(countW) {
+    return Math.min(5, Math.max(1, Math.floor(countW / 10)));
 }
 
 /** {level: count} → "2×31, 2×30, 4×29" (highest level first), '-' when empty. */
@@ -103,8 +107,8 @@ function baseLevel(obj) {
 }
 
 /**
- * Forgotten bases around (x, y), TA Wavy's scan.
- * @returns {{count: number, countW: number, waves: number, levels: Object<number, number>}}
+ * Forgotten bases around (x, y): count = within range, countW = within radius (they can attack x, y).
+ * @returns {{count: number, countW: number, waves: number, levels: Object<number, number>, range: number, radius: number}}
  */
 export function scanWaves(world, x, y, range) {
     const type = npcBaseType();
@@ -126,7 +130,7 @@ export function scanWaves(world, x, y, range) {
             if (level !== null && Number.isFinite(level)) levels[level] = (levels[level] || 0) + 1;
         }
     }
-    return { count, countW, waves: wavesFor(countW), levels };
+    return { count, countW, waves: wavesFor(countW), levels, range, radius: floored };
 }
 
 /** Own bases as [{x, y}]. */
@@ -263,8 +267,10 @@ export class Wavy {
             if (!panel) return;
             const r = this.info(pos.x, pos.y);
             panel.title.setValue(tr('wavyTitle'));
-            panel.count.setValue(tr(r.waves === 1 ? 'wavyCountOne' : 'wavyCount',
-                { count: r.count, countW: r.countW, waves: r.waves }));
+            panel.reach.setValue(tr(r.waves === 1 ? 'wavyReachOne' : 'wavyReach', { countW: r.countW, waves: r.waves }));
+            panel.reach.setToolTipText(tr('wavyReachTip', { radius: r.radius }));
+            panel.range.setValue(tr('wavyRange', { count: r.count }));
+            panel.range.setToolTipText(tr('wavyRangeTip', { range: r.range }));
             panel.levels.setValue(tr('wavyLevels', { levels: formatLevels(r.levels) }));
             widget.add(panel.container);   // a qx widget has one parent: this moves it
             this._selected = pos;
@@ -289,12 +295,14 @@ export class Wavy {
                 marginTop: 6, textColor: 'text-region-tooltip',
             });
             const title = new qx.ui.basic.Label('Wavy').set({ font: 'font_size_14', textColor: 'text-region-value' });
-            const count = new qx.ui.basic.Label('');
+            const reach = new qx.ui.basic.Label('');
+            const range = new qx.ui.basic.Label('');
             const levels = new qx.ui.basic.Label('').set({ textColor: 'text-region-value' });
             box.add(title);
-            box.add(count);
+            box.add(reach);
+            box.add(range);
             box.add(levels);
-            this._panel = { container: box, title, count, levels };
+            this._panel = { container: box, title, reach, range, levels };
         } catch (e) {
             this._warn('could not build the panel', e);
         }
