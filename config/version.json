@@ -1,8 +1,29 @@
 {
-  "version": "5.59.0",
+  "version": "5.59.1",
   "date": "2026-12-31",
   "important": false,
   "changelog": [
+    {
+      "version": "5.59.1",
+      "date": "2026-12-31",
+      "changes": {
+        "en": [
+          "CampTracker, who caused the respawn: a plain name is only shown when it is certain (the destroyed target itself was found and there is no other candidate)",
+          "A name with \"?\" is a guess based on time and tunnel or sector; two candidates are both shown with \"?\", with more there is no name",
+          "The name can still change in the first minutes, when a second player's attack comes in"
+        ],
+        "de": [
+          "CampTracker, wer den Respawn ausgelöst hat: ein Name ohne Zusatz steht nur da, wenn er sicher ist (das zerstörte Ziel selbst wurde gefunden und es gibt keinen anderen Kandidaten)",
+          "Ein Name mit \"?\" ist eine Vermutung nach Zeit und Tunnel oder Sektor; zwei Kandidaten stehen beide mit \"?\" da, bei mehr gibt es keinen Namen",
+          "In den ersten Minuten kann sich der Name noch ändern, wenn der Angriff eines zweiten Spielers eintrifft"
+        ],
+        "nl": [
+          "CampTracker, wie de repop veroorzaakte: een naam zonder voorbehoud staat er alleen als het zeker is (het vernietigde target zelf is gevonden en er is geen andere kandidaat)",
+          "Een naam met \"?\" is een vermoeden op tijd en tunnel of sector; twee kandidaten staan er allebei met \"?\", bij meer komt er geen naam",
+          "In de eerste minuten kan de naam nog veranderen, als de aanval van een tweede speler binnenkomt"
+        ]
+      }
+    },
     {
       "version": "5.59.0",
       "date": "2026-12-31",
@@ -90,30 +111,6 @@
           "Nog niet gekoppeld? De LayoutScanner-melding noemt nu beide opties, koppelen of de scanner uitzetten, met een link naar de gids in je eigen taal",
           "Na het registreren staat in de chat \"Geregistreerd ✓ – sleutel opgeslagen\"",
           "Installatiegids: genummerde stappen met een schermafbeelding, en waar een config-export voor is (een back-up voor jezelf, nooit naar iemand sturen)"
-        ]
-      }
-    },
-    {
-      "version": "5.56.2",
-      "date": "2026-12-30",
-      "changes": {
-        "en": [
-          "Loot Summary: every value now stands under its own icon; until now the tiberium icon showed research, crystal showed tiberium, credits showed crystal and research showed credits",
-          "The Tib/Crystal bar now compares tiberium with crystal (it compared research with tiberium)",
-          "/st plunder: crystal was shown as Tib and research as Crystal; all resources now have their own name, credits and research get a column when there are any",
-          "The total in the Loot Summary was always right"
-        ],
-        "de": [
-          "Beute-Übersicht: jeder Wert steht jetzt unter seinem eigenen Symbol; bisher zeigte das Tiberium-Symbol Forschung, Kristall zeigte Tiberium, Credits zeigte Kristall und Forschung zeigte Credits",
-          "Der Tib/Kristall-Balken vergleicht jetzt Tiberium mit Kristall (bisher Forschung mit Tiberium)",
-          "/st plunder: Kristall stand als Tib da und Forschung als Kristall; jede Ressource hat jetzt ihren richtigen Namen, Credits und Forschung bekommen eine Spalte, wenn es welche gibt",
-          "Die Beute-Summe in der Übersicht war immer richtig"
-        ],
-        "nl": [
-          "Loot-overzicht: elke waarde staat nu onder zijn eigen icoon; tot nu toe toonde het tiberium-icoon research, crystal toonde tiberium, credits toonde crystal en research toonde credits",
-          "De Tib/Crystal-balk vergelijkt nu tiberium met crystal (dat was research met tiberium)",
-          "/st plunder: crystal stond er als Tib en research als Crystal; elke resource heeft nu zijn juiste naam, credits en research krijgen een kolom als ze er zijn",
-          "Het totaal in het loot-overzicht klopte altijd al"
         ]
       }
     }

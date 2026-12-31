@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.59.1] — 2026-12-31
+
+Userscript, handleiding en `config/*.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.
+
+### CampTracker: repop-naam alleen zonder voorbehoud als hij zeker is
+- Praktijkregels van de alliantieleider: wie zijn eigen gevecht tot het eind bekijkt ziet de spawn 3-5 s later; twee outposts in dezelfde seconde vernietigd komt vaak voor en soms respawnt er maar één; een spawn kan buiten je bereik vallen (andere kant van de tunnel)
+- "Naam": het verdwenen target zelf staat bij de server, elk target dat rond de spawn verdween is verklaard, en er is geen andere speler binnen de marge (10 s, tunnel of sector)
+- "Naam?": alleen tijd + tunnel of tijd + sector, of er verdween nog een target waarvan de vernietiger niet bekend is. Twee kandidaten: "Naam1? / Naam2?". Drie of meer: geen naam
+- Alle zes pogingen (tot 210 s) worden nu gebruikt: meldt een tweede kandidaat zich later, dan wordt de naam bijgewerkt. Spawns kort na elkaar delen één serverantwoord
+- De marge van 10 s blijft: die dekt de 3-5 s vertraging van regel 1
+- Tests: `tests/repop.test.mjs`
+
 ## [5.59.0] — 2026-12-31
 
 Userscript, server, handleiding en `config/*.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`. Geen nginx-wijziging.
