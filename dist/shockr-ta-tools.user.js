@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.58.0
+// @version         5.59.0
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -105,7 +105,7 @@ var ShockrTools = (() => {
   var define_ST_PLUGIN_SHORT_default = { AllianceScanner: { en: "Scans the bases of your alliance members", de: "Scannt die Basen deiner Allianzmitglieder", nl: "Scant de bases van je alliance-leden" }, ArmyOverview: { en: "Base, defense, army and repair charges of every base in one panel", de: "Basis, Verteidigung, Armee und Reparaturladungen jeder Basis in einem Panel", nl: "Base, defense, leger en repair charges van elke base in \xE9\xE9n paneel" }, AttackRange: { en: "Attack range circle around your own bases", de: "Angriffsreichweite als Kreis um deine eigenen Basen", nl: "Aanvalsbereik als cirkel rond je eigen bases" }, AttackTracker: { en: "Logs your attacks on Forgotten targets", de: "Meldet deine Angriffe auf Forgotten-Ziele", nl: "Meldt je aanvallen op Forgotten-targets" }, AutoCollect: { en: "Collects the resource packages of all your bases automatically", de: "Sammelt die Ressourcenpakete aller deiner Basen automatisch ein", nl: "Verzamelt de resource-pakketten van al je bases automatisch" }, AutoRepair: { en: "Repairs damaged units right after every attack", de: "Repariert besch\xE4digte Einheiten direkt nach jedem Angriff", nl: "Repareert beschadigde units direct na elke aanval" }, BaseInfo: { en: "Offense/defense level and number at player bases", de: "Offensiv-/Defensivlevel und Nummer an Spielerbasen", nl: "Offense-/defense-level en nummer bij spelerbases" }, BaseStatus: { en: "One panel with cooldown, protection, alert and support weapon of every base", de: "Ein Panel mit Cooldown, Schutz, Alarm und Unterst\xFCtzungswaffe jeder Basis", nl: "E\xE9n paneel met cooldown, protection, alert en support weapon van elke base" }, CampTracker: { en: "FG base markers on the world map", de: "FG-Basen-Markierungen auf der Weltkarte", nl: "FG-base markers op de wereldkaart" }, ChatHelper: { en: "Clickable coordinates, BB-code shortcuts and contacts in chat", de: "Anklickbare Koordinaten, BB-Code-K\xFCrzel und Kontakte im Chat", nl: "Klikbare co\xF6rdinaten, BB-code-sneltoetsen en contacten in de chat" }, ChatManager: { en: "Chat: close at start, longer history, your name highlighted, links clickable", de: "Chat: beim Start schlie\xDFen, l\xE4ngerer Verlauf, dein Name hervorgehoben, Links anklickbar", nl: "Chat: dichtklappen bij opstarten, langere geschiedenis, je naam gemarkeerd, links klikbaar" }, FormationSaver: { en: "Save attack formations by name and load them back", de: "Angriffsformationen unter einem Namen speichern und laden", nl: "Aanvalsformaties op naam opslaan en terugladen" }, GhoztWatch: { en: "Follow enemy players over time, with chat alerts", de: "Feindliche Spieler \xFCber Zeit verfolgen, mit Chat-Meldungen", nl: "Vijandelijke spelers over tijd volgen, met chatmeldingen" }, KillInfo: { en: "Plunder panel for the selected Forgotten base", de: "Pl\xFCnder-Panel f\xFCr die gew\xE4hlte Forgotten-Basis", nl: "Plunderpaneel voor de geselecteerde Forgotten-base" }, LayoutScanner: { en: "Scans nearby Forgotten base layouts for the alliance", de: "Scannt Layouts naher Forgotten-Basen f\xFCr die Allianz", nl: "Scant layouts van Forgotten-bases in de buurt voor de alliance" }, LootSummary: { en: "Lootable resources of a Forgotten target in the info panel", de: "Pl\xFCnderbare Ressourcen eines Forgotten-Ziels im Infofenster", nl: "Plunderbare resources van een Forgotten-target in het infopaneel" }, MapLabels: { en: "Who views, claimed or attacked a Forgotten target", de: "Wer ein Forgotten-Ziel ansieht, reserviert oder angegriffen hat", nl: "Wie een Forgotten-target bekijkt, claimde of aanviel" }, MarkerNav: { en: "List of your map markers, click to jump to one", de: "Liste deiner Kartenmarkierungen, Klick springt hin", nl: "Lijst van je kaartmarkers, klik om erheen te springen" }, McvTimer: { en: "Progress to the next MCV in a small movable panel", de: "Fortschritt zum n\xE4chsten MBF in einem kleinen verschiebbaren Panel", nl: "Voortgang naar de volgende MCV in een klein verplaatsbaar paneel" }, MissionHider: { en: "Hide the mission tracker on the left", de: "Das Missionsfenster links ausblenden", nl: "De mission tracker links verbergen" }, MovableMenu: { en: "Drag game windows and menus to another spot", de: "Spielfenster und Men\xFCs an eine andere Stelle ziehen", nl: "Game-vensters en menu's naar een andere plek slepen" }, PlayerStatus: { en: "Alliance base colors by online status", de: "Allianz-Basisfarben nach Online-Status", nl: "Alliance-basekleuren op online-status" }, PoiAnalyser: { en: "Alliance POI bonuses on the map and in the info panel", de: "Allianz-POI-Boni auf der Karte und im Infofenster", nl: "Alliance-POI-bonussen op de kaart en in het infopaneel" }, ProductionOverview: { en: "Production per base per hour in one panel", de: "Produktion pro Basis pro Stunde in einem Panel", nl: "Productie per base per uur in \xE9\xE9n paneel" }, PvpAlert: { en: "Alarm when your base is attacked while the game is in the background", de: "Alarm, wenn deine Basis angegriffen wird, w\xE4hrend das Spiel im Hintergrund ist", nl: "Alarm als je base wordt aangevallen terwijl de game op de achtergrond staat" }, RepairGuard: { en: "Blocks the Repair All buttons", de: "Blockiert die Repair-All-Buttons", nl: "Blokkeert de Repair All-knoppen" }, ResourceOverview: { en: "Storage per base: how full, and when it is full", de: "Lager pro Basis: wie voll, und wann es voll ist", nl: "Opslag per base: hoe vol, en wanneer hij vol is" }, SectorHud: { en: "Sector HUD with view coordinates and POIs per sector", de: "Sektor-HUD mit Ansichtskoordinaten und POIs pro Sektor", nl: "Sector-HUD met kijkco\xF6rdinaten en POI's per sector" }, SpamBlock: { en: "Hide in-game mail from players you block", de: "Ingame-Mails blockierter Spieler ausblenden", nl: "In-game mail van geblokkeerde spelers verbergen" }, SupportCalibrate: { en: "Calibrate all support weapons on a base in one click from the world-map menu", de: "Alle Unterst\xFCtzungswaffen mit einem Klick im Weltkarten-Men\xFC auf eine Basis kalibrieren", nl: "Alle support weapons met \xE9\xE9n klik vanuit het wereldkaart-menu op een base kalibreren" }, TargetBoard: { en: "In-game overview of alliance targets \u2014 who is watching and who is attacking", de: "In-Game-\xDCbersicht der Allianz-Ziele \u2014 wer schaut und wer greift an", nl: "In-game overzicht van alliance-targets \u2014 wie kijkt en wie valt aan" }, TargetWatcher: { en: "Tells the alliance which target you are looking at", de: "Zeigt der Allianz, welches Ziel du ansiehst", nl: "Laat de alliance zien welk target je bekijkt" }, TransferAll: { en: "Pull all tiberium and crystal into one base in one click", de: "Alles Tiberium und Kristall mit einem Klick in eine Basis holen", nl: "Alle tiberium en crystal met \xE9\xE9n klik naar \xE9\xE9n base halen" }, TunnelInfo: { en: "Tunnel level, required offense and influence range", de: "Tunnel-Level, ben\xF6tigte Offensive und Einflussbereich", nl: "Tunnel-level, benodigde offense en invloedsbereik" }, TunnelPoiAnalyzer: { en: "Who activates each tunnel exit, spawn-risk bases, worthless POIs", de: "Wer Tunnelausg\xE4nge aktiviert, Basen mit Spawn-Risiko, wertlose POIs", nl: "Wie tunnel exits activeert, bases met spawn-risico, waardeloze POI's" }, UpgradeCalc: { en: "Upgrade cost and saving time per building", de: "Upgrade-Kosten und Sparzeit pro Geb\xE4ude", nl: "Upgrade-kosten en spaartijd per gebouw" }, UpgradePriority: { en: "Which production building to upgrade first, per resource, over all bases", de: "Welches Produktionsgeb\xE4ude zuerst ausbauen, pro Ressource, \xFCber alle Basen", nl: "Welk productiegebouw eerst upgraden, per resource, over alle bases" }, WatchList: { en: "Claim Forgotten targets you intend to attack", de: "Forgotten-Ziele reservieren, die du angreifen willst", nl: "Forgotten-targets claimen die je wilt aanvallen" }, Wavy: { en: "Forgotten attack waves per base", de: "Forgotten-Angriffswellen pro Basis", nl: "Forgotten-aanvalsgolven per base" } };
 
   // <define:__ST_WHATS_NEW__>
-  var define_ST_WHATS_NEW_default = { en: 'McvTimer: two expected dates next to the production time, e.g. "85d production \xB7 ~25d with loot \xB7 ~24d measured"', de: 'McvTimer: zwei erwartete Termine neben der Produktionszeit, z. B. "85d Produktion \xB7 ~25d mit Beute \xB7 ~24d gemessen"', nl: 'McvTimer: twee verwachte datums naast de productietijd, bijv. "85d productie \xB7 ~25d met loot \xB7 ~24d gemeten"' };
+  var define_ST_WHATS_NEW_default = { en: 'CampTracker: the chat line for a new spawn now also names who caused the respawn, e.g. "New L51 Outpost spawned at 191:306 \u2014 Ellli4253"', de: 'CampTracker: die Chatzeile bei einem neuen Spawn nennt jetzt auch, wer den Respawn ausgel\xF6st hat, z. B. "Neues L51 Au\xDFenposten erschienen bei 191:306 \u2014 Ellli4253"', nl: 'CampTracker: de chatmelding bij een nieuwe spawn noemt nu ook wie de repop veroorzaakte, bijv. "Nieuw L51 Outpost verschenen op 191:306 \u2014 Ellli4253"' };
 
   // lib/game-ready.js
   async function waitForGame({ maxAttempts = 200, intervalMs = 100 } = {}) {
@@ -4091,16 +4091,16 @@ var ShockrTools = (() => {
         const alliance = md.get_Alliance();
         allianceId = alliance ? alliance.get_Id() : 0;
       }
-      let worldId3 = 0;
+      let worldId4 = 0;
       try {
-        worldId3 = md.get_Server().get_WorldId();
+        worldId4 = md.get_Server().get_WorldId();
       } catch {
       }
-      if (!worldId3) {
+      if (!worldId4) {
         const m = location.pathname.match(/\/(\d+)\/index\.aspx/i);
-        worldId3 = m ? Number(m[1]) : 0;
+        worldId4 = m ? Number(m[1]) : 0;
       }
-      return { id: id || 0, name: name || "", allianceId: allianceId || 0, worldId: worldId3 };
+      return { id: id || 0, name: name || "", allianceId: allianceId || 0, worldId: worldId4 };
     } catch {
       return null;
     }
@@ -5303,6 +5303,534 @@ var ShockrTools = (() => {
   var REPORT_CAMP_TYPES = Object.freeze({ 1: "camp", 2: "camp", 3: "outpost", 4: "base", 10: "infected" });
   var MAP_CAMP_TYPES = Object.freeze({ 1: "camp", 2: "camp", 3: "outpost", 4: "base", 7: "infected" });
 
+  // lib/repop.js
+  var TUNNEL_RADIUS = 10;
+  var TIME_BEFORE_MS = 10 * 1e3;
+  var TIME_AFTER_MS = 2 * 1e3;
+  var TARGET_MAX_MS = 3 * 60 * 1e3;
+  var RETRY_MS = [8, 20, 45, 90, 150, 210].map((s) => s * 1e3);
+  var MAX_PENDING = 5;
+  var NAMES_MAX = 50;
+  function matchRepop(spawn, destroyed, { offset = 0, sectorOf: sectorOf2 = () => null, last = false } = {}) {
+    const rows = destroyed.map((d) => ({
+      d,
+      delta: spawn.at + offset - d.timestamp,
+      dist: Math.hypot(d.targetX - spawn.x, d.targetY - spawn.y)
+    }));
+    const pick = (list, by) => {
+      if (!list.length) return null;
+      const best = list.reduce((a, b) => Math.abs(b.delta) < Math.abs(a.delta) ? b : a);
+      return { playerName: best.d.playerName, by, deltaMs: Math.round(best.delta) };
+    };
+    const near = (list) => {
+      const inTunnel = list.filter((r) => r.dist <= TUNNEL_RADIUS);
+      return inTunnel.length ? inTunnel : list;
+    };
+    const target = rows.filter((r) => Math.abs(r.delta) <= TARGET_MAX_MS && spawn.gone.some((g) => r.d.targetId ? r.d.targetId === g.id : r.d.targetX === g.x && r.d.targetY === g.y));
+    if (target.length) return pick(near(target), "target");
+    const timed = rows.filter((r) => r.delta <= TIME_BEFORE_MS && r.delta >= -TIME_AFTER_MS);
+    const tunnel = timed.filter((r) => r.dist <= TUNNEL_RADIUS);
+    if (tunnel.length) return pick(tunnel, "tunnel");
+    if (!last) return null;
+    const own = sectorOf2(spawn.x, spawn.y);
+    if (own === null || own === void 0) return null;
+    const sector = timed.filter((r) => sectorOf2(r.d.targetX, r.d.targetY) === own);
+    return new Set(sector.map((r) => r.d.playerName)).size === 1 ? pick(sector, "sector") : null;
+  }
+  var RepopNames = class {
+    /**
+     * @param {{api, say: (html: string) => void, worldId: () => ?number,
+     *          sectorOf?: (x, y) => ?number, chatRoot?: () => ?Element}} deps
+     */
+    constructor({ api, say: say4, worldId: worldId4, sectorOf: sectorOf2, chatRoot = gameChatRoot }) {
+      this.api = api;
+      this.say = say4;
+      this.worldId = worldId4;
+      this.sectorOf = sectorOf2;
+      this.chatRoot = chatRoot;
+      this._timers = /* @__PURE__ */ new Map();
+      this._names = /* @__PURE__ */ new Map();
+      this._observer = null;
+      this._asking = null;
+    }
+    /** Show the spawn line; the name follows when it is known. */
+    announce(spawn, html) {
+      if (!this.api || !this.api.isConfigured || this._timers.size >= MAX_PENDING) {
+        this.say(html);
+        return;
+      }
+      const key = String(spawn.id);
+      this.say(`${html}<span data-st-repop="${escapeHtml(key)}"></span>`);
+      this._schedule(key, { ...spawn, inChat: this._spans(key).length > 0 }, html, 0);
+    }
+    stop() {
+      for (const timer of this._timers.values()) clearTimeout(timer);
+      this._timers.clear();
+      this._names.clear();
+      if (this._observer) this._observer.disconnect();
+      this._observer = null;
+    }
+    _schedule(key, spawn, html, n) {
+      const wait2 = Math.max(0, spawn.at + RETRY_MS[n] - Date.now());
+      this._timers.set(key, setTimeout(() => this._try(key, spawn, html, n), wait2));
+    }
+    async _try(key, spawn, html, n) {
+      const timer = this._timers.get(key);
+      const last = n === RETRY_MS.length - 1;
+      const res = await this._ask();
+      if (this._timers.get(key) !== timer) return;
+      const hit = res && matchRepop(spawn, res.destroyed, { offset: res.offset, sectorOf: this.sectorOf, last });
+      if (hit) {
+        this._timers.delete(key);
+        console.log(`[ST] CampTracker: repop at ${spawn.x}:${spawn.y} by ${hit.playerName} (${hit.by}, spawn seen ${(hit.deltaMs / 1e3).toFixed(1)} s after the report time)`);
+        this._show(key, spawn, html, hit.playerName);
+      } else if (last) {
+        this._timers.delete(key);
+      } else {
+        this._schedule(key, spawn, html, n + 1);
+      }
+    }
+    /** {destroyed, offset} from the server, one request at a time; null = no answer or an older server. */
+    _ask() {
+      if (this._asking) return this._asking;
+      const wid = this.worldId();
+      if (!wid) return Promise.resolve(null);
+      const t0 = Date.now();
+      this._asking = Promise.resolve(this.api.request("GET", `/api/attacks/alliance?worldId=${wid}&destroyed=1`)).then((res) => res && Array.isArray(res.destroyed) && Number.isFinite(res.serverTime) ? { destroyed: res.destroyed, offset: res.serverTime - (t0 + Date.now()) / 2 } : null).catch(() => null).finally(() => {
+        this._asking = null;
+      });
+      return this._asking;
+    }
+    _show(key, spawn, html, name) {
+      this._names.set(key, name);
+      if (this._names.size > NAMES_MAX) this._names.delete(this._names.keys().next().value);
+      this.fill();
+      this._observe();
+      if (!spawn.inChat && !this._spans(key).length) this.say(`${html} \u2014 ${escapeHtml(name)}`);
+    }
+    _spans(key) {
+      const root = this.chatRoot();
+      if (!root) return [];
+      return [...root.querySelectorAll("[data-st-repop]")].filter((el2) => key === void 0 || el2.getAttribute("data-st-repop") === key);
+    }
+    /** Put every known name in its span. Only changes what differs, so the observer does not loop. */
+    fill() {
+      for (const el2 of this._spans()) {
+        const name = this._names.get(el2.getAttribute("data-st-repop"));
+        if (name !== void 0 && el2.textContent !== ` \u2014 ${name}`) el2.textContent = ` \u2014 ${name}`;
+      }
+    }
+    _observe() {
+      const root = this.chatRoot();
+      if (this._observer || !root || typeof MutationObserver === "undefined") return;
+      this._observer = new MutationObserver(() => this.fill());
+      this._observer.observe(root, { childList: true, subtree: true });
+    }
+  };
+  function gameChatRoot() {
+    try {
+      return qx.core.Init.getApplication().getChat().getContentElement().getDomElement();
+    } catch {
+      return null;
+    }
+  }
+
+  // lib/map-overlay.js
+  function isWorldMapVisible() {
+    try {
+      const vis = ClientLib.Vis.VisMain.GetInstance();
+      return vis.get_Mode() === ClientLib.Vis.Mode.Region;
+    } catch {
+      return false;
+    }
+  }
+  function cellToScreen(x, y, fx = 0.5, fy = 0.5) {
+    const visMain = ClientLib.Vis.VisMain.GetInstance();
+    const region = visMain.get_Region();
+    return {
+      left: visMain.ScreenPosFromWorldPosX((x + fx) * region.get_GridWidth()),
+      top: visMain.ScreenPosFromWorldPosY((y + fy) * region.get_GridHeight())
+    };
+  }
+  function viewSize() {
+    const region = ClientLib.Vis.VisMain.GetInstance().get_Region();
+    return { width: region.get_ViewWidth(), height: region.get_ViewHeight() };
+  }
+  function visibleCellRange(margin = 1, maxCells = 80) {
+    const region = ClientLib.Vis.VisMain.GetInstance().get_Region();
+    const gw = region.get_GridWidth();
+    const gh = region.get_GridHeight();
+    const zoom = region.get_ZoomFactor() || 1;
+    const x0 = region.get_PosX() / gw;
+    const y0 = region.get_PosY() / gh;
+    const w = Math.min(region.get_ViewWidth() / zoom / gw, maxCells);
+    const h = Math.min(region.get_ViewHeight() / zoom / gh, maxCells);
+    return {
+      minX: Math.floor(x0) - margin,
+      minY: Math.floor(y0) - margin,
+      maxX: Math.ceil(x0 + w) + margin,
+      maxY: Math.ceil(y0 + h) + margin
+    };
+  }
+  function addToMap(el2) {
+    try {
+      const canvas = document.querySelector("canvas");
+      if (canvas && canvas.parentElement && el2.parentElement !== canvas.parentElement) {
+        canvas.parentElement.appendChild(el2);
+      }
+    } catch {
+    }
+  }
+  function attachMapEvents(owner, onMove, onData) {
+    const events = [];
+    const attach = (source, name, type, cb) => {
+      try {
+        webfrontend.phe.cnc.Util.attachNetEvent(source, name, type, owner, cb);
+        events.push({ source, name, type, cb });
+      } catch {
+      }
+    };
+    const region = ClientLib.Vis.VisMain.GetInstance().get_Region();
+    attach(region, "PositionChange", ClientLib.Vis.PositionChange, onMove);
+    attach(region, "ZoomFactorChange", ClientLib.Vis.ZoomFactorChange, onMove);
+    attach(region, "SectorUpdated", ClientLib.Vis.Region.SectorUpdated, onData);
+    attach(ClientLib.Data.MainData.GetInstance().get_Cities(), "Change", ClientLib.Data.CitiesChange, onData);
+    return events;
+  }
+  function detachMapEvents(owner, events) {
+    for (const ev of events) {
+      try {
+        webfrontend.phe.cnc.Util.detachNetEvent(ev.source, ev.name, ev.type, owner, ev.cb);
+      } catch {
+      }
+    }
+  }
+  function cityObjectType() {
+    try {
+      const t2 = ClientLib.Data.WorldSector.ObjectType.City;
+      if (typeof t2 === "number") return t2;
+    } catch {
+    }
+    return 1;
+  }
+
+  // lib/poi-util.js
+  var POI_KEYS = {
+    TiberiumBonus: "tib",
+    CrystalBonus: "cry",
+    PowerBonus: "pow",
+    InfanteryBonus: "inf",
+    VehicleBonus: "veh",
+    AirBonus: "air",
+    DefenseBonus: "def"
+  };
+  var KEY_ORDER = ["tib", "cry", "pow", "inf", "veh", "air", "def"];
+  var RESOURCE_KEYS = /* @__PURE__ */ new Set(["tib", "cry", "pow"]);
+  var BONUS_GETTERS = {
+    tib: "get_POITiberiumBonus",
+    cry: "get_POICrystalBonus",
+    pow: "get_POIPowerBonus",
+    inf: "get_POIInfantryBonus",
+    veh: "get_POIVehicleBonus",
+    air: "get_POIAirBonus",
+    def: "get_POIDefenseBonus"
+  };
+  var SECTOR_FALLBACK = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"];
+  var SECTOR_TR = ["south", "southwest", "west", "northwest", "north", "northeast", "east", "southeast"];
+  function fmtNumber(n) {
+    n = Number(n) || 0;
+    const a = Math.abs(n);
+    if (a >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + "G";
+    if (a >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    if (a >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k";
+    return String(Math.round(n * 10) / 10);
+  }
+  function fmtBonus(key, value, sign = false) {
+    const s = sign && value > 0 ? "+" : "";
+    return RESOURCE_KEYS.has(key) ? `${s}${fmtNumber(value)}/h` : `${s}${fmtNumber(value)}%`;
+  }
+  function poiKey(poiType) {
+    try {
+      const e = ClientLib.Base.EPOIType;
+      for (const name of Object.keys(POI_KEYS)) if (e[name] === poiType) return POI_KEYS[name];
+    } catch {
+    }
+    return null;
+  }
+  function sectorNo(x, y, worldWidth, worldHeight, count) {
+    const dx = x - Math.floor(worldWidth / 2);
+    const dy = y - Math.floor(worldHeight / 2);
+    const turn = Math.atan2(-dx, dy) / (2 * Math.PI);
+    const slice = Math.round(turn * count);
+    return (slice % count + count) % count;
+  }
+  function worldGeometry() {
+    try {
+      const s = ClientLib.Data.MainData.GetInstance().get_Server();
+      const g = { width: s.get_WorldWidth(), height: s.get_WorldHeight(), count: s.get_SectorCount() };
+      return g.width > 0 && g.height > 0 && g.count > 0 ? g : null;
+    } catch {
+      return null;
+    }
+  }
+  function sectorAbbr(i) {
+    try {
+      const name = SECTOR_TR[i];
+      const text = name ? String(qx.core.Init.getApplication().tr(`tnf:${name} abbr`)) : "";
+      if (text && !text.startsWith("tnf:")) return text;
+    } catch {
+    }
+    return SECTOR_FALLBACK[i] || String(i);
+  }
+  function ownAlliance() {
+    try {
+      const a = ClientLib.Data.MainData.GetInstance().get_Alliance();
+      if (!a || typeof a.get_Exists === "function" && !a.get_Exists()) return null;
+      const id = Number(a.get_Id());
+      return id > 0 ? { id, name: String(a.get_Name() || "") } : null;
+    } catch {
+      return null;
+    }
+  }
+  function allianceBonuses() {
+    try {
+      const a = ClientLib.Data.MainData.GetInstance().get_Alliance();
+      if (!ownAlliance()) return null;
+      let ranks = [];
+      try {
+        ranks = a.get_POIRankScore() || [];
+      } catch {
+      }
+      let begin = 0;
+      try {
+        begin = ClientLib.Base.EPOIType.RankedTypeBegin;
+      } catch {
+      }
+      const out = [];
+      for (const [name, key] of Object.entries(POI_KEYS)) {
+        let value = 0;
+        try {
+          value = Number(a[BONUS_GETTERS[key]]()) || 0;
+        } catch {
+        }
+        let rs = null;
+        try {
+          rs = ranks[ClientLib.Base.EPOIType[name] - begin] || null;
+        } catch {
+        }
+        out.push({ key, value, rank: rs ? rs.r : null, score: rs ? rs.s : null });
+      }
+      return out;
+    } catch {
+      return null;
+    }
+  }
+  function ownedPois() {
+    try {
+      const a = ClientLib.Data.MainData.GetInstance().get_Alliance();
+      if (!ownAlliance()) return [];
+      return (a.get_OwnedPOIs() || []).map((p) => ({ x: Number(p.x), y: Number(p.y), level: Number(p.l), worldType: p.t }));
+    } catch {
+      return [];
+    }
+  }
+  function poiObjectType() {
+    try {
+      const v = ClientLib.Data.WorldSector.ObjectType.PointOfInterest;
+      if (typeof v === "number") return v;
+    } catch {
+    }
+    return 4;
+  }
+  function poiFromVisObject(obj) {
+    try {
+      if (!obj) return null;
+      const visType = ClientLib.Vis.VisObject.EObjectType.RegionPointOfInterest;
+      if (typeof obj.get_VisObjectType === "function" && obj.get_VisObjectType() !== visType) return null;
+      const worldType = obj.get_Type();
+      let tunnel;
+      try {
+        tunnel = ClientLib.Data.WorldSector.WorldObjectPointOfInterest.EPOIType.TunnelExit;
+      } catch {
+        tunnel = void 0;
+      }
+      if (tunnel !== void 0 && worldType === tunnel) return null;
+      const poiType = ClientLib.Base.PointOfInterestTypes.GetPOITypeFromWorldPOIType(worldType);
+      const key = poiKey(poiType);
+      if (!key) return null;
+      return {
+        key,
+        poiType,
+        level: Number(obj.get_Level()),
+        ownerId: Number(obj.get_OwnerAllianceId()) || 0,
+        ownerName: String(typeof obj.get_OwnerAllianceName === "function" && obj.get_OwnerAllianceName() || "")
+      };
+    } catch {
+      return null;
+    }
+  }
+  function visiblePois() {
+    const md = ClientLib.Data.MainData.GetInstance();
+    const world = md.get_World();
+    const region = ClientLib.Vis.VisMain.GetInstance().get_Region();
+    const gw = region.get_GridWidth();
+    const gh = region.get_GridHeight();
+    const type = poiObjectType();
+    const range = visibleCellRange();
+    const out = [];
+    for (let y = range.minY; y <= range.maxY; y++) {
+      for (let x = range.minX; x <= range.maxX; x++) {
+        try {
+          const w = world.GetObjectFromPosition(x, y);
+          if (!w || w.Type !== type) continue;
+          const poi = poiFromVisObject(region.GetObjectFromPosition(x * gw, y * gh));
+          if (poi) out.push({ x, y, ...poi });
+        } catch {
+        }
+      }
+    }
+    return out;
+  }
+  function poiScore(level2) {
+    try {
+      return Number(ClientLib.Base.PointOfInterestTypes.GetScoreByLevel(level2)) || 0;
+    } catch {
+      return 0;
+    }
+  }
+  function realPoiDelta(ctx, total) {
+    const { own, ownerIsAlliance, poiScore: ps, rank, score, nextScore, prevScore } = ctx;
+    const current = total(rank, score);
+    if (own) {
+      if (prevScore <= 0 || score - ps >= prevScore) return { kind: "loss", value: current - total(rank, score - ps) };
+      return { kind: "loss", value: null };
+    }
+    if (!score) return { kind: "gain", value: null };
+    if (nextScore <= 0 || rank <= 1) return { kind: "gain", value: total(rank, score + ps) - current };
+    if (ownerIsAlliance) return { kind: "gain", value: null };
+    if (score + ps > nextScore) return { kind: "gain", value: null };
+    if (score + ps < nextScore) return { kind: "gain", value: total(rank, score + ps) - current };
+    return { kind: "gain", value: total(rank - 1, score + ps) - current };
+  }
+  function rankedPoiDelta(ctx, rows, total) {
+    let others = rows.map((r) => ({ a: r.a, pois: Number(r.pois) || 0 }));
+    const isGain = !ctx.own;
+    if (isGain && ctx.poiOwnerId) {
+      const owner = others.find((r) => r.a === ctx.poiOwnerId);
+      if (owner) {
+        owner.pois -= ctx.poiScore;
+        others.sort((a, b) => b.pois - a.pois);
+      }
+    }
+    const newScore = ctx.score + (isGain ? ctx.poiScore : -ctx.poiScore);
+    let i = 0;
+    while (i < others.length && others[i].pois > newScore) i++;
+    const current = total(ctx.rank, ctx.score);
+    const next = total(i + 1, newScore);
+    return { kind: isGain ? "gain" : "loss", value: isGain ? next - current : current - next };
+  }
+  function poiDeltaContext(poiType, poiOwnerId, ownId, poiScoreValue) {
+    try {
+      const md = ClientLib.Data.MainData.GetInstance();
+      const rs = md.get_Alliance().get_POIRankScore()[poiType - ClientLib.Base.EPOIType.RankedTypeBegin];
+      if (!rs) return null;
+      const factor = md.get_Server().get_POIGlobalBonusFactor();
+      const util = ClientLib.Base.PointOfInterestTypes;
+      let noAlliance = 0;
+      try {
+        noAlliance = webfrontend.gui.widgets.AllianceLabel.ESpecialNoAllianceName;
+      } catch {
+      }
+      return {
+        own: poiOwnerId === ownId,
+        ownerIsAlliance: !!poiOwnerId && poiOwnerId !== noAlliance,
+        poiScore: poiScoreValue,
+        rank: rs.r,
+        score: rs.s,
+        nextScore: rs.ns,
+        prevScore: rs.ps,
+        total: (rank, s) => util.GetTotalBonusByType(poiType, rank, s, factor)
+      };
+    } catch {
+      return null;
+    }
+  }
+  var RANKING_CACHE_MS = 10 * 60 * 1e3;
+  var RANKING_RETRY_MS = 30 * 1e3;
+  var rankingCache = {};
+  var rankingInflight = {};
+  function fetchPoiRanking(poiType, ownId, done) {
+    const hit = rankingCache[poiType];
+    if (hit && hit.expire >= Date.now()) {
+      done(hit.rows);
+      return true;
+    }
+    const busy = rankingInflight[poiType];
+    if (busy && Date.now() - busy.since < RANKING_RETRY_MS) {
+      busy.waiting.push(done);
+      return true;
+    }
+    rankingInflight[poiType] = { since: Date.now(), waiting: [done] };
+    try {
+      const R = ClientLib.Data.Ranking;
+      const E = ClientLib.Base.EPOIType;
+      const rankingType = {
+        [E.TiberiumBonus]: R.ERankingType.BonusTiberium,
+        [E.CrystalBonus]: R.ERankingType.BonusCrystal,
+        [E.PowerBonus]: R.ERankingType.BonusPower,
+        [E.InfanteryBonus]: R.ERankingType.BonusInfantry,
+        [E.VehicleBonus]: R.ERankingType.BonusVehicles,
+        [E.AirBonus]: R.ERankingType.BonusAircraft,
+        [E.DefenseBonus]: R.ERankingType.BonusDefense
+      }[poiType];
+      const sortColumn = {
+        [R.ERankingType.BonusTiberium]: R.ESortColumn.TiberiumScore,
+        [R.ERankingType.BonusCrystal]: R.ESortColumn.CrystalScore,
+        [R.ERankingType.BonusPower]: R.ESortColumn.PowerScore,
+        [R.ERankingType.BonusInfantry]: R.ESortColumn.InfantryScore,
+        [R.ERankingType.BonusVehicles]: R.ESortColumn.VehicleScore,
+        [R.ERankingType.BonusAircraft]: R.ESortColumn.AircraftScore,
+        [R.ERankingType.BonusDefense]: R.ESortColumn.DefenseScore
+      }[rankingType];
+      const lastIndex = Object.keys(ClientLib.Res.ResMain.GetInstance().GetGamedata().poibmbr).length;
+      ClientLib.Net.CommunicationManager.GetInstance().SendSimpleCommand("RankingGetData", {
+        firstIndex: 0,
+        lastIndex,
+        view: R.EViewType.Alliance,
+        rankingType,
+        sortColumn,
+        ascending: true
+      }, webfrontend.phe.cnc.Util.createEventDelegate(ClientLib.Net.CommandResult, null, (ctx, data) => {
+        const waiting = rankingInflight[poiType] ? rankingInflight[poiType].waiting : [];
+        delete rankingInflight[poiType];
+        if (!data || !Array.isArray(data.a)) return;
+        const rows = data.a.filter((r) => r.a !== ownId).map((r) => ({ a: r.a, pois: r.pois || 0 }));
+        rankingCache[poiType] = { expire: Date.now() + RANKING_CACHE_MS, rows };
+        for (const fn of waiting) fn(rows);
+      }), null);
+      return true;
+    } catch {
+      delete rankingInflight[poiType];
+      return false;
+    }
+  }
+  function sectorSummary(pois, ownId, geo) {
+    const out = [];
+    for (let i = 0; i < geo.count; i++) out.push({ sector: i, own: 0, enemy: 0, free: 0, status: "none" });
+    for (const p of pois) {
+      const s = out[sectorNo(p.x, p.y, geo.width, geo.height, geo.count)];
+      if (!s) continue;
+      if (!p.ownerId) s.free++;
+      else if (ownId && p.ownerId === ownId) s.own++;
+      else s.enemy++;
+    }
+    for (const s of out) {
+      if (s.own > 0 && s.own >= s.enemy) s.status = "own";
+      else if (s.enemy > 0) s.status = "enemy";
+    }
+    return out;
+  }
+
   // plugins/camp-tracker.js
   var DEFAULTS = {
     size: 24,
@@ -5317,7 +5845,7 @@ var ShockrTools = (() => {
     get description() {
       return t("descCampTracker");
     }
-    constructor(config, cli) {
+    constructor(config, cli, api = null) {
       this.name = "CampTracker";
       this.config = config;
       this.running = false;
@@ -5326,6 +5854,10 @@ var ShockrTools = (() => {
       this._updateTimer = null;
       this._lastStep = -1;
       this._events = [];
+      this._live = null;
+      this._gone = [];
+      this._repop = new RepopNames({ api, say: chatMessage, worldId, sectorOf });
+      this.onTargetGone = null;
       this._onRegionChange = () => this._updatePositions();
       this._onSectorUpdate = () => this._scheduleUpdate();
       this._onCitiesChange = () => this._scheduleUpdate();
@@ -5372,6 +5904,9 @@ var ShockrTools = (() => {
       }
       this.markers.clear();
       this._firstUpdate = true;
+      this._live = null;
+      this._gone = [];
+      this._repop.stop();
       if (this._updateTimer) {
         cancelAnimationFrame(this._updateTimer);
         this._updateTimer = null;
@@ -5406,6 +5941,7 @@ var ShockrTools = (() => {
       const maxCount = this._cfg("count");
       const alertEnabled = this._cfg("alert");
       const nearby = getObjectsNearCity(mainCity);
+      this._trackGone(nearby, Date.now());
       const camps = [];
       for (const entry of nearby.values()) {
         const obj = entry.object;
@@ -5431,7 +5967,10 @@ var ShockrTools = (() => {
             const cx = Math.round(camp.x);
             const cy = Math.round(camp.y);
             const coord = `<a style="color:${webfrontend.gui.util.BBCode.clrLink};cursor:pointer;" onClick="webfrontend.gui.UtilView.centerCoordinatesOnRegionViewWindow(${cx},${cy});">${cx}:${cy}</a>`;
-            chatMessage(`[ST] ${t("campSpawned", { time, level: camp.level || "?", type, coord })}`);
+            this._repop.announce(
+              { id: camp.id, x: cx, y: cy, at: Date.now(), gone: this._gone.slice() },
+              `[ST] ${t("campSpawned", { time, level: camp.level || "?", type, coord })}`
+            );
           }
         }
       });
@@ -5443,6 +5982,23 @@ var ShockrTools = (() => {
         }
       }
       this._updatePositions();
+    }
+    /** Remember which targets vanished since the last update (destroyed, or another object on that cell). */
+    _trackGone(nearby, now) {
+      const live = /* @__PURE__ */ new Map();
+      for (const [key, { id, object: o, x, y }] of nearby) {
+        if (o.Type === 2 || o.Type === 3 && o.$CampType !== 0) live.set(key, { id, x, y });
+      }
+      const gone = [];
+      if (this._live) {
+        for (const [key, was] of this._live) {
+          const is = live.get(key);
+          if (!is || is.id !== was.id) gone.push({ ...was, at: now });
+        }
+      }
+      this._live = live;
+      this._gone = this._gone.filter((g) => now - g.at <= TIME_BEFORE_MS).concat(gone);
+      if (gone.length && this.onTargetGone) this.onTargetGone();
     }
     /** Create a marker DOM element and track it. */
     _addMarker(cityId, x, y, index) {
@@ -5513,6 +6069,17 @@ var ShockrTools = (() => {
       }
     }
   };
+  function worldId() {
+    try {
+      return Number(ClientLib.Data.MainData.GetInstance().get_Server().get_WorldId()) || null;
+    } catch {
+      return null;
+    }
+  }
+  function sectorOf(x, y) {
+    const g = worldGeometry();
+    return g ? sectorNo(x, y, g.width, g.height, g.count) : null;
+  }
   function campTypeKey(campType) {
     const type = MAP_CAMP_TYPES[campType];
     if (type === "camp") return "campTypeCamp";
@@ -6013,85 +6580,6 @@ var ShockrTools = (() => {
   var UnitPacker = new BinaryPacker({ xy: 8, id: 9, level: 7 });
   function packUnitXY(x, y) {
     return y * 9 + x;
-  }
-
-  // lib/map-overlay.js
-  function isWorldMapVisible() {
-    try {
-      const vis = ClientLib.Vis.VisMain.GetInstance();
-      return vis.get_Mode() === ClientLib.Vis.Mode.Region;
-    } catch {
-      return false;
-    }
-  }
-  function cellToScreen(x, y, fx = 0.5, fy = 0.5) {
-    const visMain = ClientLib.Vis.VisMain.GetInstance();
-    const region = visMain.get_Region();
-    return {
-      left: visMain.ScreenPosFromWorldPosX((x + fx) * region.get_GridWidth()),
-      top: visMain.ScreenPosFromWorldPosY((y + fy) * region.get_GridHeight())
-    };
-  }
-  function viewSize() {
-    const region = ClientLib.Vis.VisMain.GetInstance().get_Region();
-    return { width: region.get_ViewWidth(), height: region.get_ViewHeight() };
-  }
-  function visibleCellRange(margin = 1, maxCells = 80) {
-    const region = ClientLib.Vis.VisMain.GetInstance().get_Region();
-    const gw = region.get_GridWidth();
-    const gh = region.get_GridHeight();
-    const zoom = region.get_ZoomFactor() || 1;
-    const x0 = region.get_PosX() / gw;
-    const y0 = region.get_PosY() / gh;
-    const w = Math.min(region.get_ViewWidth() / zoom / gw, maxCells);
-    const h = Math.min(region.get_ViewHeight() / zoom / gh, maxCells);
-    return {
-      minX: Math.floor(x0) - margin,
-      minY: Math.floor(y0) - margin,
-      maxX: Math.ceil(x0 + w) + margin,
-      maxY: Math.ceil(y0 + h) + margin
-    };
-  }
-  function addToMap(el2) {
-    try {
-      const canvas = document.querySelector("canvas");
-      if (canvas && canvas.parentElement && el2.parentElement !== canvas.parentElement) {
-        canvas.parentElement.appendChild(el2);
-      }
-    } catch {
-    }
-  }
-  function attachMapEvents(owner, onMove, onData) {
-    const events = [];
-    const attach = (source, name, type, cb) => {
-      try {
-        webfrontend.phe.cnc.Util.attachNetEvent(source, name, type, owner, cb);
-        events.push({ source, name, type, cb });
-      } catch {
-      }
-    };
-    const region = ClientLib.Vis.VisMain.GetInstance().get_Region();
-    attach(region, "PositionChange", ClientLib.Vis.PositionChange, onMove);
-    attach(region, "ZoomFactorChange", ClientLib.Vis.ZoomFactorChange, onMove);
-    attach(region, "SectorUpdated", ClientLib.Vis.Region.SectorUpdated, onData);
-    attach(ClientLib.Data.MainData.GetInstance().get_Cities(), "Change", ClientLib.Data.CitiesChange, onData);
-    return events;
-  }
-  function detachMapEvents(owner, events) {
-    for (const ev of events) {
-      try {
-        webfrontend.phe.cnc.Util.detachNetEvent(ev.source, ev.name, ev.type, owner, ev.cb);
-      } catch {
-      }
-    }
-  }
-  function cityObjectType() {
-    try {
-      const t2 = ClientLib.Data.WorldSector.ObjectType.City;
-      if (typeof t2 === "number") return t2;
-    } catch {
-    }
-    return 1;
   }
 
   // lib/scanner-util.js
@@ -7613,327 +8101,12 @@ var ShockrTools = (() => {
     return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   }
 
-  // lib/poi-util.js
-  var POI_KEYS = {
-    TiberiumBonus: "tib",
-    CrystalBonus: "cry",
-    PowerBonus: "pow",
-    InfanteryBonus: "inf",
-    VehicleBonus: "veh",
-    AirBonus: "air",
-    DefenseBonus: "def"
-  };
-  var KEY_ORDER = ["tib", "cry", "pow", "inf", "veh", "air", "def"];
-  var RESOURCE_KEYS = /* @__PURE__ */ new Set(["tib", "cry", "pow"]);
-  var BONUS_GETTERS = {
-    tib: "get_POITiberiumBonus",
-    cry: "get_POICrystalBonus",
-    pow: "get_POIPowerBonus",
-    inf: "get_POIInfantryBonus",
-    veh: "get_POIVehicleBonus",
-    air: "get_POIAirBonus",
-    def: "get_POIDefenseBonus"
-  };
-  var SECTOR_FALLBACK = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"];
-  var SECTOR_TR = ["south", "southwest", "west", "northwest", "north", "northeast", "east", "southeast"];
-  function fmtNumber(n) {
-    n = Number(n) || 0;
-    const a = Math.abs(n);
-    if (a >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + "G";
-    if (a >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
-    if (a >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k";
-    return String(Math.round(n * 10) / 10);
-  }
-  function fmtBonus(key, value, sign = false) {
-    const s = sign && value > 0 ? "+" : "";
-    return RESOURCE_KEYS.has(key) ? `${s}${fmtNumber(value)}/h` : `${s}${fmtNumber(value)}%`;
-  }
-  function poiKey(poiType) {
-    try {
-      const e = ClientLib.Base.EPOIType;
-      for (const name of Object.keys(POI_KEYS)) if (e[name] === poiType) return POI_KEYS[name];
-    } catch {
-    }
-    return null;
-  }
-  function sectorNo(x, y, worldWidth, worldHeight, count) {
-    const dx = x - Math.floor(worldWidth / 2);
-    const dy = y - Math.floor(worldHeight / 2);
-    const turn = Math.atan2(-dx, dy) / (2 * Math.PI);
-    const slice = Math.round(turn * count);
-    return (slice % count + count) % count;
-  }
-  function worldGeometry() {
-    try {
-      const s = ClientLib.Data.MainData.GetInstance().get_Server();
-      const g = { width: s.get_WorldWidth(), height: s.get_WorldHeight(), count: s.get_SectorCount() };
-      return g.width > 0 && g.height > 0 && g.count > 0 ? g : null;
-    } catch {
-      return null;
-    }
-  }
-  function sectorAbbr(i) {
-    try {
-      const name = SECTOR_TR[i];
-      const text = name ? String(qx.core.Init.getApplication().tr(`tnf:${name} abbr`)) : "";
-      if (text && !text.startsWith("tnf:")) return text;
-    } catch {
-    }
-    return SECTOR_FALLBACK[i] || String(i);
-  }
-  function ownAlliance() {
-    try {
-      const a = ClientLib.Data.MainData.GetInstance().get_Alliance();
-      if (!a || typeof a.get_Exists === "function" && !a.get_Exists()) return null;
-      const id = Number(a.get_Id());
-      return id > 0 ? { id, name: String(a.get_Name() || "") } : null;
-    } catch {
-      return null;
-    }
-  }
-  function allianceBonuses() {
-    try {
-      const a = ClientLib.Data.MainData.GetInstance().get_Alliance();
-      if (!ownAlliance()) return null;
-      let ranks = [];
-      try {
-        ranks = a.get_POIRankScore() || [];
-      } catch {
-      }
-      let begin = 0;
-      try {
-        begin = ClientLib.Base.EPOIType.RankedTypeBegin;
-      } catch {
-      }
-      const out = [];
-      for (const [name, key] of Object.entries(POI_KEYS)) {
-        let value = 0;
-        try {
-          value = Number(a[BONUS_GETTERS[key]]()) || 0;
-        } catch {
-        }
-        let rs = null;
-        try {
-          rs = ranks[ClientLib.Base.EPOIType[name] - begin] || null;
-        } catch {
-        }
-        out.push({ key, value, rank: rs ? rs.r : null, score: rs ? rs.s : null });
-      }
-      return out;
-    } catch {
-      return null;
-    }
-  }
-  function ownedPois() {
-    try {
-      const a = ClientLib.Data.MainData.GetInstance().get_Alliance();
-      if (!ownAlliance()) return [];
-      return (a.get_OwnedPOIs() || []).map((p) => ({ x: Number(p.x), y: Number(p.y), level: Number(p.l), worldType: p.t }));
-    } catch {
-      return [];
-    }
-  }
-  function poiObjectType() {
-    try {
-      const v = ClientLib.Data.WorldSector.ObjectType.PointOfInterest;
-      if (typeof v === "number") return v;
-    } catch {
-    }
-    return 4;
-  }
-  function poiFromVisObject(obj) {
-    try {
-      if (!obj) return null;
-      const visType = ClientLib.Vis.VisObject.EObjectType.RegionPointOfInterest;
-      if (typeof obj.get_VisObjectType === "function" && obj.get_VisObjectType() !== visType) return null;
-      const worldType = obj.get_Type();
-      let tunnel;
-      try {
-        tunnel = ClientLib.Data.WorldSector.WorldObjectPointOfInterest.EPOIType.TunnelExit;
-      } catch {
-        tunnel = void 0;
-      }
-      if (tunnel !== void 0 && worldType === tunnel) return null;
-      const poiType = ClientLib.Base.PointOfInterestTypes.GetPOITypeFromWorldPOIType(worldType);
-      const key = poiKey(poiType);
-      if (!key) return null;
-      return {
-        key,
-        poiType,
-        level: Number(obj.get_Level()),
-        ownerId: Number(obj.get_OwnerAllianceId()) || 0,
-        ownerName: String(typeof obj.get_OwnerAllianceName === "function" && obj.get_OwnerAllianceName() || "")
-      };
-    } catch {
-      return null;
-    }
-  }
-  function visiblePois() {
-    const md = ClientLib.Data.MainData.GetInstance();
-    const world = md.get_World();
-    const region = ClientLib.Vis.VisMain.GetInstance().get_Region();
-    const gw = region.get_GridWidth();
-    const gh = region.get_GridHeight();
-    const type = poiObjectType();
-    const range = visibleCellRange();
-    const out = [];
-    for (let y = range.minY; y <= range.maxY; y++) {
-      for (let x = range.minX; x <= range.maxX; x++) {
-        try {
-          const w = world.GetObjectFromPosition(x, y);
-          if (!w || w.Type !== type) continue;
-          const poi = poiFromVisObject(region.GetObjectFromPosition(x * gw, y * gh));
-          if (poi) out.push({ x, y, ...poi });
-        } catch {
-        }
-      }
-    }
-    return out;
-  }
-  function poiScore(level2) {
-    try {
-      return Number(ClientLib.Base.PointOfInterestTypes.GetScoreByLevel(level2)) || 0;
-    } catch {
-      return 0;
-    }
-  }
-  function realPoiDelta(ctx, total) {
-    const { own, ownerIsAlliance, poiScore: ps, rank, score, nextScore, prevScore } = ctx;
-    const current = total(rank, score);
-    if (own) {
-      if (prevScore <= 0 || score - ps >= prevScore) return { kind: "loss", value: current - total(rank, score - ps) };
-      return { kind: "loss", value: null };
-    }
-    if (!score) return { kind: "gain", value: null };
-    if (nextScore <= 0 || rank <= 1) return { kind: "gain", value: total(rank, score + ps) - current };
-    if (ownerIsAlliance) return { kind: "gain", value: null };
-    if (score + ps > nextScore) return { kind: "gain", value: null };
-    if (score + ps < nextScore) return { kind: "gain", value: total(rank, score + ps) - current };
-    return { kind: "gain", value: total(rank - 1, score + ps) - current };
-  }
-  function rankedPoiDelta(ctx, rows, total) {
-    let others = rows.map((r) => ({ a: r.a, pois: Number(r.pois) || 0 }));
-    const isGain = !ctx.own;
-    if (isGain && ctx.poiOwnerId) {
-      const owner = others.find((r) => r.a === ctx.poiOwnerId);
-      if (owner) {
-        owner.pois -= ctx.poiScore;
-        others.sort((a, b) => b.pois - a.pois);
-      }
-    }
-    const newScore = ctx.score + (isGain ? ctx.poiScore : -ctx.poiScore);
-    let i = 0;
-    while (i < others.length && others[i].pois > newScore) i++;
-    const current = total(ctx.rank, ctx.score);
-    const next = total(i + 1, newScore);
-    return { kind: isGain ? "gain" : "loss", value: isGain ? next - current : current - next };
-  }
-  function poiDeltaContext(poiType, poiOwnerId, ownId, poiScoreValue) {
-    try {
-      const md = ClientLib.Data.MainData.GetInstance();
-      const rs = md.get_Alliance().get_POIRankScore()[poiType - ClientLib.Base.EPOIType.RankedTypeBegin];
-      if (!rs) return null;
-      const factor = md.get_Server().get_POIGlobalBonusFactor();
-      const util = ClientLib.Base.PointOfInterestTypes;
-      let noAlliance = 0;
-      try {
-        noAlliance = webfrontend.gui.widgets.AllianceLabel.ESpecialNoAllianceName;
-      } catch {
-      }
-      return {
-        own: poiOwnerId === ownId,
-        ownerIsAlliance: !!poiOwnerId && poiOwnerId !== noAlliance,
-        poiScore: poiScoreValue,
-        rank: rs.r,
-        score: rs.s,
-        nextScore: rs.ns,
-        prevScore: rs.ps,
-        total: (rank, s) => util.GetTotalBonusByType(poiType, rank, s, factor)
-      };
-    } catch {
-      return null;
-    }
-  }
-  var RANKING_CACHE_MS = 10 * 60 * 1e3;
-  var RANKING_RETRY_MS = 30 * 1e3;
-  var rankingCache = {};
-  var rankingInflight = {};
-  function fetchPoiRanking(poiType, ownId, done) {
-    const hit = rankingCache[poiType];
-    if (hit && hit.expire >= Date.now()) {
-      done(hit.rows);
-      return true;
-    }
-    const busy = rankingInflight[poiType];
-    if (busy && Date.now() - busy.since < RANKING_RETRY_MS) {
-      busy.waiting.push(done);
-      return true;
-    }
-    rankingInflight[poiType] = { since: Date.now(), waiting: [done] };
-    try {
-      const R = ClientLib.Data.Ranking;
-      const E = ClientLib.Base.EPOIType;
-      const rankingType = {
-        [E.TiberiumBonus]: R.ERankingType.BonusTiberium,
-        [E.CrystalBonus]: R.ERankingType.BonusCrystal,
-        [E.PowerBonus]: R.ERankingType.BonusPower,
-        [E.InfanteryBonus]: R.ERankingType.BonusInfantry,
-        [E.VehicleBonus]: R.ERankingType.BonusVehicles,
-        [E.AirBonus]: R.ERankingType.BonusAircraft,
-        [E.DefenseBonus]: R.ERankingType.BonusDefense
-      }[poiType];
-      const sortColumn = {
-        [R.ERankingType.BonusTiberium]: R.ESortColumn.TiberiumScore,
-        [R.ERankingType.BonusCrystal]: R.ESortColumn.CrystalScore,
-        [R.ERankingType.BonusPower]: R.ESortColumn.PowerScore,
-        [R.ERankingType.BonusInfantry]: R.ESortColumn.InfantryScore,
-        [R.ERankingType.BonusVehicles]: R.ESortColumn.VehicleScore,
-        [R.ERankingType.BonusAircraft]: R.ESortColumn.AircraftScore,
-        [R.ERankingType.BonusDefense]: R.ESortColumn.DefenseScore
-      }[rankingType];
-      const lastIndex = Object.keys(ClientLib.Res.ResMain.GetInstance().GetGamedata().poibmbr).length;
-      ClientLib.Net.CommunicationManager.GetInstance().SendSimpleCommand("RankingGetData", {
-        firstIndex: 0,
-        lastIndex,
-        view: R.EViewType.Alliance,
-        rankingType,
-        sortColumn,
-        ascending: true
-      }, webfrontend.phe.cnc.Util.createEventDelegate(ClientLib.Net.CommandResult, null, (ctx, data) => {
-        const waiting = rankingInflight[poiType] ? rankingInflight[poiType].waiting : [];
-        delete rankingInflight[poiType];
-        if (!data || !Array.isArray(data.a)) return;
-        const rows = data.a.filter((r) => r.a !== ownId).map((r) => ({ a: r.a, pois: r.pois || 0 }));
-        rankingCache[poiType] = { expire: Date.now() + RANKING_CACHE_MS, rows };
-        for (const fn of waiting) fn(rows);
-      }), null);
-      return true;
-    } catch {
-      delete rankingInflight[poiType];
-      return false;
-    }
-  }
-  function sectorSummary(pois, ownId, geo) {
-    const out = [];
-    for (let i = 0; i < geo.count; i++) out.push({ sector: i, own: 0, enemy: 0, free: 0, status: "none" });
-    for (const p of pois) {
-      const s = out[sectorNo(p.x, p.y, geo.width, geo.height, geo.count)];
-      if (!s) continue;
-      if (!p.ownerId) s.free++;
-      else if (ownId && p.ownerId === ownId) s.own++;
-      else s.enemy++;
-    }
-    for (const s of out) {
-      if (s.own > 0 && s.own >= s.enemy) s.status = "own";
-      else if (s.enemy > 0) s.status = "enemy";
-    }
-    return out;
-  }
-
   // plugins/attack-tracker.js
   var POLL_INTERVAL_MS2 = 2 * 60 * 1e3;
   var FIRST_POLL_DELAY_MS = 15 * 1e3;
   var HEADER_TAKE = 50;
+  var SOON_DELAY_MS = 3e3;
+  var SOON_MIN_GAP_MS = 30 * 1e3;
   var REQUEST_SPACING_MS = 1e3;
   var ANSWER_TIMEOUT_MS = 15 * 1e3;
   var MAX_ATTEMPTS = 3;
@@ -7965,6 +8138,8 @@ var ShockrTools = (() => {
       this._pollTimer = null;
       this._firstTimer = null;
       this._flushTimer = null;
+      this._soonTimer = null;
+      this._soonAt = -Infinity;
       this._listener = false;
       this._pollBusy = false;
       this._pending = [];
@@ -7986,12 +8161,12 @@ var ShockrTools = (() => {
       this.running = false;
       if (this.cli) this.cli.unregister("attacks");
       this._backfillBusy = false;
-      for (const timer of [this._firstTimer, this._flushTimer, this._nextRequestTimer]) {
+      for (const timer of [this._firstTimer, this._flushTimer, this._nextRequestTimer, this._soonTimer]) {
         if (timer) clearTimeout(timer);
       }
       if (this._pollTimer) clearInterval(this._pollTimer);
       if (this._inFlight && this._inFlight.timer) clearTimeout(this._inFlight.timer);
-      this._pollTimer = this._firstTimer = this._flushTimer = this._nextRequestTimer = null;
+      this._pollTimer = this._firstTimer = this._flushTimer = this._nextRequestTimer = this._soonTimer = null;
       this._pending = [];
       this._inFlight = null;
       this._pollBusy = false;
@@ -8006,15 +8181,15 @@ var ShockrTools = (() => {
     poll() {
       if (!this.running || this._pollBusy || !this.api.isConfigured) return;
       const util = gameUtil();
-      let md, net, worldId3;
+      let md, net, worldId4;
       try {
         md = ClientLib.Data.MainData.GetInstance();
         net = ClientLib.Net.CommunicationManager.GetInstance();
-        worldId3 = Number(md.get_Server().get_WorldId());
+        worldId4 = Number(md.get_Server().get_WorldId());
       } catch {
         return;
       }
-      if (!util || !worldId3 || !this._ensureListener(md, util)) return;
+      if (!util || !worldId4 || !this._ensureListener(md, util)) return;
       this._pollBusy = true;
       try {
         net.SendSimpleCommand(
@@ -8022,7 +8197,7 @@ var ShockrTools = (() => {
           { type: 1, skip: 0, take: HEADER_TAKE, sort: 1, ascending: false },
           util.createEventDelegate(ClientLib.Net.CommandResult, this, (ctx, data) => {
             this._pollBusy = false;
-            this._onHeaders(worldId3, Array.isArray(data) ? data : []);
+            this._onHeaders(worldId4, Array.isArray(data) ? data : []);
           }),
           null
         );
@@ -8032,15 +8207,25 @@ var ShockrTools = (() => {
       }
       this.flush();
     }
-    _onHeaders(worldId3, headers) {
+    /** A target nearby was destroyed (CampTracker, 5.59.0): maybe by us, so look now instead of at the next poll. */
+    pollSoon() {
+      const now = Date.now();
+      if (!this.running || this._soonTimer || now - this._soonAt < SOON_MIN_GAP_MS) return;
+      this._soonAt = now;
+      this._soonTimer = setTimeout(() => {
+        this._soonTimer = null;
+        this.poll();
+      }, SOON_DELAY_MS);
+    }
+    _onHeaders(worldId4, headers) {
       if (!this.running) return;
-      this._queue(worldId3, headers, loadDone(worldId3).cutoff);
+      this._queue(worldId4, headers, loadDone(worldId4).cutoff);
     }
     /** Queue the loggable headers newer than `since` that are not done, pending or in flight. Returns the count. */
-    _queue(worldId3, headers, since2) {
-      const state = loadDone(worldId3);
+    _queue(worldId4, headers, since2) {
+      const state = loadDone(worldId4);
       const fresh = headers.filter((h) => isLoggable(h) && h.t > since2 && !state.done.some(([id]) => id === h.i) && !(this._inFlight && this._inFlight.header.i === h.i) && !this._pending.some((p) => p.header.i === h.i)).sort((a, b) => a.t - b.t);
-      for (const h of fresh) this._pending.push({ header: h, worldId: worldId3, attempts: 0 });
+      for (const h of fresh) this._pending.push({ header: h, worldId: worldId4, attempts: 0 });
       this._processNext();
       return fresh.length;
     }
@@ -8067,15 +8252,15 @@ var ShockrTools = (() => {
         return null;
       }
       const util = gameUtil();
-      let md, net, worldId3;
+      let md, net, worldId4;
       try {
         md = ClientLib.Data.MainData.GetInstance();
         net = ClientLib.Net.CommunicationManager.GetInstance();
-        worldId3 = Number(md.get_Server().get_WorldId());
+        worldId4 = Number(md.get_Server().get_WorldId());
       } catch {
         return null;
       }
-      if (!util || !worldId3 || !this._ensureListener(md, util)) return null;
+      if (!util || !worldId4 || !this._ensureListener(md, util)) return null;
       this._backfillBusy = true;
       chatMessage(`[ST] ${t("attacksBackfillStart", { max: BACKFILL_MAX })}`);
       const since2 = Date.now() - BACKFILL_DAYS * 86400 * 1e3;
@@ -8092,7 +8277,7 @@ var ShockrTools = (() => {
         this._backfillBusy = false;
       }
       if (!this.running) return null;
-      const queued = this._queue(worldId3, headers, since2);
+      const queued = this._queue(worldId4, headers, since2);
       chatMessage(`[ST] ${t("attacksBackfillDone", { read: headers.length, queued })}`);
       return { read: headers.length, queued };
     }
@@ -8232,7 +8417,7 @@ var ShockrTools = (() => {
     const ad = h.ad || {};
     return !!REPORT_CAMP_TYPES[parseInt(ad.dbn, 10)] && Number.isFinite(Number(ad.dbx)) && Number.isFinite(Number(ad.dby)) && typeof h.t === "number";
   }
-  function buildAttack(h, worldId3, d) {
+  function buildAttack(h, worldId4, d) {
     if (!isLoggable(h)) return null;
     const ad = h.ad;
     const level2 = Number(ad.dbl);
@@ -8245,7 +8430,7 @@ var ShockrTools = (() => {
       lootTib: nonNeg(d.tib),
       lootCrystal: nonNeg(d.cry),
       lootCredits: nonNeg(d.credits),
-      worldId: Number(worldId3),
+      worldId: Number(worldId4),
       timestamp: h.t,
       reportId: h.i,
       won: h.s === true
@@ -8366,16 +8551,16 @@ var ShockrTools = (() => {
     } catch {
     }
   }
-  function loadDone(worldId3) {
+  function loadDone(worldId4) {
     try {
-      const v = JSON.parse(localStorage.getItem(DONE_KEY_PREFIX + worldId3) || "null");
+      const v = JSON.parse(localStorage.getItem(DONE_KEY_PREFIX + worldId4) || "null");
       if (v && Array.isArray(v.done) && typeof v.cutoff === "number") return v;
     } catch {
     }
     return { cutoff: Date.now() - BACKFILL_DAYS * 86400 * 1e3, done: [] };
   }
-  function markDone(worldId3, id, time) {
-    const state = loadDone(worldId3);
+  function markDone(worldId4, id, time) {
+    const state = loadDone(worldId4);
     if (!state.done.some(([d]) => d === id)) state.done.push([id, time]);
     state.done.sort((a, b) => a[1] - b[1]);
     while (state.done.length > DONE_MAX) {
@@ -8383,7 +8568,7 @@ var ShockrTools = (() => {
       state.cutoff = Math.max(state.cutoff, dropped);
     }
     try {
-      localStorage.setItem(DONE_KEY_PREFIX + worldId3, JSON.stringify(state));
+      localStorage.setItem(DONE_KEY_PREFIX + worldId4, JSON.stringify(state));
     } catch {
     }
   }
@@ -8469,8 +8654,8 @@ var ShockrTools = (() => {
     async unwatch(args = []) {
       if (!this._ready()) return;
       if (String(args[0] || "").toLowerCase() === "all") {
-        const worldId3 = currentWorldId();
-        const result2 = worldId3 && await this.api.request("POST", "/api/watchlist", { action: "unclaim_all", worldId: worldId3 });
+        const worldId4 = currentWorldId();
+        const result2 = worldId4 && await this.api.request("POST", "/api/watchlist", { action: "unclaim_all", worldId: worldId4 });
         if (!result2) {
           say(t("watchFailed"));
           return;
@@ -8522,8 +8707,8 @@ var ShockrTools = (() => {
         this._refreshing = null;
       });
     }
-    async _refresh(worldId3) {
-      const result = await this.api.request("POST", "/api/watchlist", { action: "list", worldId: worldId3 });
+    async _refresh(worldId4) {
+      const result = await this.api.request("POST", "/api/watchlist", { action: "list", worldId: worldId4 });
       this._claimsAt = Date.now();
       if (result && Array.isArray(result.claims)) {
         this._claims = result.claims;
@@ -9110,7 +9295,7 @@ var ShockrTools = (() => {
       return { id: null, name: "" };
     }
   }
-  function worldId() {
+  function worldId2() {
     try {
       return Number(ClientLib.Data.MainData.GetInstance().get_Server().get_WorldId()) || null;
     } catch {
@@ -9186,7 +9371,7 @@ var ShockrTools = (() => {
     }
     async _fetchWatches(now) {
       if (this._busy.watch) return;
-      const wid = worldId();
+      const wid = worldId2();
       if (!wid) return;
       this._busy.watch = true;
       this._last.watch = now;
@@ -9209,7 +9394,7 @@ var ShockrTools = (() => {
     }
     async _fetchClaims(now) {
       if (this._busy.claim) return;
-      const wid = worldId();
+      const wid = worldId2();
       if (!wid) return;
       this._busy.claim = true;
       this._last.claim = now;
@@ -9227,7 +9412,7 @@ var ShockrTools = (() => {
     /** Every alliance member's won attacks of the last 24 h (GET /api/attacks/alliance). */
     async _fetchAllianceAttacks(now) {
       if (this._busy.alliance) return;
-      const wid = worldId();
+      const wid = worldId2();
       if (!wid) return;
       this._busy.alliance = true;
       this._last.alliance = now;
@@ -9714,7 +9899,7 @@ var ShockrTools = (() => {
     }
     return Array.from(counts, ([name, n]) => `${n}\xD7 ${name}`).join(", ");
   }
-  function worldId2() {
+  function worldId3() {
     try {
       return String(ClientLib.Data.MainData.GetInstance().get_Server().get_WorldId());
     } catch {
@@ -9894,7 +10079,7 @@ var ShockrTools = (() => {
       console.log(`[ST] FormationSaver: loaded "${saved.name}" ${placed}/${total}, missing ${missing.length}`);
     }
     list() {
-      const world = worldId2();
+      const world = worldId3();
       const list = world && loadStore()[world] || [];
       if (!list.length) return say2(t("formationListEmpty"));
       say2(t("formationListHeader", { count: list.length }));
@@ -9904,7 +10089,7 @@ var ShockrTools = (() => {
       }
     }
     remove(name) {
-      const world = worldId2();
+      const world = worldId3();
       if (!world) return;
       const store = loadStore();
       const list = store[world] || [];
@@ -9916,7 +10101,7 @@ var ShockrTools = (() => {
     }
     /** World + formation in the attack setup view, or null after telling the player why. */
     _context() {
-      const world = worldId2();
+      const world = worldId3();
       if (!world || !inCombatSetup()) {
         say2(t("formationNotInSetup"));
         return null;
@@ -11274,7 +11459,7 @@ var ShockrTools = (() => {
   // plugins/loot-summary.js
   var STATUS_INFOS2 = ["RegionNPCBaseStatusInfo", "RegionNPCCampStatusInfo"];
   var HISTORY_MAX = 30;
-  var RETRY_MS = 500;
+  var RETRY_MS2 = 500;
   var RETRY_MAX = 20;
   var COLORS2 = { high: "#8bc34a", low: "#ef5350", mid: "#ffffff", muted: "#bdbdbd", tib: "#8bc34a", cry: "#4fc3f7" };
   var LOOT_TYPES = { 1: "tib", 2: "cry", 3: "cred", 6: "rp" };
@@ -11597,7 +11782,7 @@ var ShockrTools = (() => {
               this._timer = setTimeout(() => {
                 this._timer = null;
                 if (this.running && this._shown === shown) this._render();
-              }, RETRY_MS);
+              }, RETRY_MS2);
             }
           }
         }
@@ -12463,12 +12648,12 @@ var ShockrTools = (() => {
     }
     async _load() {
       if (this._loading) return;
-      const worldId3 = currentWorldId2();
-      if (worldId3 === null) return;
+      const worldId4 = currentWorldId2();
+      if (worldId4 === null) return;
       this._loading = true;
       let data = null;
       try {
-        data = await this.api.request("GET", `/api/target-watch/${worldId3}`);
+        data = await this.api.request("GET", `/api/target-watch/${worldId4}`);
       } finally {
         this._loading = false;
       }
@@ -14662,9 +14847,9 @@ var ShockrTools = (() => {
   function whoAmI() {
     try {
       const md = ClientLib.Data.MainData.GetInstance();
-      const worldId3 = Number(md.get_Server().get_WorldId());
+      const worldId4 = Number(md.get_Server().get_WorldId());
       const playerId = Number(md.get_Player().get_Id());
-      return worldId3 > 0 && playerId > 0 ? { worldId: worldId3, playerId } : null;
+      return worldId4 > 0 && playerId > 0 ? { worldId: worldId4, playerId } : null;
     } catch {
       return null;
     }
@@ -18686,7 +18871,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.58.0";
+  var ST_VERSION = "5.59.0";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();
@@ -18721,9 +18906,11 @@ var ShockrTools = (() => {
     const attackTracker = new AttackTracker(config, api, cli);
     const watchList = new WatchList(config, cli, api);
     const targetWatcher = new TargetWatcher(config, api);
+    const campTracker = new CampTracker(config, cli, api);
+    campTracker.onTargetGone = () => attackTracker.pollSoon();
     attackTracker.onUnclaimed = (claim) => watchList.notifyDefeated(claim);
     const plugins = [
-      new CampTracker(config, cli),
+      campTracker,
       new KillInfo(config, cli),
       new PlayerStatus(config, cli),
       new LayoutScanner(config, cli, api, idle, online),

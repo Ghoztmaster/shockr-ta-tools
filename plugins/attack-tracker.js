@@ -62,6 +62,9 @@ import { REPORT_CAMP_TYPES } from '../lib/camp-types.js';
 const POLL_INTERVAL_MS = 2 * 60 * 1000;
 const FIRST_POLL_DELAY_MS = 15 * 1000;
 const HEADER_TAKE = 50;
+/** pollSoon(): wait this long for the report, and at most one extra poll per SOON_MIN_GAP_MS. */
+const SOON_DELAY_MS = 3000;
+const SOON_MIN_GAP_MS = 30 * 1000;
 const REQUEST_SPACING_MS = 1000;
 const ANSWER_TIMEOUT_MS = 15 * 1000;
 const MAX_ATTEMPTS = 3;
@@ -99,6 +102,8 @@ export class AttackTracker {
         this._pollTimer = null;
         this._firstTimer = null;
         this._flushTimer = null;
+        this._soonTimer = null;
+        this._soonAt = -Infinity;
         this._listener = false;
         this._pollBusy = false;
         this._pending = [];       // headers still to request, oldest first
@@ -123,12 +128,12 @@ export class AttackTracker {
         this.running = false;
         if (this.cli) this.cli.unregister('attacks');
         this._backfillBusy = false;
-        for (const timer of [this._firstTimer, this._flushTimer, this._nextRequestTimer]) {
+        for (const timer of [this._firstTimer, this._flushTimer, this._nextRequestTimer, this._soonTimer]) {
             if (timer) clearTimeout(timer);
         }
         if (this._pollTimer) clearInterval(this._pollTimer);
         if (this._inFlight && this._inFlight.timer) clearTimeout(this._inFlight.timer);
-        this._pollTimer = this._firstTimer = this._flushTimer = this._nextRequestTimer = null;
+        this._pollTimer = this._firstTimer = this._flushTimer = this._nextRequestTimer = this._soonTimer = null;
         this._pending = [];
         this._inFlight = null;
         this._pollBusy = false;
@@ -169,6 +174,14 @@ export class AttackTracker {
             console.warn('[ST] AttackTracker: GetReportHeaderAll failed', e && e.message);
         }
         this.flush();
+    }
+
+    /** A target nearby was destroyed (CampTracker, 5.59.0): maybe by us, so look now instead of at the next poll. */
+    pollSoon() {
+        const now = Date.now();
+        if (!this.running || this._soonTimer || now - this._soonAt < SOON_MIN_GAP_MS) return;
+        this._soonAt = now;
+        this._soonTimer = setTimeout(() => { this._soonTimer = null; this.poll(); }, SOON_DELAY_MS);
     }
 
     _onHeaders(worldId, headers) {

@@ -69,6 +69,9 @@ REPAIR_MAX_S = 7 * 86400
 ALLIANCE_WINDOW_MS = 24 * 3600 * 1000
 # The only fields GET /api/attacks/alliance hands out (no loot, no ids)
 ALLIANCE_FIELDS = ("playerName", "targetType", "targetLevel", "targetX", "targetY", "timestamp")
+# GET /api/attacks/alliance?destroyed=1 (CampTracker, 5.59.0)
+DESTROYED_WINDOW_MS = 15 * 60 * 1000
+DESTROYED_FIELDS = ("playerName", "targetX", "targetY", "targetId", "timestamp")
 
 
 class AttackPayload(BaseModel):
@@ -239,6 +242,16 @@ class AttackStore:
                 if r.get("scope") == scope and r.get("timestamp", 0) >= since_ms and r.get("won", True)]
         rows.sort(key=lambda r: r["timestamp"], reverse=True)
         return [{k: r[k] for k in ALLIANCE_FIELDS} for r in rows]
+
+    def alliance_destroyed(self, world_id: int, scope: str) -> list[dict]:
+        """
+        Userscript (CampTracker, 5.59.0): the targets one storage scope
+        destroyed in the last DESTROYED_WINDOW_MS, newest first. No loot.
+        """
+        since_ms = int(self.clock() * 1000) - DESTROYED_WINDOW_MS
+        rows = [r for r in self.rows(world_id, since_ms, scope) if is_destroyed(r)]
+        rows.sort(key=lambda r: r["timestamp"], reverse=True)
+        return [{k: r.get(k) for k in DESTROYED_FIELDS} for r in rows]
 
     def own_loot(self, world_id: int, player_id: int, days: int) -> dict:
         """

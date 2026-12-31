@@ -718,6 +718,7 @@ async def get_alliance_attacks(
     worldId: int,
     request: Request,
     own: int | None = None,
+    destroyed: bool = False,
     alliance_id: str = Depends(verify_member),
     x_player_key: str = Header("", alias="X-Player-Key"),
 ):
@@ -730,7 +731,13 @@ async def get_alliance_attacks(
     instead: totals of the caller's OWN won attacks of the last N days. Only
     with a personal key - the shared alliance key does not prove who asks.
     On this path because nginx has a CORS block for it already.
+
+    5.59.0 (CampTracker, who caused a respawn): `destroyed`=1 returns
+    {"destroyed": [...], "serverTime": ms} instead: what the caller's alliance
+    destroyed in the last 15 minutes. serverTime corrects the PC clock.
     """
+    if destroyed:
+        return {"destroyed": attack_store.alliance_destroyed(worldId, alliance_id), "serverTime": int(time.time() * 1000)}
     if own is not None:
         if not x_player_key:
             return {"own": None}

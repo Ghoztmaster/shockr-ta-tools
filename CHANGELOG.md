@@ -1,5 +1,19 @@
 # Changelog
 
+## [5.59.0] — 2026-12-31
+
+Userscript, server, handleiding en `config/*.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`. Geen nginx-wijziging.
+
+### CampTracker: wie veroorzaakte de repop
+- Achter de spawn-melding komt de naam van het alliantielid dat het vorige target vernietigde (`lib/repop.js`). Geen match = geen naam
+- Koppeling, beste eerst: (1) het target dat in de seconden vóór de spawn van de eigen kaart verdween staat als vernietigd bij de server (city id, anders coördinaten); (2) vernietigd hooguit 10 s ervoor, binnen 10 velden; (3) idem in dezelfde sector, alleen bij de laatste poging en als er één kandidaat-speler is
+- Tijden gecontroleerd op 702 eigen rapporten: de rapporttijd is het EINDE van het gevecht in echte servertijd (nooit later dan de ontvangst, minimaal 1,6 s ervoor; 11-140 s na de klik op aanvallen). De speltijd in de client volgt de pc-klok; die wordt gecorrigeerd met `serverTime` uit het antwoord
+- De melding verschijnt direct; de naam wordt ingevuld zodra hij bekend is (pogingen na 8, 20, 45, 90, 150 en 210 s)
+- AttackTracker: verdwijnt er een target bij de hoofdbase, dan kijkt hij na 3 s naar nieuwe rapporten in plaats van bij de volgende ronde van 2 minuten (hooguit eens per 30 s extra)
+- Server: `GET /api/attacks/alliance?worldId=&destroyed=1` geeft de vernietigde targets van de eigen alliance van de laatste 15 minuten (naam, coördinaten, target-id, tijd; geen loot) plus `serverTime`
+- Tests: `tests/repop.test.mjs`, `tests/camp-tracker.test.mjs`, `tests/test_attacks.py`
+- NIET LIVE GEVERIFIEERD: dat TA binnen ~1 s respawnt, dat een target aan het einde van het gevecht verdwijnt, en dat de naam in de chat blijft staan. Elke koppeling logt soort en tijdverschil in de console: `[ST] CampTracker: repop at ...`
+
 ## [5.58.0] — 2026-12-31
 
 Userscript, server, handleiding en `config/*.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`. Geen nginx-wijziging.

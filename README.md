@@ -24,7 +24,7 @@ One line per plugin. The full description of every plugin, with all its settings
 
 ### Map
 
-- **CampTracker** (`camp-tracker`) — numbered markers on the nearest Forgotten camps, outposts and bases, chat alert with clickable coordinates on a new spawn
+- **CampTracker** (`camp-tracker`) — numbered markers on the nearest Forgotten camps, outposts and bases, chat alert with clickable coordinates on a new spawn and who caused the respawn
 - **BaseInfo** (`base-info`) — base number and offense/defense level at every player base on the world map
 - **AttackRange** (`attack-range`) — dashed attack range circle around each of your bases
 - **PlayerStatus** (`player-status`) — alliance bases coloured by online status, own bases cyan — `/st config set colors shockr|maelstrom`

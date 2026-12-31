@@ -1,8 +1,29 @@
 {
-  "version": "5.58.0",
+  "version": "5.59.0",
   "date": "2026-12-31",
   "important": false,
   "changelog": [
+    {
+      "version": "5.59.0",
+      "date": "2026-12-31",
+      "changes": {
+        "en": [
+          "CampTracker: the chat line for a new spawn now also names who caused the respawn, e.g. \"New L51 Outpost spawned at 191:306 — Ellli4253\"",
+          "The line appears at once, the name follows as soon as that player's attack is logged (seconds, at most a few minutes)",
+          "No name = not found: only alliance members with Shockr (AttackTracker) can be named"
+        ],
+        "de": [
+          "CampTracker: die Chatzeile bei einem neuen Spawn nennt jetzt auch, wer den Respawn ausgelöst hat, z. B. \"Neues L51 Außenposten erschienen bei 191:306 — Ellli4253\"",
+          "Die Zeile erscheint sofort, der Name folgt, sobald der Angriff dieses Spielers erfasst ist (Sekunden, höchstens ein paar Minuten)",
+          "Kein Name = nicht gefunden: nur Allianzmitglieder mit Shockr (AttackTracker) können genannt werden"
+        ],
+        "nl": [
+          "CampTracker: de chatmelding bij een nieuwe spawn noemt nu ook wie de repop veroorzaakte, bijv. \"Nieuw L51 Outpost verschenen op 191:306 — Ellli4253\"",
+          "De melding komt direct, de naam volgt zodra de aanval van die speler is gelogd (seconden, hooguit een paar minuten)",
+          "Geen naam = niet gevonden: alleen alliantieleden met Shockr (AttackTracker) kunnen genoemd worden"
+        ]
+      }
+    },
     {
       "version": "5.58.0",
       "date": "2026-12-31",
@@ -93,27 +114,6 @@
           "De Tib/Crystal-balk vergelijkt nu tiberium met crystal (dat was research met tiberium)",
           "/st plunder: crystal stond er als Tib en research als Crystal; elke resource heeft nu zijn juiste naam, credits en research krijgen een kolom als ze er zijn",
           "Het totaal in het loot-overzicht klopte altijd al"
-        ]
-      }
-    },
-    {
-      "version": "5.56.1",
-      "date": "2026-12-29",
-      "changes": {
-        "en": [
-          "Background scans (layouts, alliance bases) no longer run at the same time as a scan or simulation of another script; they wait and start by themselves",
-          "After a scan the base you selected in the meantime stays selected",
-          "/st scan tells you when another scan is still busy"
-        ],
-        "de": [
-          "Hintergrund-Scans (Layouts, Allianzbasen) laufen nicht mehr gleichzeitig mit einem Scan oder einer Simulation eines anderen Scripts; sie warten und starten von selbst",
-          "Nach einem Scan bleibt die Basis ausgewählt, die du inzwischen angeklickt hast",
-          "/st scan meldet, wenn noch ein anderer Scan läuft"
-        ],
-        "nl": [
-          "Achtergrondscans (layouts, alliantiebases) lopen niet meer tegelijk met een scan of simulatie van een ander script; ze wachten en starten vanzelf",
-          "Na een scan blijft de basis geselecteerd die je intussen aanklikte",
-          "/st scan meldt het als er nog een andere scan loopt"
         ]
       }
     }

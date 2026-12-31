@@ -352,7 +352,7 @@ Storage: `data/watchlist/{worldId}.json` (same `./data` volume). Claims older th
 
 ## 11. Alliance attacks for Map Labels (`/api/attacks/alliance`, v5.17.0)
 
-`GET /shockr/api/attacks/alliance?worldId=` is called from the game page (cross-origin) with `X-Player-Key`: the won attacks of the caller's own alliance over the last 24 h (player name, target, time - **no loot**). With `&own=3` (McvTimer, v5.58.0) it returns only the caller's own credits/RP totals over 3 days, personal key required; same location block, no nginx change. CORS block, **before** the broad `/shockr/` block:
+`GET /shockr/api/attacks/alliance?worldId=` is called from the game page (cross-origin) with `X-Player-Key`: the won attacks of the caller's own alliance over the last 24 h (player name, target, time - **no loot**). With `&own=3` (McvTimer, v5.58.0) it returns only the caller's own credits/RP totals over 3 days, personal key required; with `&destroyed=1` (CampTracker, v5.59.0) what the alliance destroyed in the last 15 minutes plus `serverTime`; same location block, no nginx change. CORS block, **before** the broad `/shockr/` block:
 
 ```nginx
     # Shockr Alliance — alliance attacks for Map Labels (userscript GET, X-Player-Key checked in the app)

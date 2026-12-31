@@ -138,9 +138,9 @@
       "nl": "FG-base markers op de wereldkaart"
     },
     "long": {
-      "en": "Numbered markers (#1, #2, …) on the nearest Forgotten camps, outposts and bases around your main base. Size, font, count and an offense filter are configurable. A chat alert with clickable coordinates is sent when a new camp or outpost spawns.",
-      "de": "Nummerierte Markierungen (#1, #2, …) auf den nächsten Forgotten-Camps, -Außenposten und -Basen um deine Hauptbasis. Größe, Schrift, Anzahl und ein Offensiv-Filter sind einstellbar. Bei einem neuen Camp oder Außenposten kommt eine Chat-Meldung mit anklickbaren Koordinaten.",
-      "nl": "Genummerde markers (#1, #2, …) op de dichtstbijzijnde Forgotten camps, outposts en bases rond je hoofdbase. Grootte, lettertype, aantal en een offense-filter zijn instelbaar. Bij een nieuw camp of outpost komt een chatmelding met klikbare coördinaten."
+      "en": "Numbered markers (#1, #2, …) on the nearest Forgotten camps, outposts and bases around your main base. Size, font, count and an offense filter are configurable. A chat alert with clickable coordinates is sent when a new camp or outpost spawns, followed by the name of the alliance member whose kill caused the respawn (needs the alliance server; no name = not found).",
+      "de": "Nummerierte Markierungen (#1, #2, …) auf den nächsten Forgotten-Camps, -Außenposten und -Basen um deine Hauptbasis. Größe, Schrift, Anzahl und ein Offensiv-Filter sind einstellbar. Bei einem neuen Camp oder Außenposten kommt eine Chat-Meldung mit anklickbaren Koordinaten, gefolgt vom Namen des Allianzmitglieds, dessen Sieg den Respawn ausgelöst hat (braucht den Allianz-Server; kein Name = nicht gefunden).",
+      "nl": "Genummerde markers (#1, #2, …) op de dichtstbijzijnde Forgotten camps, outposts en bases rond je hoofdbase. Grootte, lettertype, aantal en een offense-filter zijn instelbaar. Bij een nieuw camp of outpost komt een chatmelding met klikbare coördinaten, gevolgd door de naam van het alliantielid dat de repop veroorzaakte (vereist de alliance-server; geen naam = niet gevonden)."
     }
   },
   {

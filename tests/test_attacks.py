@@ -363,3 +363,21 @@ def test_alliance_endpoint_own_loot_totals_for_mcv_timer(env):
     assert r.json() == {"own": {"days": 3, "attacks": 2, "credits": 3000, "rp": 50}}
     assert c.get("/api/attacks/alliance", params={"worldId": 478, "own": 3}, headers=gh).json()["own"]["attacks"] == 0
     assert c.get("/api/attacks/alliance", params={"worldId": 477, "own": 3}).status_code == 403
+
+
+def test_alliance_endpoint_destroyed_for_camp_tracker(env):
+    c = env["client"]
+    gh = headers(164, "GhoztMasters", env["key"])
+    c.post("/api/attack", json=[
+        attack(targetX=84, targetId=11, destroyed=True),
+        attack(targetX=85, targetId=12, destroyed=False),                                     # won, still standing
+        attack(targetX=86, targetId=13, destroyed=True, timestamp=NOW_MS - 16 * 60 * 1000),   # too old
+        attack(targetX=87, targetId=14, destroyed=True, won=False, timestamp=NOW_MS - 30_000),
+    ], headers=gh)
+    env["store"].add(AttackPayload(**attack(targetX=99, destroyed=True)), 300, "Stranger", "OtherAlliance")
+    r = c.get("/api/attacks/alliance", params={"worldId": 477, "destroyed": 1}, headers=gh)
+    data = r.json()
+    assert [(a["playerName"], a["targetX"], a["targetId"]) for a in data["destroyed"]] == [("GhoztMasters", 87, 14), ("GhoztMasters", 84, 11)]
+    assert set(data["destroyed"][0]) == {"playerName", "targetX", "targetY", "targetId", "timestamp"}
+    assert isinstance(data["serverTime"], int)
+    assert c.get("/api/attacks/alliance", params={"worldId": 477, "destroyed": 1}).status_code == 403

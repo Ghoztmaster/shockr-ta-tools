@@ -8,7 +8,7 @@
  * Features:
  * - Numbered markers (#1, #2, ...) on the world map near the player's main base
  * - Configurable: size, font, fontSize, offense filter, count, alert
- * - Chat alert on new camp/outpost spawns
+ * - Chat alert on new camp/outpost spawns, followed by who caused the respawn (5.59.0, lib/repop.js)
  * - Auto-updates on region scroll/zoom and sector changes
  * - Green markers for top 3, yellow-green for the rest
  *
@@ -24,6 +24,8 @@ import { chatMessage } from '../lib/main.js';
 import { t } from '../lib/i18n.js';
 import { getMainCity, getObjectsNearCity } from '../lib/city-util.js';
 import { MAP_CAMP_TYPES } from '../lib/camp-types.js';
+import { RepopNames, TIME_BEFORE_MS } from '../lib/repop.js';
+import { worldGeometry, sectorNo } from '../lib/poi-util.js';
 
 const DEFAULTS = {
     size: 24,
@@ -38,7 +40,7 @@ export class CampTracker {
     /** Short description for `/st help`. */
     get description() { return t('descCampTracker'); }
 
-    constructor(config, cli) {
+    constructor(config, cli, api = null) {
         this.name = 'CampTracker';
         this.config = config;
         this.running = false;
@@ -47,6 +49,11 @@ export class CampTracker {
         this._updateTimer = null;
         this._lastStep = -1;
         this._events = [];
+        this._live = null;            // cell key -> {id, x, y} of the targets standing at the last update
+        this._gone = [];              // {id, x, y, at}: vanished in the last TIME_BEFORE_MS
+        this._repop = new RepopNames({ api, say: chatMessage, worldId, sectorOf });
+        /** Set by main.js: a target near the main base vanished (AttackTracker then checks for an own report). */
+        this.onTargetGone = null;
 
         // Bind methods for event handlers
         this._onRegionChange = () => this._updatePositions();
@@ -106,6 +113,9 @@ export class CampTracker {
         this.markers.clear();
         // a restart starts from an empty marker list: without this its first update alerts the #1 camp as new
         this._firstUpdate = true;
+        this._live = null;
+        this._gone = [];
+        this._repop.stop();
 
         if (this._updateTimer) {
             cancelAnimationFrame(this._updateTimer);
@@ -150,6 +160,7 @@ export class CampTracker {
 
         // Find all NPC camps/outposts near main city
         const nearby = getObjectsNearCity(mainCity);
+        this._trackGone(nearby, Date.now());
         const camps = [];
 
         for (const entry of nearby.values()) {
@@ -193,7 +204,8 @@ export class CampTracker {
                     const cx = Math.round(camp.x);
                     const cy = Math.round(camp.y);
                     const coord = `<a style="color:${webfrontend.gui.util.BBCode.clrLink};cursor:pointer;" onClick="webfrontend.gui.UtilView.centerCoordinatesOnRegionViewWindow(${cx},${cy});">${cx}:${cy}</a>`;
-                    chatMessage(`[ST] ${t('campSpawned', { time, level: camp.level || '?', type, coord })}`);
+                    this._repop.announce({ id: camp.id, x: cx, y: cy, at: Date.now(), gone: this._gone.slice() },
+                        `[ST] ${t('campSpawned', { time, level: camp.level || '?', type, coord })}`);
                 }
             }
         });
@@ -210,6 +222,24 @@ export class CampTracker {
 
         // Update all marker positions
         this._updatePositions();
+    }
+
+    /** Remember which targets vanished since the last update (destroyed, or another object on that cell). */
+    _trackGone(nearby, now) {
+        const live = new Map();
+        for (const [key, { id, object: o, x, y }] of nearby) {
+            if (o.Type === 2 || (o.Type === 3 && o.$CampType !== 0)) live.set(key, { id, x, y });
+        }
+        const gone = [];
+        if (this._live) {
+            for (const [key, was] of this._live) {
+                const is = live.get(key);
+                if (!is || is.id !== was.id) gone.push({ ...was, at: now });
+            }
+        }
+        this._live = live;
+        this._gone = this._gone.filter(g => now - g.at <= TIME_BEFORE_MS).concat(gone);
+        if (gone.length && this.onTargetGone) this.onTargetGone();
     }
 
     /** Create a marker DOM element and track it. */
@@ -293,6 +323,15 @@ export class CampTracker {
             }
         } catch { /* ignore */ }
     }
+}
+
+function worldId() {
+    try { return Number(ClientLib.Data.MainData.GetInstance().get_Server().get_WorldId()) || null; } catch { return null; }
+}
+
+function sectorOf(x, y) {
+    const g = worldGeometry();
+    return g ? sectorNo(x, y, g.width, g.height, g.count) : null;
 }
 
 /** i18n key for the spawn alert: camp / infected camp, anything else (outpost, base) as outpost. */
