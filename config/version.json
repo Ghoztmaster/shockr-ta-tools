@@ -1,8 +1,26 @@
 {
-  "version": "5.59.2",
+  "version": "5.59.3",
   "date": "2027-01-01",
   "important": false,
   "changelog": [
+    {
+      "version": "5.59.3",
+      "date": "2027-01-01",
+      "changes": {
+        "en": [
+          "CampTracker, who caused the respawn: one destroyed target names at most one new spawn; with two spawns only the nearest gets the name, with \"?\"",
+          "Website: the banner shows only the newest version, all changes are on the Info page"
+        ],
+        "de": [
+          "CampTracker, wer den Respawn ausgelöst hat: ein zerstörtes Ziel gibt höchstens einem neuen Spawn einen Namen; bei zwei Spawns bekommt nur der nächstgelegene den Namen, mit \"?\"",
+          "Website: das Banner zeigt nur die neueste Version, alle Änderungen stehen auf der Info-Seite"
+        ],
+        "nl": [
+          "CampTracker, wie de repop veroorzaakte: één vernietigd target geeft hooguit één nieuwe spawn een naam; bij twee spawns krijgt alleen de dichtstbijzijnde de naam, met \"?\"",
+          "Website: de banner toont alleen de nieuwste versie, alle wijzigingen staan op de Info-pagina"
+        ]
+      }
+    },
     {
       "version": "5.59.2",
       "date": "2027-01-01",
@@ -81,27 +99,6 @@
           "Met loot: productie plus de gemiddelde credits en RP uit je eigen gewonnen aanvallen van de laatste 3 dagen (zelfde gegevens als de Loot-pagina)",
           "Gemeten: de werkelijke stijging van je credits en RP over de laatste 3 dagen, dus uitgaven zoals transport tellen mee; het eerste resultaat komt na een dag",
           "De traagste van credits en RP bepaalt de datum; de tooltip toont de gebruikte gemiddelden"
-        ]
-      }
-    },
-    {
-      "version": "5.57.1",
-      "date": "2026-12-31",
-      "changes": {
-        "en": [
-          "Wavy: the number of Forgotten waves is right: up to 19 bases = 1 wave, 20-29 = 2, 30-39 = 3, 40-49 = 4, 50 or more = 5 (it was 21/31/41/51, so often one wave too few)",
-          "Only Forgotten bases that can attack the spot count (within 10 fields); that was the number in brackets",
-          "Both numbers now have their own line, and a tooltip says what each one means"
-        ],
-        "de": [
-          "Wavy: die Anzahl der Forgotten-Wellen stimmt jetzt: bis 19 Basen = 1 Welle, 20-29 = 2, 30-39 = 3, 40-49 = 4, ab 50 = 5 (vorher 21/31/41/51, also oft eine Welle zu wenig)",
-          "Es zählen nur Forgotten-Basen, die den Ort angreifen können (innerhalb von 10 Feldern); das war die Zahl in Klammern",
-          "Beide Zahlen haben jetzt eine eigene Zeile, und ein Tooltip erklärt, wofür sie stehen"
-        ],
-        "nl": [
-          "Wavy: het aantal Forgotten-waves klopt nu: t/m 19 bases = 1 wave, 20-29 = 2, 30-39 = 3, 40-49 = 4, 50 of meer = 5 (dat was 21/31/41/51, dus vaak een wave te weinig)",
-          "Alleen Forgotten-bases die de plek kunnen aanvallen tellen (binnen 10 velden); dat was het getal tussen haakjes",
-          "Beide getallen hebben nu een eigen regel, en een tooltip zegt waar ze voor staan"
         ]
       }
     }

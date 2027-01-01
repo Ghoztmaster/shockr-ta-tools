@@ -453,19 +453,22 @@ docker compose up -d --build
 `version.json`, `announcements.json` en `roadmap.json`. De server herleest een bestand zodra het verandert
 (mtime) - **geen restart nodig**. Een ontbrekend of kapot bestand geeft een lege sectie, geen fout.
 
-- Actieve aankondigingen staan ook als banner onder de kop van Bases, Target Watch en Attacks
-  (`/api/announcements`, achter de sessie).
+- `announcements.json`, twee soorten (`/api/announcements`, achter de sessie):
+  - met `"version"`: één zin over de nieuwste release, als banner op elke pagina met een link naar de
+    changelog op `/info`. Wordt bij elke release vervangen, niet aangevuld. Hoort hij niet bij de versie in
+    `version.json`, dan toont de server hem niet.
+  - zonder `"version"`: een echte mededeling (bijv. onderhoud), als banner en bovenaan `/info`. Zonder
+    mededelingen heeft `/info` geen blok "Aankondigingen".
+  - `"active": false` verbergt zonder te verwijderen.
 - Changelog-items zijn per taal: `"changes": {"en": [...], "de": [...], "nl": [...]}`. Ontbreekt een taal,
   dan toont de pagina de Engelse tekst; een oude platte lijst wordt in elke taal getoond.
 
 ```bash
-nano /opt/shockr-alliance/config/announcements.json   # "active": false verbergt zonder te verwijderen
 curl -s https://packetlab.nl/shockr/api/version        # publiek: alleen versie + datum + changelog
 ```
 
-Deze drie bestanden staan **wel** in git (in tegenstelling tot `keys.json`/`enrollment.json`). Bewerk je ze
-op de VPS, commit dan dezelfde wijziging in de repo - anders botst de volgende `git pull` met de lokale
-wijziging.
+Deze drie bestanden staan **wel** in git (in tegenstelling tot `keys.json`/`enrollment.json`). Bewerk ze
+alleen in de repo, nooit op de VPS - anders botst de volgende `git pull` met de lokale wijziging.
 
 ## 14. Public version check (`/api/version`, v5.56.0)
 

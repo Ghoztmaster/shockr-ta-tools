@@ -187,7 +187,7 @@ The alliance server at <https://packetlab.nl/shockr> has a website for your alli
 | **📌 WatchList** | Forgotten targets your alliance has claimed, and by whom |
 | **🛡 War** | Won and lost attacks per target and sector, for the alliance leadership only |
 | **🧩 Layouts** | Base layouts with resource spots, to compare and pick targets |
-| **ℹ Info** | Announcements, current version, roadmap, installation, troubleshooting, all commands and plugins |
+| **ℹ Info** | Notices (if any), current version with changelog, roadmap, installation, troubleshooting, all commands and plugins |
 
 ### Self-hosting
 

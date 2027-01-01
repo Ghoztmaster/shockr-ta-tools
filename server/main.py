@@ -843,7 +843,7 @@ async def get_version(request: Request):
 
 @app.get("/api/announcements", dependencies=[Depends(rate_limit_get), Depends(require_session)])
 async def get_announcements():
-    """Active announcements only - the banner on Bases / Target Watch / Attacks."""
+    """Active announcements only - the banner on every page except /info and /login."""
     return {"announcements": site_info.announcements()}
 
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## [5.59.3] — 2027-01-01
+
+Userscript, server, website, handleiding en `config/*.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`. Geen nginx-wijziging.
+
+### CampTracker: één vernietiging, hooguit één naam
+- Live gezien om 06:44:29: twee outposts (192:295 en 186:294) kregen allebei dezelfde naam na één vernietiging (193:291). Nu krijgt alleen de best passende spawn de naam (bewijs, dan afstand), altijd met "?"; de andere krijgt geen naam. Bij twee vernietigingen en twee spawns krijgt elke spawn er één
+- Blijft een spawn zonder naam, dan staat na de laatste poging (3,5 minuut) in de console waarom: `[ST] CampTracker: no name for the outpost at x:y — …` met de dichtstbijzijnde meldingen, tijdverschil en afstand. Eerder stond er dan niets
+- Tests: `tests/repop.test.mjs`
+
+### Website: kortere aankondigingen
+- Banner op elke pagina: alleen de nieuwste versie in één zin, met de link "Alle wijzigingen →" naar de changelog op de Info-pagina
+- Info-pagina: blok "Aankondigingen" alleen nog bij echte mededelingen (zonder versie, bijv. onderhoud); de changelog per versie blijft
+- `config/announcements.json`: item met `version` = de nieuwste release, bij elke release vervangen in plaats van aangevuld. De server toont het alleen als het bij de versie in `version.json` hoort
+- Releaseroutine in `CLAUDE.md` en `docs/DEPLOY.md` aangepast; `tests/test_siteinfo.py` bewaakt versie, lengte (max. 200 tekens) en dat er geen versienummers in de tekst staan
+- Tests: `tests/test_siteinfo.py`, `tests/banner.test.mjs`
+
 ## [5.59.2] — 2027-01-01
 
 Userscript, server, handleiding en `config/*.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`. Geen nginx-wijziging.

@@ -1,7 +1,7 @@
 // Player name behind the spawn line (lib/repop.js, CampTracker). Run: npm test
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { matchRepop, repopText, RepopNames } from '../lib/repop.js';
+import { matchRepop, missReason, repopText, RepopNames } from '../lib/repop.js';
 
 const T = 1_798_700_000_000;
 const kill = (over) => ({ playerName: 'Ellli4253', targetType: 'outpost', targetX: 190, targetY: 300, targetId: 77, timestamp: T - 1000, ...over });
@@ -35,7 +35,7 @@ test('same target, nobody else: name without reservation, battle time does not m
 test('two outposts in the same second, one respawn', () => {
     const two = [...gone, { id: 78, type: 'outpost', x: 192, y: 302 }];
     const other = kill({ playerName: 'B', targetId: 78, targetX: 192, targetY: 302 });
-    assert.equal(text(spawn({ gone: two }), [kill(), other]), 'Ellli4253? / B?');
+    assert.equal(text(spawn({ gone: two }), [kill(), other]), 'B? / Ellli4253?', 'nearest first');
     assert.equal(text(spawn({ gone: two }), [kill()]), 'Ellli4253?', 'the other one is not (yet) reported');
     assert.equal(text(spawn({ gone: two }), [kill(), { ...other, playerName: 'Ellli4253' }]), 'Ellli4253', 'both by one player');
     assert.equal(text(spawn({ gone: two }), [kill(), other, kill({ playerName: 'C', targetId: 79 })]), '', 'three: no name');
@@ -68,6 +68,30 @@ test('another type does not take away certainty', () => {
     assert.equal(text(spawn({ gone: both }), [kill(), camp]), 'Ellli4253');
     assert.equal(text(spawn({ gone: both }), [kill()]), 'Ellli4253');
     assert.equal(text(spawn({ type: 'camp', gone: both }), [kill(), camp]), 'B');
+});
+
+test('two spawns, one known destruction: only the nearest gets the name, with a question mark', () => {
+    // live 2027-01-01 06:44:29: outposts at 192:295 and 186:294, one kill at 193:291
+    const k = kill({ targetX: 193, targetY: 291 });
+    const near = spawn({ id: 101, x: 192, y: 295 });
+    const far = spawn({ id: 102, x: 186, y: 294 });
+    const both = (a, b, rows, opts) => [text(a, rows, { ...opts, others: [a, b] }), text(b, rows, { ...opts, others: [a, b] })];
+    assert.deepEqual(both(near, far, [k]), ['Ellli4253?', '']);
+    assert.deepEqual(both(far, near, [k]), ['', 'Ellli4253?'], 'order does not matter');
+    const g = [{ id: 77, type: 'outpost', x: 193, y: 291 }];
+    assert.deepEqual(both({ ...near, gone: g }, { ...far, gone: g }, [k]), ['Ellli4253?', ''], 'not certain by target either');
+    const B = kill({ playerName: 'B', targetId: 78, targetX: 185, targetY: 292 });
+    assert.deepEqual(both(near, far, [k, B]), ['Ellli4253?', 'B?'], 'two destructions: one each');
+    assert.deepEqual(both(near, { ...far, type: 'camp' }, [k]), ['Ellli4253?', ''], 'another type does not compete');
+    assert.deepEqual(both(near, { ...far, at: T + 60000 }, [k]), ['Ellli4253?', ''], 'a later spawn is no candidate');
+    assert.equal(text(near, [k, B], { others: [near] }), 'Ellli4253? / B?', 'one spawn, two destructions: as before');
+});
+
+test('the console line says why there is no name', () => {
+    const k = kill({ targetX: 199, targetY: 301, timestamp: T - 14200 });
+    assert.match(missReason(spawn({ x: 194, y: 304 }), [k]), /199:301 by Ellli4253, spawn seen 14\.2 s after the report time, 5\.8 fields away/);
+    assert.match(missReason(spawn(), [kill({ targetType: 'camp' })]), /no destroyed outpost reported/);
+    assert.match(missReason(spawn(), [kill({ targetType: undefined })]), /no target type/);
 });
 
 test('time and sector: only on the last try, with a question mark', () => {
@@ -126,6 +150,23 @@ test('the line shows at once, the name is filled in later and corrected by a sec
     names.fill();
     assert.deepEqual(chat.texts(), [' — Ellli4253? / B?']);
     names.stop();
+});
+
+test('a nearer spawn a second later takes the name over', async () => {
+    mock.timers.enable({ apis: ['setTimeout', 'Date'], now: T });
+    const chat = fakeChat();
+    const names = new RepopNames({
+        api: { isConfigured: true, request: async () => ({ destroyed: [kill({ targetX: 193, targetY: 291 })], serverTime: Date.now() }) },
+        say: chat.say, worldId: () => 477, chatRoot: chat.root,
+    });
+    names.announce(spawn({ id: 102, x: 186, y: 294 }), 'far');
+    mock.timers.tick(1000);
+    names.announce(spawn({ id: 101, x: 192, y: 295, at: Date.now() }), 'near');
+    for (const s of [7, 1, 12]) { mock.timers.tick(s * 1000); await settle(); }
+    names.fill();
+    assert.deepEqual(chat.texts().map(t => t.trim()), ['', '— Ellli4253?']);
+    names.stop();
+    mock.timers.reset();
 });
 
 test('no match or an older server: no name, six tries, then quiet', async () => {

@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.59.2
+// @version         5.59.3
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -105,7 +105,7 @@ var ShockrTools = (() => {
   var define_ST_PLUGIN_SHORT_default = { AllianceScanner: { en: "Scans the bases of your alliance members", de: "Scannt die Basen deiner Allianzmitglieder", nl: "Scant de bases van je alliance-leden" }, ArmyOverview: { en: "Base, defense, army and repair charges of every base in one panel", de: "Basis, Verteidigung, Armee und Reparaturladungen jeder Basis in einem Panel", nl: "Base, defense, leger en repair charges van elke base in \xE9\xE9n paneel" }, AttackRange: { en: "Attack range circle around your own bases", de: "Angriffsreichweite als Kreis um deine eigenen Basen", nl: "Aanvalsbereik als cirkel rond je eigen bases" }, AttackTracker: { en: "Logs your attacks on Forgotten targets", de: "Meldet deine Angriffe auf Forgotten-Ziele", nl: "Meldt je aanvallen op Forgotten-targets" }, AutoCollect: { en: "Collects the resource packages of all your bases automatically", de: "Sammelt die Ressourcenpakete aller deiner Basen automatisch ein", nl: "Verzamelt de resource-pakketten van al je bases automatisch" }, AutoRepair: { en: "Repairs damaged units right after every attack", de: "Repariert besch\xE4digte Einheiten direkt nach jedem Angriff", nl: "Repareert beschadigde units direct na elke aanval" }, BaseInfo: { en: "Offense/defense level and number at player bases", de: "Offensiv-/Defensivlevel und Nummer an Spielerbasen", nl: "Offense-/defense-level en nummer bij spelerbases" }, BaseStatus: { en: "One panel with cooldown, protection, alert and support weapon of every base", de: "Ein Panel mit Cooldown, Schutz, Alarm und Unterst\xFCtzungswaffe jeder Basis", nl: "E\xE9n paneel met cooldown, protection, alert en support weapon van elke base" }, CampTracker: { en: "FG base markers on the world map", de: "FG-Basen-Markierungen auf der Weltkarte", nl: "FG-base markers op de wereldkaart" }, ChatHelper: { en: "Clickable coordinates, BB-code shortcuts and contacts in chat", de: "Anklickbare Koordinaten, BB-Code-K\xFCrzel und Kontakte im Chat", nl: "Klikbare co\xF6rdinaten, BB-code-sneltoetsen en contacten in de chat" }, ChatManager: { en: "Chat: close at start, longer history, your name highlighted, links clickable", de: "Chat: beim Start schlie\xDFen, l\xE4ngerer Verlauf, dein Name hervorgehoben, Links anklickbar", nl: "Chat: dichtklappen bij opstarten, langere geschiedenis, je naam gemarkeerd, links klikbaar" }, FormationSaver: { en: "Save attack formations by name and load them back", de: "Angriffsformationen unter einem Namen speichern und laden", nl: "Aanvalsformaties op naam opslaan en terugladen" }, GhoztWatch: { en: "Follow enemy players over time, with chat alerts", de: "Feindliche Spieler \xFCber Zeit verfolgen, mit Chat-Meldungen", nl: "Vijandelijke spelers over tijd volgen, met chatmeldingen" }, KillInfo: { en: "Plunder panel for the selected Forgotten base", de: "Pl\xFCnder-Panel f\xFCr die gew\xE4hlte Forgotten-Basis", nl: "Plunderpaneel voor de geselecteerde Forgotten-base" }, LayoutScanner: { en: "Scans nearby Forgotten base layouts for the alliance", de: "Scannt Layouts naher Forgotten-Basen f\xFCr die Allianz", nl: "Scant layouts van Forgotten-bases in de buurt voor de alliance" }, LootSummary: { en: "Lootable resources of a Forgotten target in the info panel", de: "Pl\xFCnderbare Ressourcen eines Forgotten-Ziels im Infofenster", nl: "Plunderbare resources van een Forgotten-target in het infopaneel" }, MapLabels: { en: "Who views, claimed or attacked a Forgotten target", de: "Wer ein Forgotten-Ziel ansieht, reserviert oder angegriffen hat", nl: "Wie een Forgotten-target bekijkt, claimde of aanviel" }, MarkerNav: { en: "List of your map markers, click to jump to one", de: "Liste deiner Kartenmarkierungen, Klick springt hin", nl: "Lijst van je kaartmarkers, klik om erheen te springen" }, McvTimer: { en: "Progress to the next MCV in a small movable panel", de: "Fortschritt zum n\xE4chsten MBF in einem kleinen verschiebbaren Panel", nl: "Voortgang naar de volgende MCV in een klein verplaatsbaar paneel" }, MissionHider: { en: "Hide the mission tracker on the left", de: "Das Missionsfenster links ausblenden", nl: "De mission tracker links verbergen" }, MovableMenu: { en: "Drag game windows and menus to another spot", de: "Spielfenster und Men\xFCs an eine andere Stelle ziehen", nl: "Game-vensters en menu's naar een andere plek slepen" }, PlayerStatus: { en: "Alliance base colors by online status", de: "Allianz-Basisfarben nach Online-Status", nl: "Alliance-basekleuren op online-status" }, PoiAnalyser: { en: "Alliance POI bonuses on the map and in the info panel", de: "Allianz-POI-Boni auf der Karte und im Infofenster", nl: "Alliance-POI-bonussen op de kaart en in het infopaneel" }, ProductionOverview: { en: "Production per base per hour in one panel", de: "Produktion pro Basis pro Stunde in einem Panel", nl: "Productie per base per uur in \xE9\xE9n paneel" }, PvpAlert: { en: "Alarm when your base is attacked while the game is in the background", de: "Alarm, wenn deine Basis angegriffen wird, w\xE4hrend das Spiel im Hintergrund ist", nl: "Alarm als je base wordt aangevallen terwijl de game op de achtergrond staat" }, RepairGuard: { en: "Blocks the Repair All buttons", de: "Blockiert die Repair-All-Buttons", nl: "Blokkeert de Repair All-knoppen" }, ResourceOverview: { en: "Storage per base: how full, and when it is full", de: "Lager pro Basis: wie voll, und wann es voll ist", nl: "Opslag per base: hoe vol, en wanneer hij vol is" }, SectorHud: { en: "Sector HUD with view coordinates and POIs per sector", de: "Sektor-HUD mit Ansichtskoordinaten und POIs pro Sektor", nl: "Sector-HUD met kijkco\xF6rdinaten en POI's per sector" }, SpamBlock: { en: "Hide in-game mail from players you block", de: "Ingame-Mails blockierter Spieler ausblenden", nl: "In-game mail van geblokkeerde spelers verbergen" }, SupportCalibrate: { en: "Calibrate all support weapons on a base in one click from the world-map menu", de: "Alle Unterst\xFCtzungswaffen mit einem Klick im Weltkarten-Men\xFC auf eine Basis kalibrieren", nl: "Alle support weapons met \xE9\xE9n klik vanuit het wereldkaart-menu op een base kalibreren" }, TargetBoard: { en: "In-game overview of alliance targets \u2014 who is watching and who is attacking", de: "In-Game-\xDCbersicht der Allianz-Ziele \u2014 wer schaut und wer greift an", nl: "In-game overzicht van alliance-targets \u2014 wie kijkt en wie valt aan" }, TargetWatcher: { en: "Tells the alliance which target you are looking at", de: "Zeigt der Allianz, welches Ziel du ansiehst", nl: "Laat de alliance zien welk target je bekijkt" }, TransferAll: { en: "Pull all tiberium and crystal into one base in one click", de: "Alles Tiberium und Kristall mit einem Klick in eine Basis holen", nl: "Alle tiberium en crystal met \xE9\xE9n klik naar \xE9\xE9n base halen" }, TunnelInfo: { en: "Tunnel level, required offense and influence range", de: "Tunnel-Level, ben\xF6tigte Offensive und Einflussbereich", nl: "Tunnel-level, benodigde offense en invloedsbereik" }, TunnelPoiAnalyzer: { en: "Who activates each tunnel exit, spawn-risk bases, worthless POIs", de: "Wer Tunnelausg\xE4nge aktiviert, Basen mit Spawn-Risiko, wertlose POIs", nl: "Wie tunnel exits activeert, bases met spawn-risico, waardeloze POI's" }, UpgradeCalc: { en: "Upgrade cost and saving time per building", de: "Upgrade-Kosten und Sparzeit pro Geb\xE4ude", nl: "Upgrade-kosten en spaartijd per gebouw" }, UpgradePriority: { en: "Which production building to upgrade first, per resource, over all bases", de: "Welches Produktionsgeb\xE4ude zuerst ausbauen, pro Ressource, \xFCber alle Basen", nl: "Welk productiegebouw eerst upgraden, per resource, over alle bases" }, WatchList: { en: "Claim Forgotten targets you intend to attack", de: "Forgotten-Ziele reservieren, die du angreifen willst", nl: "Forgotten-targets claimen die je wilt aanvallen" }, Wavy: { en: "Forgotten attack waves per base", de: "Forgotten-Angriffswellen pro Basis", nl: "Forgotten-aanvalsgolven per base" } };
 
   // <define:__ST_WHATS_NEW__>
-  var define_ST_WHATS_NEW_default = { en: "CampTracker, who caused the respawn: only kills of the same type count (outpost for outpost, camp for camp, infected camp for infected camp); a new camp after a destroyed outpost no longer gets a name", de: "CampTracker, wer den Respawn ausgel\xF6st hat: es z\xE4hlen nur Siege \xFCber denselben Typ (Au\xDFenposten f\xFCr Au\xDFenposten, Camp f\xFCr Camp, infiziertes Camp f\xFCr infiziertes Camp); ein neues Camp nach einem zerst\xF6rten Au\xDFenposten bekommt keinen Namen mehr", nl: "CampTracker, wie de repop veroorzaakte: alleen vernietigingen van hetzelfde type tellen (outpost bij outpost, camp bij camp, infected camp bij infected camp); een nieuw camp na een vernietigde outpost krijgt geen naam meer" };
+  var define_ST_WHATS_NEW_default = { en: 'CampTracker, who caused the respawn: one destroyed target names at most one new spawn; with two spawns only the nearest gets the name, with "?"', de: 'CampTracker, wer den Respawn ausgel\xF6st hat: ein zerst\xF6rtes Ziel gibt h\xF6chstens einem neuen Spawn einen Namen; bei zwei Spawns bekommt nur der n\xE4chstgelegene den Namen, mit "?"', nl: 'CampTracker, wie de repop veroorzaakte: \xE9\xE9n vernietigd target geeft hooguit \xE9\xE9n nieuwe spawn een naam; bij twee spawns krijgt alleen de dichtstbijzijnde de naam, met "?"' };
 
   // lib/game-ready.js
   async function waitForGame({ maxAttempts = 200, intervalMs = 100 } = {}) {
@@ -5312,37 +5312,61 @@ var ShockrTools = (() => {
   var MAX_PENDING = 20;
   var ANSWER_MAX_AGE_MS = 5e3;
   var NAMES_MAX = 50;
-  function matchRepop(spawn, destroyed, { offset = 0, sectorOf: sectorOf2 = () => null, last = false } = {}) {
-    if (!spawn.type) return null;
+  var RECENT_MS = 10 * 60 * 1e3;
+  function candidates(spawn, destroyed, offset, sectorOf2) {
     const sector = sectorOf2(spawn.x, spawn.y) ?? null;
-    const vanished = spawn.gone.filter((g) => g.type === spawn.type);
-    const isTarget = (g, d) => d.targetId ? d.targetId === g.id : d.targetX === g.x && d.targetY === g.y;
     const found = [];
-    const explained = /* @__PURE__ */ new Set();
     for (const d of destroyed) {
       if (d.targetType !== spawn.type) continue;
       const delta = spawn.at + offset - d.timestamp;
-      const gone = Math.abs(delta) <= TARGET_MAX_MS ? vanished.filter((g) => isTarget(g, d)) : [];
-      gone.forEach((g) => explained.add(g));
+      const dist = Math.hypot(d.targetX - spawn.x, d.targetY - spawn.y);
       let rank = null;
-      if (gone.length) rank = 0;
+      if (Math.abs(delta) <= TARGET_MAX_MS && spawn.gone.some((g) => isTarget(g, d))) rank = 0;
       else if (delta <= TIME_BEFORE_MS && delta >= -TIME_AFTER_MS) {
-        if (Math.hypot(d.targetX - spawn.x, d.targetY - spawn.y) <= TUNNEL_RADIUS) rank = 1;
+        if (dist <= TUNNEL_RADIUS) rank = 1;
         else if (sector !== null && sectorOf2(d.targetX, d.targetY) === sector) rank = 2;
       }
-      if (rank !== null) found.push({ name: d.playerName, rank, delta });
+      if (rank !== null) found.push({ d, rank, delta, dist });
     }
-    found.sort((a, b) => a.rank - b.rank || Math.abs(a.delta) - Math.abs(b.delta));
-    const names2 = [...new Set(found.map((f) => f.name))];
-    if (!names2.length || names2.length > 2) return null;
-    const best = found[0];
+    return found;
+  }
+  var isTarget = (g, d) => g.type === d.targetType && (d.targetId ? d.targetId === g.id : d.targetX === g.x && d.targetY === g.y);
+  function matchRepop(spawn, destroyed, { offset = 0, sectorOf: sectorOf2 = () => null, last = false, others = [] } = {}) {
+    if (!spawn.type) return null;
+    const mine = candidates(spawn, destroyed, offset, sectorOf2);
+    const everyone = new Set(mine.map((c) => c.d.playerName));
+    if (!everyone.size || everyone.size > 2) return null;
+    const rivals = others.filter((o) => o.id !== spawn.id && o.type === spawn.type);
+    const pairs = [
+      ...mine.map((c) => ({ ...c, s: spawn })),
+      ...rivals.flatMap((s) => candidates(s, destroyed, offset, sectorOf2).map((c) => ({ ...c, s })))
+    ].sort((a, b) => a.rank - b.rank || a.dist - b.dist || Math.abs(a.delta) - Math.abs(b.delta) || a.s.id - b.s.id);
+    const owner = /* @__PURE__ */ new Map();
+    const served = /* @__PURE__ */ new Set();
+    for (const { d, s } of pairs) {
+      if (owner.has(d) || served.has(s)) continue;
+      owner.set(d, s);
+      served.add(s);
+    }
+    for (const { d, s } of pairs) if (!owner.has(d)) owner.set(d, s);
+    const own = pairs.filter((p) => p.s === spawn && owner.get(p.d) === spawn);
+    if (!own.length) return null;
+    const best = own[0];
     if (best.rank === 2 && !last) return null;
+    const contested = pairs.some((p) => p.s !== spawn && owner.get(p.d) === spawn);
+    const explained = spawn.gone.filter((g) => g.type === spawn.type).every((g) => mine.some((c) => c.rank === 0 && isTarget(g, c.d)));
     return {
-      names: names2,
-      sure: names2.length === 1 && best.rank === 0 && explained.size === vanished.length,
+      names: [...new Set(own.map((p) => p.d.playerName))],
+      sure: everyone.size === 1 && best.rank === 0 && explained && !contested,
       by: ["target", "tunnel", "sector"][best.rank],
       deltaMs: Math.round(best.delta)
     };
+  }
+  function missReason(spawn, destroyed, offset = 0) {
+    if (destroyed.length && destroyed.every((d) => !d.targetType)) return "the server sends no target type (older than 5.59.2)";
+    const near = destroyed.filter((d) => d.targetType === spawn.type).map((d) => ({ d, delta: spawn.at + offset - d.timestamp })).sort((a, b) => Math.abs(a.delta) - Math.abs(b.delta)).slice(0, 3);
+    if (!near.length) return `no destroyed ${spawn.type} reported in the last 15 minutes`;
+    return "nearest reports: " + near.map(({ d, delta }) => `${d.targetX}:${d.targetY} by ${d.playerName}, spawn seen ${(delta / 1e3).toFixed(1)} s after the report time, ${Math.hypot(d.targetX - spawn.x, d.targetY - spawn.y).toFixed(1)} fields away`).join("; ");
   }
   function repopText(hit) {
     if (!hit) return "";
@@ -5361,12 +5385,14 @@ var ShockrTools = (() => {
       this.chatRoot = chatRoot;
       this._timers = /* @__PURE__ */ new Map();
       this._names = /* @__PURE__ */ new Map();
+      this._recent = [];
       this._observer = null;
       this._asking = null;
       this._answer = null;
     }
     /** Show the spawn line; the name follows when it is known. */
     announce(spawn, html) {
+      this._recent = this._recent.filter((s) => spawn.at - s.at <= RECENT_MS).concat(spawn);
       if (!spawn.type || !this.api || !this.api.isConfigured || this._timers.size >= MAX_PENDING) {
         this.say(html);
         return;
@@ -5379,6 +5405,7 @@ var ShockrTools = (() => {
       for (const timer of this._timers.values()) clearTimeout(timer);
       this._timers.clear();
       this._names.clear();
+      this._recent = [];
       if (this._observer) this._observer.disconnect();
       this._observer = null;
     }
@@ -5392,10 +5419,10 @@ var ShockrTools = (() => {
       const res = await this._ask();
       if (this._timers.get(key) !== timer) return;
       if (res) {
-        const hit = matchRepop(spawn, res.destroyed, { offset: res.offset, sectorOf: this.sectorOf, last });
+        const hit = matchRepop(spawn, res.destroyed, { offset: res.offset, sectorOf: this.sectorOf, last, others: this._recent });
         const text2 = repopText(hit);
         if (text2 !== (this._names.get(key) || "")) {
-          console.log(`[ST] CampTracker: repop at ${spawn.x}:${spawn.y} by ${text2 || "nobody (too many candidates)"}` + (hit ? ` (${hit.by}, spawn seen ${(hit.deltaMs / 1e3).toFixed(1)} s after the report time)` : ""));
+          console.log(`[ST] CampTracker: repop at ${spawn.x}:${spawn.y} by ${text2 || "nobody after all (too many candidates, or a better match for another spawn)"}` + (hit ? ` (${hit.by}, spawn seen ${(hit.deltaMs / 1e3).toFixed(1)} s after the report time)` : ""));
           this._show(key, text2);
         }
       }
@@ -5404,6 +5431,9 @@ var ShockrTools = (() => {
         return;
       }
       this._timers.delete(key);
+      if (!this._names.get(key)) {
+        console.log(`[ST] CampTracker: no name for the ${spawn.type} at ${spawn.x}:${spawn.y} \u2014 ` + (res ? missReason(spawn, res.destroyed, res.offset) : "no usable answer from the server"));
+      }
       const text = this._names.get(key);
       if (text && !spawn.inChat && !this._spans(key).length) this.say(`${html} \u2014 ${escapeHtml(text)}`);
     }
@@ -7282,14 +7312,14 @@ var ShockrTools = (() => {
     }
     _cityPrototypes() {
       const protos = [];
-      const candidates = [
+      const candidates2 = [
         () => ClientLib.Data.City.prototype,
         () => ClientLib.Data.CityUnits.prototype,
         () => ClientLib.Data.CityBuildings.prototype,
         // RepairAll / RepairAllUnits on city.get_CityRepairData(); CanRepairAll does not match /^RepairAll/
         () => ClientLib.Data.CityRepair.prototype
       ];
-      for (const get of candidates) {
+      for (const get of candidates2) {
         try {
           const p = get();
           if (p) protos.push(p);
@@ -18469,7 +18499,7 @@ var ShockrTools = (() => {
   var MAX_PLAYERS = 20;
   var MAX_HISTORY2 = 100;
   var ACTIVE_MS = 15 * 60 * 1e3;
-  var RECENT_MS = 60 * 60 * 1e3;
+  var RECENT_MS2 = 60 * 60 * 1e3;
   var EVENT_TYPES = ["active", "inactive", "base_count", "attack", "alliance_change", "name_change", "defense_changed", "unit_upgrade"];
   var EVENT_KEY = {
     active: "gwEvActive",
@@ -18533,7 +18563,7 @@ var ShockrTools = (() => {
           rec.state = "active";
           ev("active", `+${compact2(points - rec.points)}`);
         }
-      } else if (rec.state === "active" && rec.lastActive !== null && now - rec.lastActive >= RECENT_MS) {
+      } else if (rec.state === "active" && rec.lastActive !== null && now - rec.lastActive >= RECENT_MS2) {
         rec.state = "inactive";
         ev("inactive", "");
       }
@@ -18567,7 +18597,7 @@ var ShockrTools = (() => {
     if (rec.lastActive === null) return "grey";
     const age = now - rec.lastActive;
     if (age < ACTIVE_MS) return "green";
-    if (age < RECENT_MS) return "yellow";
+    if (age < RECENT_MS2) return "yellow";
     return "grey";
   }
   function eventText(e) {
@@ -18894,7 +18924,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.59.2";
+  var ST_VERSION = "5.59.3";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();

@@ -177,10 +177,10 @@
 
 <div class="content columns">
 <div class="col-main">
-    <!-- 2. Announcements (config/announcements.json) - top of the page -->
-    <section id="secAnnouncements">
+    <!-- 2. Announcements (config/announcements.json) - top of the page, only when there is a real notice -->
+    <section id="secAnnouncements" hidden>
         <h2 data-i18n="infoAnnouncementsTitle">📢 Announcements</h2>
-        <div id="announcements" class="muted"></div>
+        <div id="announcements"></div>
     </section>
 
     <!-- 1. Current version (config/version.json) -->
@@ -331,17 +331,12 @@ function renderStatic() {
     }
 }
 
+// Real notices only: the release summary (with a version) is in the changelog below. None = no section.
 function renderAnnouncements() {
-    const box = document.getElementById('announcements');
-    box.textContent = '';
-    const list = (info && info.announcements) || [];
-    if (!list.length) {
-        box.className = 'muted';
-        box.textContent = loadError ? T('error', { msg: loadError }) : (info ? T('infoNoAnnouncements') : T('loading'));
-        return;
-    }
-    box.className = '';
-    for (const a of list) box.appendChild(el('div', 'announcement ' + a.type, '📢 ' + pick(a.message)));
+    const list = ((info && info.announcements) || []).filter((a) => !a.version);
+    document.getElementById('secAnnouncements').hidden = !list.length;
+    document.getElementById('announcements').replaceChildren(
+        ...list.map((a) => el('div', 'announcement ' + a.type, '📢 ' + pick(a.message))));
 }
 
 function renderVersion() {

@@ -4,7 +4,11 @@ Four JSON files in the config directory (edited in the repo, deployed with git p
 
 - version.json        {"version", "date", "important": bool, "changelog": [{"version", "date",
                                        "changes": {"en": [...], "de": [...], "nl": [...]}}]}
-- announcements.json  [{"message": {"en", "de", "nl"}, "type": "info|warning|update", "active": bool}]
+- announcements.json  [{"version": str (optional), "message": {"en", "de", "nl"},
+                        "type": "info|warning|update", "active": bool}]
+                      With "version": the one-line summary of the newest release, for the banner
+                      only; replaced at every release and dropped when it is not the version in
+                      version.json. Without: a real notice (e.g. maintenance), banner + /info.
 - roadmap.json        {"planned": [{"en", "de", "nl"}], "ideas": [...]}
 - plugins.json        [{"name", "slug", "defaultEnabled", "replaces": str|null,
                         "short": {"en", "de", "nl"}, "long": {"en", "de", "nl"}}]
@@ -110,6 +114,7 @@ class SiteInfo:
 
     def announcements(self) -> list[dict]:
         raw = self.announcements_file.get()
+        current = self.version()["version"]
         out = []
         for a in raw if isinstance(raw, list) else []:
             if not isinstance(a, dict) or a.get("active") is False:
@@ -118,7 +123,12 @@ class SiteInfo:
             if not msg:
                 continue
             typ = a.get("type") if a.get("type") in ANNOUNCEMENT_TYPES else "info"
-            out.append({"message": msg, "type": typ})
+            item = {"message": msg, "type": typ}
+            if a.get("version") is not None:
+                if a["version"] != current:
+                    continue    # an older release never shows
+                item["version"] = current
+            out.append(item)
         return out
 
     def roadmap(self) -> dict:

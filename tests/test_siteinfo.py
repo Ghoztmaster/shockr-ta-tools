@@ -82,7 +82,13 @@ class TestSiteInfo:
             assert set(c["changes"]) == {"en", "de", "nl"}, "changelog translated per language"
         assert v["changelog"][0]["changes"]["en"], "the new version lists its changes"
         a = si.announcements()
-        assert len(a) == 1 and a[0]["type"] == "info" and set(a[0]["message"]) == {"en", "de", "nl"}
+        release = [x for x in a if "version" in x]
+        assert [x["version"] for x in release] == [BUILD_VERSION], "announcements.json: replace the release item (see CLAUDE.md)"
+        for x in a:
+            assert set(x["message"]) == {"en", "de", "nl"}
+        for text in release[0]["message"].values():
+            assert len(text) <= 200, "the banner is one or two lines"
+            assert not re.search(r"v?\d+\.\d+\.\d+", text), "only the newest release, its number comes from `version`"
         r = si.roadmap()
         assert r == ROADMAP, "an empty planned list is valid"
         for item in r["planned"] + r["ideas"]:
@@ -112,7 +118,6 @@ class TestSiteInfo:
 
     def test_changes_are_picked_up_without_restart(self, cfg):
         si = SiteInfo(cfg)
-        assert len(si.announcements()) == 1
         write(cfg / "announcements.json", [
             {"message": {"en": "a"}, "type": "info", "active": True},
             {"message": {"en": "b", "nl": "b-nl"}, "type": "warning", "active": True},
@@ -124,6 +129,19 @@ class TestSiteInfo:
         assert [x["type"] for x in a] == ["info", "warning", "info"], "unknown type -> info"
         write(cfg / "roadmap.json", {"planned": [{"en": "X", "de": "X", "nl": "X"}], "ideas": []})
         assert si.roadmap() == {"planned": [{"en": "X", "de": "X", "nl": "X"}], "ideas": []}
+
+    def test_release_announcement_only_for_the_current_version(self, cfg):
+        si = SiteInfo(cfg)
+        write(cfg / "version.json", {"version": "9.1.0"})
+        write(cfg / "announcements.json", [
+            {"version": "9.0.0", "message": {"en": "old release"}},
+            {"version": "9.1.0", "message": {"en": "new release"}},
+            {"message": {"en": "maintenance"}, "type": "warning"},
+        ])
+        assert si.announcements() == [
+            {"message": {"en": "new release"}, "type": "info", "version": "9.1.0"},
+            {"message": {"en": "maintenance"}, "type": "warning"},
+        ]
 
     def test_only_last_three_changelog_entries(self, cfg):
         si = SiteInfo(cfg)
@@ -198,7 +216,7 @@ class TestRoutes:
         login(env)
         d = env["client"].get("/api/info").json()
         assert d["version"]["version"] == BUILD_VERSION
-        assert len(d["announcements"]) == 1 and d["roadmap"] == ROADMAP
+        assert d["announcements"][0]["version"] == BUILD_VERSION and d["roadmap"] == ROADMAP
 
     def test_info_page_needs_session(self, env):
         r = env["client"].get("/info", follow_redirects=False)
@@ -215,7 +233,7 @@ class TestRoutes:
         assert env["client"].get("/api/announcements").status_code == 401
         login(env)
         a = env["client"].get("/api/announcements").json()["announcements"]
-        assert len(a) == 1 and a[0]["type"] == "info"
+        assert a[0]["version"] == BUILD_VERSION
         write(env["cfg"] / "announcements.json", [{"message": {"en": "x"}, "type": "update", "active": True}])
         a = env["client"].get("/api/announcements").json()["announcements"]
         assert a == [{"message": {"en": "x"}, "type": "update"}], "picked up without restart"

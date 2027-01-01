@@ -6,7 +6,10 @@ Bij elke `@version`-bump (`build.js` VERSION, ook in `package.json` en `ST_VERSI
 - een nieuw item bovenaan `changelog` met `version`, `date` en `changes` in `en`/`de`/`nl` (korte regels);
 - maximaal 5 versies in het bestand - de oudste valt eraf.
 
-En ook `config/announcements.json` bijwerken: de aankondiging noemt de huidige versie en de nieuwste features (`message` in `en`/`de`/`nl`). De aankondiging op de info-pagina en de banner op alle pagina's tonen altijd de laatst uitgebrachte versie, nooit een oudere.
+En ook `config/announcements.json`: VERVANG het item met `"version"` door de nieuwste versie. Nooit een stuk ervoor plakken, geen oudere versies noemen.
+- `version`: de nieuwe versie; `message` in `en`/`de`/`nl`: één zin (max. 200 tekens) over het belangrijkste, zonder versienummer (de banner zet `v… —` ervoor en de link "Alle wijzigingen" erachter);
+- het is alleen de banner; de Info-pagina toont de changelog uit `version.json`;
+- items zonder `version` zijn echte mededelingen (bijv. onderhoud): banner + Info-pagina. Een release laat ze staan; weghalen als ze voorbij zijn.
 
 Commits doet Wilco zelf.
 
