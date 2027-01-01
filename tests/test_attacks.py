@@ -378,6 +378,7 @@ def test_alliance_endpoint_destroyed_for_camp_tracker(env):
     r = c.get("/api/attacks/alliance", params={"worldId": 477, "destroyed": 1}, headers=gh)
     data = r.json()
     assert [(a["playerName"], a["targetX"], a["targetId"]) for a in data["destroyed"]] == [("GhoztMasters", 87, 14), ("GhoztMasters", 84, 11)]
-    assert set(data["destroyed"][0]) == {"playerName", "targetX", "targetY", "targetId", "timestamp"}
+    assert set(data["destroyed"][0]) == {"playerName", "targetType", "targetX", "targetY", "targetId", "timestamp"}
+    assert data["destroyed"][0]["targetType"] == "outpost"
     assert isinstance(data["serverTime"], int)
     assert c.get("/api/attacks/alliance", params={"worldId": 477, "destroyed": 1}).status_code == 403

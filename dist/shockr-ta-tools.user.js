@@ -6,7 +6,7 @@
 // @match           https://*.alliances.commandandconquer.com/*/index.aspx*
 // @grant           GM_getValue
 // @grant           GM_setValue
-// @version         5.59.1
+// @version         5.59.2
 // @homepage        https://github.com/Ghoztmaster/shockr-ta-tools
 // @updateURL       https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
 // @downloadURL     https://raw.githubusercontent.com/Ghoztmaster/shockr-ta-tools/main/dist/shockr-ta-tools.user.js
@@ -105,7 +105,7 @@ var ShockrTools = (() => {
   var define_ST_PLUGIN_SHORT_default = { AllianceScanner: { en: "Scans the bases of your alliance members", de: "Scannt die Basen deiner Allianzmitglieder", nl: "Scant de bases van je alliance-leden" }, ArmyOverview: { en: "Base, defense, army and repair charges of every base in one panel", de: "Basis, Verteidigung, Armee und Reparaturladungen jeder Basis in einem Panel", nl: "Base, defense, leger en repair charges van elke base in \xE9\xE9n paneel" }, AttackRange: { en: "Attack range circle around your own bases", de: "Angriffsreichweite als Kreis um deine eigenen Basen", nl: "Aanvalsbereik als cirkel rond je eigen bases" }, AttackTracker: { en: "Logs your attacks on Forgotten targets", de: "Meldet deine Angriffe auf Forgotten-Ziele", nl: "Meldt je aanvallen op Forgotten-targets" }, AutoCollect: { en: "Collects the resource packages of all your bases automatically", de: "Sammelt die Ressourcenpakete aller deiner Basen automatisch ein", nl: "Verzamelt de resource-pakketten van al je bases automatisch" }, AutoRepair: { en: "Repairs damaged units right after every attack", de: "Repariert besch\xE4digte Einheiten direkt nach jedem Angriff", nl: "Repareert beschadigde units direct na elke aanval" }, BaseInfo: { en: "Offense/defense level and number at player bases", de: "Offensiv-/Defensivlevel und Nummer an Spielerbasen", nl: "Offense-/defense-level en nummer bij spelerbases" }, BaseStatus: { en: "One panel with cooldown, protection, alert and support weapon of every base", de: "Ein Panel mit Cooldown, Schutz, Alarm und Unterst\xFCtzungswaffe jeder Basis", nl: "E\xE9n paneel met cooldown, protection, alert en support weapon van elke base" }, CampTracker: { en: "FG base markers on the world map", de: "FG-Basen-Markierungen auf der Weltkarte", nl: "FG-base markers op de wereldkaart" }, ChatHelper: { en: "Clickable coordinates, BB-code shortcuts and contacts in chat", de: "Anklickbare Koordinaten, BB-Code-K\xFCrzel und Kontakte im Chat", nl: "Klikbare co\xF6rdinaten, BB-code-sneltoetsen en contacten in de chat" }, ChatManager: { en: "Chat: close at start, longer history, your name highlighted, links clickable", de: "Chat: beim Start schlie\xDFen, l\xE4ngerer Verlauf, dein Name hervorgehoben, Links anklickbar", nl: "Chat: dichtklappen bij opstarten, langere geschiedenis, je naam gemarkeerd, links klikbaar" }, FormationSaver: { en: "Save attack formations by name and load them back", de: "Angriffsformationen unter einem Namen speichern und laden", nl: "Aanvalsformaties op naam opslaan en terugladen" }, GhoztWatch: { en: "Follow enemy players over time, with chat alerts", de: "Feindliche Spieler \xFCber Zeit verfolgen, mit Chat-Meldungen", nl: "Vijandelijke spelers over tijd volgen, met chatmeldingen" }, KillInfo: { en: "Plunder panel for the selected Forgotten base", de: "Pl\xFCnder-Panel f\xFCr die gew\xE4hlte Forgotten-Basis", nl: "Plunderpaneel voor de geselecteerde Forgotten-base" }, LayoutScanner: { en: "Scans nearby Forgotten base layouts for the alliance", de: "Scannt Layouts naher Forgotten-Basen f\xFCr die Allianz", nl: "Scant layouts van Forgotten-bases in de buurt voor de alliance" }, LootSummary: { en: "Lootable resources of a Forgotten target in the info panel", de: "Pl\xFCnderbare Ressourcen eines Forgotten-Ziels im Infofenster", nl: "Plunderbare resources van een Forgotten-target in het infopaneel" }, MapLabels: { en: "Who views, claimed or attacked a Forgotten target", de: "Wer ein Forgotten-Ziel ansieht, reserviert oder angegriffen hat", nl: "Wie een Forgotten-target bekijkt, claimde of aanviel" }, MarkerNav: { en: "List of your map markers, click to jump to one", de: "Liste deiner Kartenmarkierungen, Klick springt hin", nl: "Lijst van je kaartmarkers, klik om erheen te springen" }, McvTimer: { en: "Progress to the next MCV in a small movable panel", de: "Fortschritt zum n\xE4chsten MBF in einem kleinen verschiebbaren Panel", nl: "Voortgang naar de volgende MCV in een klein verplaatsbaar paneel" }, MissionHider: { en: "Hide the mission tracker on the left", de: "Das Missionsfenster links ausblenden", nl: "De mission tracker links verbergen" }, MovableMenu: { en: "Drag game windows and menus to another spot", de: "Spielfenster und Men\xFCs an eine andere Stelle ziehen", nl: "Game-vensters en menu's naar een andere plek slepen" }, PlayerStatus: { en: "Alliance base colors by online status", de: "Allianz-Basisfarben nach Online-Status", nl: "Alliance-basekleuren op online-status" }, PoiAnalyser: { en: "Alliance POI bonuses on the map and in the info panel", de: "Allianz-POI-Boni auf der Karte und im Infofenster", nl: "Alliance-POI-bonussen op de kaart en in het infopaneel" }, ProductionOverview: { en: "Production per base per hour in one panel", de: "Produktion pro Basis pro Stunde in einem Panel", nl: "Productie per base per uur in \xE9\xE9n paneel" }, PvpAlert: { en: "Alarm when your base is attacked while the game is in the background", de: "Alarm, wenn deine Basis angegriffen wird, w\xE4hrend das Spiel im Hintergrund ist", nl: "Alarm als je base wordt aangevallen terwijl de game op de achtergrond staat" }, RepairGuard: { en: "Blocks the Repair All buttons", de: "Blockiert die Repair-All-Buttons", nl: "Blokkeert de Repair All-knoppen" }, ResourceOverview: { en: "Storage per base: how full, and when it is full", de: "Lager pro Basis: wie voll, und wann es voll ist", nl: "Opslag per base: hoe vol, en wanneer hij vol is" }, SectorHud: { en: "Sector HUD with view coordinates and POIs per sector", de: "Sektor-HUD mit Ansichtskoordinaten und POIs pro Sektor", nl: "Sector-HUD met kijkco\xF6rdinaten en POI's per sector" }, SpamBlock: { en: "Hide in-game mail from players you block", de: "Ingame-Mails blockierter Spieler ausblenden", nl: "In-game mail van geblokkeerde spelers verbergen" }, SupportCalibrate: { en: "Calibrate all support weapons on a base in one click from the world-map menu", de: "Alle Unterst\xFCtzungswaffen mit einem Klick im Weltkarten-Men\xFC auf eine Basis kalibrieren", nl: "Alle support weapons met \xE9\xE9n klik vanuit het wereldkaart-menu op een base kalibreren" }, TargetBoard: { en: "In-game overview of alliance targets \u2014 who is watching and who is attacking", de: "In-Game-\xDCbersicht der Allianz-Ziele \u2014 wer schaut und wer greift an", nl: "In-game overzicht van alliance-targets \u2014 wie kijkt en wie valt aan" }, TargetWatcher: { en: "Tells the alliance which target you are looking at", de: "Zeigt der Allianz, welches Ziel du ansiehst", nl: "Laat de alliance zien welk target je bekijkt" }, TransferAll: { en: "Pull all tiberium and crystal into one base in one click", de: "Alles Tiberium und Kristall mit einem Klick in eine Basis holen", nl: "Alle tiberium en crystal met \xE9\xE9n klik naar \xE9\xE9n base halen" }, TunnelInfo: { en: "Tunnel level, required offense and influence range", de: "Tunnel-Level, ben\xF6tigte Offensive und Einflussbereich", nl: "Tunnel-level, benodigde offense en invloedsbereik" }, TunnelPoiAnalyzer: { en: "Who activates each tunnel exit, spawn-risk bases, worthless POIs", de: "Wer Tunnelausg\xE4nge aktiviert, Basen mit Spawn-Risiko, wertlose POIs", nl: "Wie tunnel exits activeert, bases met spawn-risico, waardeloze POI's" }, UpgradeCalc: { en: "Upgrade cost and saving time per building", de: "Upgrade-Kosten und Sparzeit pro Geb\xE4ude", nl: "Upgrade-kosten en spaartijd per gebouw" }, UpgradePriority: { en: "Which production building to upgrade first, per resource, over all bases", de: "Welches Produktionsgeb\xE4ude zuerst ausbauen, pro Ressource, \xFCber alle Basen", nl: "Welk productiegebouw eerst upgraden, per resource, over alle bases" }, WatchList: { en: "Claim Forgotten targets you intend to attack", de: "Forgotten-Ziele reservieren, die du angreifen willst", nl: "Forgotten-targets claimen die je wilt aanvallen" }, Wavy: { en: "Forgotten attack waves per base", de: "Forgotten-Angriffswellen pro Basis", nl: "Forgotten-aanvalsgolven per base" } };
 
   // <define:__ST_WHATS_NEW__>
-  var define_ST_WHATS_NEW_default = { en: "CampTracker, who caused the respawn: a plain name is only shown when it is certain (the destroyed target itself was found and there is no other candidate)", de: "CampTracker, wer den Respawn ausgel\xF6st hat: ein Name ohne Zusatz steht nur da, wenn er sicher ist (das zerst\xF6rte Ziel selbst wurde gefunden und es gibt keinen anderen Kandidaten)", nl: "CampTracker, wie de repop veroorzaakte: een naam zonder voorbehoud staat er alleen als het zeker is (het vernietigde target zelf is gevonden en er is geen andere kandidaat)" };
+  var define_ST_WHATS_NEW_default = { en: "CampTracker, who caused the respawn: only kills of the same type count (outpost for outpost, camp for camp, infected camp for infected camp); a new camp after a destroyed outpost no longer gets a name", de: "CampTracker, wer den Respawn ausgel\xF6st hat: es z\xE4hlen nur Siege \xFCber denselben Typ (Au\xDFenposten f\xFCr Au\xDFenposten, Camp f\xFCr Camp, infiziertes Camp f\xFCr infiziertes Camp); ein neues Camp nach einem zerst\xF6rten Au\xDFenposten bekommt keinen Namen mehr", nl: "CampTracker, wie de repop veroorzaakte: alleen vernietigingen van hetzelfde type tellen (outpost bij outpost, camp bij camp, infected camp bij infected camp); een nieuw camp na een vernietigde outpost krijgt geen naam meer" };
 
   // lib/game-ready.js
   async function waitForGame({ maxAttempts = 200, intervalMs = 100 } = {}) {
@@ -5313,13 +5313,16 @@ var ShockrTools = (() => {
   var ANSWER_MAX_AGE_MS = 5e3;
   var NAMES_MAX = 50;
   function matchRepop(spawn, destroyed, { offset = 0, sectorOf: sectorOf2 = () => null, last = false } = {}) {
+    if (!spawn.type) return null;
     const sector = sectorOf2(spawn.x, spawn.y) ?? null;
+    const vanished = spawn.gone.filter((g) => g.type === spawn.type);
     const isTarget = (g, d) => d.targetId ? d.targetId === g.id : d.targetX === g.x && d.targetY === g.y;
     const found = [];
     const explained = /* @__PURE__ */ new Set();
     for (const d of destroyed) {
+      if (d.targetType !== spawn.type) continue;
       const delta = spawn.at + offset - d.timestamp;
-      const gone = Math.abs(delta) <= TARGET_MAX_MS ? spawn.gone.filter((g) => isTarget(g, d)) : [];
+      const gone = Math.abs(delta) <= TARGET_MAX_MS ? vanished.filter((g) => isTarget(g, d)) : [];
       gone.forEach((g) => explained.add(g));
       let rank = null;
       if (gone.length) rank = 0;
@@ -5336,7 +5339,7 @@ var ShockrTools = (() => {
     if (best.rank === 2 && !last) return null;
     return {
       names: names2,
-      sure: names2.length === 1 && best.rank === 0 && explained.size === spawn.gone.length,
+      sure: names2.length === 1 && best.rank === 0 && explained.size === vanished.length,
       by: ["target", "tunnel", "sector"][best.rank],
       deltaMs: Math.round(best.delta)
     };
@@ -5364,7 +5367,7 @@ var ShockrTools = (() => {
     }
     /** Show the spawn line; the name follows when it is known. */
     announce(spawn, html) {
-      if (!this.api || !this.api.isConfigured || this._timers.size >= MAX_PENDING) {
+      if (!spawn.type || !this.api || !this.api.isConfigured || this._timers.size >= MAX_PENDING) {
         this.say(html);
         return;
       }
@@ -5987,7 +5990,7 @@ var ShockrTools = (() => {
             const cy = Math.round(camp.y);
             const coord = `<a style="color:${webfrontend.gui.util.BBCode.clrLink};cursor:pointer;" onClick="webfrontend.gui.UtilView.centerCoordinatesOnRegionViewWindow(${cx},${cy});">${cx}:${cy}</a>`;
             this._repop.announce(
-              { id: camp.id, x: cx, y: cy, at: Date.now(), gone: this._gone.slice() },
+              { id: camp.id, type: MAP_CAMP_TYPES[camp.campType] || null, x: cx, y: cy, at: Date.now(), gone: this._gone.slice() },
               `[ST] ${t("campSpawned", { time, level: camp.level || "?", type, coord })}`
             );
           }
@@ -6006,7 +6009,8 @@ var ShockrTools = (() => {
     _trackGone(nearby, now) {
       const live = /* @__PURE__ */ new Map();
       for (const [key, { id, object: o, x, y }] of nearby) {
-        if (o.Type === 2 || o.Type === 3 && o.$CampType !== 0) live.set(key, { id, x, y });
+        if (o.Type === 2) live.set(key, { id, type: "base", x, y });
+        else if (o.Type === 3 && o.$CampType !== 0) live.set(key, { id, type: MAP_CAMP_TYPES[o.$CampType] || null, x, y });
       }
       const gone = [];
       if (this._live) {
@@ -18890,7 +18894,7 @@ var ShockrTools = (() => {
   }
 
   // lib/main.js
-  var ST_VERSION = "5.59.1";
+  var ST_VERSION = "5.59.2";
   async function startup() {
     console.log(`[ST] Shockr TA Tools v${ST_VERSION} loading...`);
     const pheGlobal = globalizePhe();

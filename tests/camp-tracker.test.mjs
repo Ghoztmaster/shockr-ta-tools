@@ -64,8 +64,8 @@ test('spawn after a destroyed target: the line goes out with the vanished target
     assert.equal(hooks, 1);
     assert.equal(announced.length, 1);
     const { spawn, html } = announced[0];
-    assert.deepEqual([spawn.id, spawn.x, spawn.y], [11, 191, 306]);
-    assert.deepEqual(spawn.gone.map(g => [g.id, g.x, g.y]), [[9, 188, 301]]);
+    assert.deepEqual([spawn.id, spawn.type, spawn.x, spawn.y], [11, 'outpost', 191, 306]);
+    assert.deepEqual(spawn.gone.map(g => [g.id, g.type, g.x, g.y]), [[9, 'outpost', 188, 301]]);
     assert.match(html, /New L51 .*191:306/);
 
     cells['185:300'] = { Type: 4, $Id: 5 };           // Forgotten base -> ruin

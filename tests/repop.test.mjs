@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { matchRepop, repopText, RepopNames } from '../lib/repop.js';
 
 const T = 1_798_700_000_000;
-const kill = (over) => ({ playerName: 'Ellli4253', targetX: 190, targetY: 300, targetId: 77, timestamp: T - 1000, ...over });
-const spawn = (over) => ({ id: 99, x: 191, y: 306, at: T, gone: [], ...over });
+const kill = (over) => ({ playerName: 'Ellli4253', targetType: 'outpost', targetX: 190, targetY: 300, targetId: 77, timestamp: T - 1000, ...over });
+const spawn = (over) => ({ id: 99, type: 'outpost', x: 191, y: 306, at: T, gone: [], ...over });
 
 const text = (s, rows, opts) => repopText(matchRepop(s, rows, opts));
-const gone = [{ id: 77, x: 190, y: 300 }];
+const gone = [{ id: 77, type: 'outpost', x: 190, y: 300 }];
 
 test('time and tunnel: name with a question mark', () => {
     assert.deepEqual(matchRepop(spawn(), [kill()]), { names: ['Ellli4253'], sure: false, by: 'tunnel', deltaMs: 1000 });
@@ -33,7 +33,7 @@ test('same target, nobody else: name without reservation, battle time does not m
 });
 
 test('two outposts in the same second, one respawn', () => {
-    const two = [...gone, { id: 78, x: 192, y: 302 }];
+    const two = [...gone, { id: 78, type: 'outpost', x: 192, y: 302 }];
     const other = kill({ playerName: 'B', targetId: 78, targetX: 192, targetY: 302 });
     assert.equal(text(spawn({ gone: two }), [kill(), other]), 'Ellli4253? / B?');
     assert.equal(text(spawn({ gone: two }), [kill()]), 'Ellli4253?', 'the other one is not (yet) reported');
@@ -47,6 +47,27 @@ test('the spawn of the vanished target may be out of range: another candidate in
     assert.equal(text(spawn({ gone }), [elsewhere, kill()], { sectorOf }), 'Ellli4253? / B?');
     assert.equal(text(spawn({ gone }), [{ ...elsewhere, targetX: 900 }, kill()], { sectorOf }), 'Ellli4253', 'other sector');
     assert.equal(text(spawn({ gone }), [{ ...elsewhere, timestamp: T - 30000 }, kill()], { sectorOf }), 'Ellli4253', 'too long ago');
+});
+
+test('only the same type: a camp spawn after a destroyed outpost gets no name', () => {
+    // live 2027-01-01: "New L49 Camp at 193:295 — name?" after an outpost at 186:297
+    const outpost = kill({ targetX: 186, targetY: 297 });
+    const camp = spawn({ type: 'camp', x: 193, y: 295 });
+    assert.equal(text(camp, [outpost]), '');
+    assert.equal(text({ ...camp, gone: [{ id: 77, type: 'outpost', x: 186, y: 297 }] }, [outpost]), '', 'not by target either');
+    assert.equal(text({ ...camp, type: 'outpost' }, [outpost]), 'Ellli4253?');
+    assert.equal(text({ ...camp, type: 'infected' }, [kill({ targetType: 'camp' })]), '');
+    assert.equal(text({ ...camp, type: 'infected' }, [kill({ targetType: 'infected' })]), 'Ellli4253?');
+    assert.equal(text({ ...camp, type: null }, [kill({ targetType: null })]), '', 'unknown type');
+    assert.equal(text(spawn(), [kill({ targetType: undefined })]), '', 'older server without types');
+});
+
+test('another type does not take away certainty', () => {
+    const both = [...gone, { id: 78, type: 'camp', x: 192, y: 302 }];
+    const camp = kill({ playerName: 'B', targetType: 'camp', targetId: 78, targetX: 192, targetY: 302 });
+    assert.equal(text(spawn({ gone: both }), [kill(), camp]), 'Ellli4253');
+    assert.equal(text(spawn({ gone: both }), [kill()]), 'Ellli4253');
+    assert.equal(text(spawn({ type: 'camp', gone: both }), [kill(), camp]), 'B');
 });
 
 test('time and sector: only on the last try, with a question mark', () => {

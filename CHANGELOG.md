@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.59.2] — 2027-01-01
+
+Userscript, server, handleiding en `config/*.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`. Geen nginx-wijziging.
+
+### CampTracker: repop-naam alleen bij hetzelfde type
+- Live gezien: "Nieuw L49 Camp op 193:295 — naam?" terwijl die speler een outpost op 186:297 vernietigde. Nu telt alleen hetzelfde type: outpost → outpost, camp → camp, infected → infected. Geldt voor alle koppelingen (target, tunnel, sector) en voor de twijfel: een ander type maakt een zekere naam niet meer onzeker
+- Server: `GET /api/attacks/alliance?destroyed=1` stuurt `targetType` mee. Zonder de server-update komen er geen namen
+- Tests: `tests/repop.test.mjs`, `tests/camp-tracker.test.mjs`, `tests/test_attacks.py`
+
 ## [5.59.1] — 2026-12-31
 
 Userscript, handleiding en `config/*.json`. Deploy op de VPS volgens de staande regel: `git pull && docker compose build --no-cache && docker compose up -d`.

@@ -49,8 +49,8 @@ export class CampTracker {
         this._updateTimer = null;
         this._lastStep = -1;
         this._events = [];
-        this._live = null;            // cell key -> {id, x, y} of the targets standing at the last update
-        this._gone = [];              // {id, x, y, at}: vanished in the last TIME_BEFORE_MS
+        this._live = null;            // cell key -> {id, type, x, y} of the targets standing at the last update
+        this._gone = [];              // {id, type, x, y, at}: vanished in the last TIME_BEFORE_MS
         this._repop = new RepopNames({ api, say: chatMessage, worldId, sectorOf });
         /** Set by main.js: a target near the main base vanished (AttackTracker then checks for an own report). */
         this.onTargetGone = null;
@@ -204,7 +204,7 @@ export class CampTracker {
                     const cx = Math.round(camp.x);
                     const cy = Math.round(camp.y);
                     const coord = `<a style="color:${webfrontend.gui.util.BBCode.clrLink};cursor:pointer;" onClick="webfrontend.gui.UtilView.centerCoordinatesOnRegionViewWindow(${cx},${cy});">${cx}:${cy}</a>`;
-                    this._repop.announce({ id: camp.id, x: cx, y: cy, at: Date.now(), gone: this._gone.slice() },
+                    this._repop.announce({ id: camp.id, type: MAP_CAMP_TYPES[camp.campType] || null, x: cx, y: cy, at: Date.now(), gone: this._gone.slice() },
                         `[ST] ${t('campSpawned', { time, level: camp.level || '?', type, coord })}`);
                 }
             }
@@ -228,7 +228,8 @@ export class CampTracker {
     _trackGone(nearby, now) {
         const live = new Map();
         for (const [key, { id, object: o, x, y }] of nearby) {
-            if (o.Type === 2 || (o.Type === 3 && o.$CampType !== 0)) live.set(key, { id, x, y });
+            if (o.Type === 2) live.set(key, { id, type: 'base', x, y });
+            else if (o.Type === 3 && o.$CampType !== 0) live.set(key, { id, type: MAP_CAMP_TYPES[o.$CampType] || null, x, y });
         }
         const gone = [];
         if (this._live) {

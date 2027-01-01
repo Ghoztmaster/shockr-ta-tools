@@ -71,7 +71,7 @@ ALLIANCE_WINDOW_MS = 24 * 3600 * 1000
 ALLIANCE_FIELDS = ("playerName", "targetType", "targetLevel", "targetX", "targetY", "timestamp")
 # GET /api/attacks/alliance?destroyed=1 (CampTracker, 5.59.0)
 DESTROYED_WINDOW_MS = 15 * 60 * 1000
-DESTROYED_FIELDS = ("playerName", "targetX", "targetY", "targetId", "timestamp")
+DESTROYED_FIELDS = ("playerName", "targetType", "targetX", "targetY", "targetId", "timestamp")
 
 
 class AttackPayload(BaseModel):

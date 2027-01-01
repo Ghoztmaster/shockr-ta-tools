@@ -1,8 +1,23 @@
 {
-  "version": "5.59.1",
-  "date": "2026-12-31",
+  "version": "5.59.2",
+  "date": "2027-01-01",
   "important": false,
   "changelog": [
+    {
+      "version": "5.59.2",
+      "date": "2027-01-01",
+      "changes": {
+        "en": [
+          "CampTracker, who caused the respawn: only kills of the same type count (outpost for outpost, camp for camp, infected camp for infected camp); a new camp after a destroyed outpost no longer gets a name"
+        ],
+        "de": [
+          "CampTracker, wer den Respawn ausgelöst hat: es zählen nur Siege über denselben Typ (Außenposten für Außenposten, Camp für Camp, infiziertes Camp für infiziertes Camp); ein neues Camp nach einem zerstörten Außenposten bekommt keinen Namen mehr"
+        ],
+        "nl": [
+          "CampTracker, wie de repop veroorzaakte: alleen vernietigingen van hetzelfde type tellen (outpost bij outpost, camp bij camp, infected camp bij infected camp); een nieuw camp na een vernietigde outpost krijgt geen naam meer"
+        ]
+      }
+    },
     {
       "version": "5.59.1",
       "date": "2026-12-31",
@@ -87,30 +102,6 @@
           "Wavy: het aantal Forgotten-waves klopt nu: t/m 19 bases = 1 wave, 20-29 = 2, 30-39 = 3, 40-49 = 4, 50 of meer = 5 (dat was 21/31/41/51, dus vaak een wave te weinig)",
           "Alleen Forgotten-bases die de plek kunnen aanvallen tellen (binnen 10 velden); dat was het getal tussen haakjes",
           "Beide getallen hebben nu een eigen regel, en een tooltip zegt waar ze voor staan"
-        ]
-      }
-    },
-    {
-      "version": "5.57.0",
-      "date": "2026-12-30",
-      "changes": {
-        "en": [
-          "Connecting to the alliance server is easier: /st register now also asks for the server address, already filled in",
-          "Not linked yet? The LayoutScanner message now gives both options, linking or turning the scanner off, with a link to the guide in your language",
-          "After registering, the chat says \"Registered ✓ – key saved\"",
-          "Install guide: numbered steps with a screenshot, and what a config export is for (a backup for yourself, never send it to anyone)"
-        ],
-        "de": [
-          "Das Verbinden mit dem Allianz-Server ist einfacher: /st register fragt jetzt auch nach der Serveradresse, sie ist schon ausgefüllt",
-          "Noch nicht verbunden? Die LayoutScanner-Meldung nennt jetzt beide Möglichkeiten, verbinden oder Scanner ausschalten, mit einem Link zur Anleitung in deiner Sprache",
-          "Nach der Registrierung steht im Chat \"Registriert ✓ – Schlüssel gespeichert\"",
-          "Installationsanleitung: nummerierte Schritte mit Screenshot, und wofür der Config-Export da ist (eine Sicherung für dich, nie jemandem schicken)"
-        ],
-        "nl": [
-          "Koppelen met de alliance-server is makkelijker: /st register vraagt nu ook het serveradres, dat al is ingevuld",
-          "Nog niet gekoppeld? De LayoutScanner-melding noemt nu beide opties, koppelen of de scanner uitzetten, met een link naar de gids in je eigen taal",
-          "Na het registreren staat in de chat \"Geregistreerd ✓ – sleutel opgeslagen\"",
-          "Installatiegids: genummerde stappen met een schermafbeelding, en waar een config-export voor is (een back-up voor jezelf, nooit naar iemand sturen)"
         ]
       }
     }
